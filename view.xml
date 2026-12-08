@@ -1,1 +1,1 @@
-<signal name="candidates_total" label="Surviving indices"/><view headline="candidates_total"><table name="instances" columns="case candidates zeros exact_ns mod_ns exact_bytes mod_bytes" last="12"/></view>
+<signal name="classes" label="Explicit residue classes"/><view headline="classes"><table name="sizes" columns="r classes flat_bytes factored_bytes modulus_bits scan_terms" last="14"/></view>
