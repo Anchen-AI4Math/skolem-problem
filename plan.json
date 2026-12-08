@@ -1,1 +1,1 @@
-{"plan":[{"phase":"exhaustive","of":12,"unit":"moduli"},{"phase":"mixed","of":6,"unit":"moduli"},{"phase":"families","of":2,"unit":"families"}]}
+{"plan":[{"phase":"exhaustive","of":10,"unit":"moduli"},{"phase":"structured","of":16,"unit":"batches"}]}

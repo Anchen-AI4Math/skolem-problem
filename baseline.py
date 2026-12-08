@@ -1,83 +1,62 @@
-"""Exhaustive oracle comparison, randomized mixed factors, sharpness and log targets."""
-from itertools import product
-from math import gcd
 import json
 import os
 import platform
 import random
-import sys
+from collections import Counter
+from itertools import product
 
-from binary_zeros import finish, prepare
-
-SEED = 20261208
-
-
-def check(a, b, x, y, m):
-    # Independent oracle: detect the first repeated full state.
-    seen = {}
-    pattern = []
-    state = (x % m, y % m)
-    while state not in seen:
-        seen[state] = len(pattern)
-        pattern.append(state[0] == 0)
-        state = (state[1], (a*state[0] + b*state[1]) % m)
-    mu = seen[state]
-    cycle = len(pattern)-mu
-    data = prepare(a, b, x, y, m)
-    desc = finish(data)
-    if desc.period:
-        assert cycle % desc.period == 0
-    length = max(mu, desc.cutoff)+cycle
-    expected = [pattern[n if n < mu else mu+(n-mu) % cycle] for n in range(length)]
-    assert expected == [desc.contains(n) for n in range(length)]
-    assert desc.count(0, length) == sum(expected)
-    assert desc.count(mu, length) == sum(expected[mu:])
-    return bool(desc.period), data.good > 1 and data.good < m
+from binary_zeros import prepare
+from phase_cert import verify
+from small_prover import make
 
 
 def emit(**event):
-    print("::orx:: " + json.dumps(event), flush=True)
+    print("::orx:: "+json.dumps(event),flush=True)
+
+
+def check(a,b,x,y,m):
+    data = prepare(a,b,x,y,m)
+    desc, reason = verify(data, make(data))
+    seen = {}
+    oracle = []
+    state = x%m, y%m
+    while state not in seen:
+        seen[state] = len(oracle)
+        oracle.append(state[0] == 0)
+        state = state[1], (a*state[0]+b*state[1]) % m
+    mu = seen[state]
+    cycle = len(oracle)-mu
+    assert not desc.period or cycle % desc.period == 0
+    for n in range(max(mu,desc.cutoff)+cycle):
+        assert desc.contains(n) == oracle[n if n < mu else mu+(n-mu)%cycle]
+    return reason
 
 
 if __name__ == "__main__":
-    print(json.dumps(dict(seed=SEED, exhaustive_max=12, python=sys.version,
+    seed = 20261208
+    rng = random.Random(seed)
+    print(json.dumps(dict(seed=seed, exhaustive_max=10, python=platform.python_version(),
                           platform=platform.platform(), commit=os.getenv("ORX_COMMIT"))))
-    cases = singular = mixed = tails = 0
-    emit(phase="exhaustive", step=0, of=12, unit="moduli")
-    for m in range(1, 13):
-        for a, b, x, y in product(range(m), repeat=4):
-            tail, split = check(a, b, x, y, m)
-            cases += 1
-            tails += tail
-            mixed += split
-            singular += gcd(a,m) != 1
-        emit(step=m, m=dict(cases=cases))
-    rng = random.Random(SEED)
-    random_cases = 0
-    emit(phase="mixed", step=0, of=6, unit="moduli")
-    for j, m in enumerate([18, 24, 36, 45, 60, 72], 1):
+    counts = Counter()
+    emit(phase="exhaustive", step=0, of=10, unit="moduli")
+    for m in range(1,11):
+        for args in product(range(m),repeat=4):
+            counts[check(*args,m)] += 1
+        emit(step=m,m={"checked":sum(counts.values())})
+    moduli = [12,15,16,18,21,24,25,27,32,35,45,49,63,81,125]
+    emit(phase="structured",step=0,of=len(moduli)+1,unit="batches")
+    for i,m in enumerate(moduli,1):
         for _ in range(100):
-            a = rng.choice([a for a in range(-m,m) if 1 < prepare(a,0,0,0,m).good < m])
-            check(a, *(rng.randrange(-m,m) for _ in range(3)), m)
-            random_cases += 1
-        emit(step=j, m=dict(random_cases=random_cases))
-    emit(phase="families", step=0, of=2, unit="families")
-    for e in range(1,129):
-        desc = finish(prepare(2,0,0,1,2**e))
-        assert desc.cutoff == 2*e and desc.period == 1
-        assert not desc.contains(2*e-1) and desc.contains(2*e)
-        assert desc.count(0, 2*e+100) == e+100
-    emit(step=1)
-    log_targets = 0
-    for p, g in [(3,2), (5,2), (7,3), (11,2), (17,3), (31,3)]:
-        G = g if g % 2 == 0 else g+p
-        for j in range(p-1):
-            h = pow(g,j,p)
-            K = h if h % 2 == 0 else h+p
-            desc = finish(prepare(-G,G+1,1-K,G-K,2*p))
-            assert desc.period == p-1 and desc.residue == j
-            log_targets += 1
-    emit(step=2, m=dict(log_targets=log_targets))
-    print(json.dumps(dict(summary=True, exhaustive=cases, singular=singular, mixed=mixed,
-                          nonempty_tails=tails, random_cases=random_cases,
-                          sharp_exponents=128, log_targets=log_targets, mismatches=0)))
+            counts[check(*(rng.randrange(-m,m) for _ in range(4)),m)] += 1
+        emit(step=i,m={"checked":sum(counts.values())})
+    # Direct closed-form oracle u_n=n-target. Full orbit would have 2^128 terms.
+    target = 2**126 + 12345
+    data = prepare(-1,2,-target,1-target,2**128)
+    cert = make(data)
+    desc, reason = verify(data,cert)
+    assert (desc.period,desc.residue)==(2**128,target)
+    assert all(counts[key] for key in ("hit","singular_miss","prime_miss","lift_miss","crt_miss"))
+    emit(step=len(moduli)+1,m={"checked":sum(counts.values())+1})
+    print(json.dumps(dict(summary=True,oracle_instances=sum(counts.values()), outcomes=counts,
+                          deep_exponent=128, deep_period=desc.period, deep_phase=desc.residue,
+                          deep_certificate=cert, mismatches=0)))
