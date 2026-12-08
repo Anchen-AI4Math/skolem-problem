@@ -1,0 +1,19 @@
+{"seed": 20261209, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "cb1141ef8dba76695ffc6bb731140d48ecf7111d"}
+::orx:: {"phase": "exact", "step": 0, "of": 4, "unit": "orders"}
+::orx:: {"step": 1, "m": {"tested": 4}}
+::orx:: {"step": 2, "m": {"tested": 24}}
+::orx:: {"step": 3, "m": {"tested": 124}}
+::orx:: {"step": 4, "m": {"tested": 624}}
+::orx:: {"phase": "structured", "step": 0, "of": 6, "unit": "orders"}
+::orx:: {"step": 1, "m": {"tested": 635}}
+::orx:: {"step": 2, "m": {"tested": 645}}
+::orx:: {"step": 3, "m": {"tested": 655}}
+::orx:: {"step": 4, "m": {"tested": 665}}
+::orx:: {"step": 5, "m": {"tested": 675}}
+::orx:: {"step": 6, "m": {"tested": 685}}
+::orx:: {"phase": "heights", "step": 0, "of": 4, "unit": "heights"}
+::orx:: {"step": 1, "m": {"tested": 686}}
+::orx:: {"step": 2, "m": {"tested": 687}}
+::orx:: {"step": 3, "m": {"tested": 688}}
+::orx:: {"step": 4, "m": {"tested": 689}}
+{"summary": true, "checks": {"inputs": 685, "phase_checks": 1303, "fractional": 305, "nonempty_unit_loss": 2, "isolation_checks": 93}, "explicit_loss": [[-2, 3], [2]], "heights": [{"s": 1, "sliding": {"seconds_median": 0.00020810001296922565, "peak_python_bytes": 5560}, "old": {"seconds_median": 0.0002238000015495345, "peak_python_bytes": 8224}}, {"s": 127, "sliding": {"seconds_median": 0.000189200000022538, "peak_python_bytes": 5560}, "old": {"seconds_median": 0.0005511999916052446, "peak_python_bytes": 74680}}, {"s": 1021, "sliding": {"seconds_median": 0.00021610000112559646, "peak_python_bytes": 5560}, "old": {"seconds_median": 0.004291699995519593, "peak_python_bytes": 507392}}, {"s": 8191, "sliding": {"seconds_median": 0.00020610001229215413, "peak_python_bytes": 5560}, "old": {"seconds_median": 0.018912100000306964, "peak_python_bytes": 3977460}}], "mismatches": 0}
