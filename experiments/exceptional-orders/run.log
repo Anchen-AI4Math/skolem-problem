@@ -1,0 +1,26 @@
+{"commit": "7e184387ec69d945ad61f19db4e9dae0b6d61e61", "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "seed": null}
+::orx:: {"phase": "orders", "step": 0, "of": 12, "unit": "degrees"}
+::orx:: {"step": 1, "m": {"tested": 1}}
+::orx:: {"step": 2, "m": {"tested": 3}}
+::orx:: {"step": 3, "m": {"tested": 7}}
+::orx:: {"step": 4, "m": {"tested": 15}}
+::orx:: {"step": 5, "m": {"tested": 31}}
+::orx:: {"step": 6, "m": {"tested": 63}}
+::orx:: {"step": 7, "m": {"tested": 127}}
+::orx:: {"step": 8, "m": {"tested": 255}}
+::orx:: {"step": 9, "m": {"tested": 511}}
+::orx:: {"step": 10, "m": {"tested": 1023}}
+::orx:: {"step": 11, "m": {"tested": 2047}}
+::orx:: {"step": 12, "m": {"tested": 4095}}
+::orx:: {"phase": "frobenius", "step": 0, "of": 8, "unit": "degrees"}
+::orx:: {"step": 1, "m": {"tested": 4127}}
+::orx:: {"step": 2, "m": {"tested": 4159}}
+::orx:: {"step": 3, "m": {"tested": 4223}}
+::orx:: {"step": 4, "m": {"tested": 4319}}
+::orx:: {"step": 5, "m": {"tested": 4511}}
+::orx:: {"step": 6, "m": {"tested": 4799}}
+::orx:: {"step": 7, "m": {"tested": 5375}}
+::orx:: {"step": 8, "m": {"tested": 6335}}
+::orx:: {"phase": "path", "step": 0, "of": 1, "unit": "recurrences"}
+::orx:: {"step": 1, "m": {"tested": 6336}}
+{"summary": true, "companions": 4095, "by_degree": [{"degree": 1, "exceptional": 0, "composite": 0, "equality": 1}, {"degree": 2, "exceptional": 1, "composite": 0, "equality": 1}, {"degree": 3, "exceptional": 2, "composite": 0, "equality": 1}, {"degree": 4, "exceptional": 2, "composite": 0, "equality": 0}, {"degree": 5, "exceptional": 8, "composite": 2, "equality": 0}, {"degree": 6, "exceptional": 6, "composite": 0, "equality": 0}, {"degree": 7, "exceptional": 28, "composite": 10, "equality": 0}, {"degree": 8, "exceptional": 28, "composite": 12, "equality": 0}, {"degree": 9, "exceptional": 78, "composite": 30, "equality": 0}, {"degree": 10, "exceptional": 108, "composite": 48, "equality": 0}, {"degree": 11, "exceptional": 328, "composite": 152, "equality": 0}, {"degree": 12, "exceptional": 312, "composite": 168, "equality": 0}], "powers": 2240, "collapsed_primitive": 124, "same_orbit_bounds": 285, "path": {"first_path": [[5, 6], [3, 14]], "layers": [2, 3], "stride": 84, "rank_drops": 6, "bound": 167}, "mismatches": 0}
