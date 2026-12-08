@@ -1,1 +1,1 @@
-{"plan":[{"phase":"certificates","of":4,"unit":"precisions"},{"phase":"crosscheck","of":5,"unit":"orders"},{"phase":"weights","of":4,"unit":"weights"}]}
+{"plan":[{"phase":"layers","of":14,"unit":"families"},{"phase":"primitive","of":16,"unit":"degrees"}]}
