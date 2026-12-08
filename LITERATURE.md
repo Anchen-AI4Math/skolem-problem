@@ -86,3 +86,7 @@ Kelmendi（LMCS 2023）§3.1、定理 3.2 引 Everest、van der Poorten、Shparl
 ## Newton 边的剩余多项式
 
 Moraes de Oliveira–Nart 从归纳赋值定义并计算剩余多项式算子，追溯了 Ore 和 Montes 的工作；Guàrdia–Montes–Nart 在局部理想计算的原文中同样使用斜率片段及其剩余算子。2026 年《Computating decomposition groups and inertia groups using Newton polygons》给出沿格点取系数的 associated polynomial 定义。因此 SLOPE_LATTICE.md 中 H 的来源是已有 Newton 多边形理论。本项目具体验证其与整数递推逐相位转移、降阶及二进隔离的关系。https://doi.org/10.1016/j.jpaa.2021.106668 · https://arxiv.org/abs/1005.1156 · https://arxiv.org/abs/2606.26888
+
+## 有限线性群中的大阶元素
+
+Guest、Morris、Praeger、Spiga 的《Affine transformations of finite vector spaces with large orders or few cycles》定理 1.1 和第 3 节在 p^d/4 阈值研究仿射变换，其二元域讨论明确使用 Singer 循环及互素次数。本文严格半数区间的大阶线性元结构属于该在先工作的范围。需单独评估的论证是这些次数在 Skolem 降阶路径各层间的互斥，以及单位根消去所加的对数限制。https://doi.org/10.1016/j.jpaa.2014.04.023

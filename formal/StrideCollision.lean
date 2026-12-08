@@ -41,4 +41,25 @@ theorem collision_stride {F : Type*} [Field F] [Algebra ℚ F] [FiniteDimensiona
   apply le_trans _ hdegree
   simpa [Nat.totient_prime_pow_succ Nat.prime_two] using small
 
+/-- Capturing an odd order from a fixed finite-field exponent consumes the
+corresponding factor of the remaining gcd quotient. -/
+theorem charge_gcd {V S q h : ℕ} (unused : q ∣ V / Nat.gcd V S) (inStep : q ∣ h) :
+    Nat.gcd V S * q ∣ Nat.gcd V (S*h) := by
+  apply Nat.dvd_gcd
+  · have hd := Nat.mul_dvd_mul_left (Nat.gcd V S) unused
+    rwa [Nat.mul_div_cancel' (Nat.gcd_dvd_left V S)] at hd
+  · exact Nat.mul_dvd_mul (Nat.gcd_dvd_right V S) inStep
+
+/-- Absorbed factors multiply along a path, even with uncharged intervening steps. -/
+theorem charges_dvd {V : ℕ} (stride cost : ℕ → ℕ)
+    (step : ∀ i, Nat.gcd V (stride i) * cost i ∣ Nat.gcd V (stride (i+1))) (n : ℕ) :
+    (∏ i ∈ Finset.range n, cost i) ∣ V := by
+  have path (m : ℕ) : (∏ i ∈ Finset.range m, cost i) ∣ Nat.gcd V (stride m) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.prod_range_succ]
+      exact dvd_trans (Nat.mul_dvd_mul ih (dvd_refl (cost m))) (step m)
+  exact dvd_trans (path n) (Nat.gcd_dvd_left V (stride n))
+
 end SkolemStride

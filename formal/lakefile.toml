@@ -1,5 +1,5 @@
 name = "skolemPrecision"
-defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice"]
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,6 @@ name = "StrideCollision"
 
 [[lean_lib]]
 name = "SlopeLattice"
+
+[[lean_lib]]
+name = "ResidualFace"
