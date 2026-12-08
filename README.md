@@ -1,5 +1,10 @@
 # Skolem Problem — Complexity and Effective Algorithms
 
+## 当前主结果（研究稿）
+
+DYADIC_BOUNDED_SKOLEM.md 给出 Bounded Skolem 的统一参数化候选隔离和单侧随机算法，在阶数 d、含二进制区间上界的输入位长 L 下，纸面时间界为 2^{O(d²)}(1+L)^{O(1)}。有界结论不依赖宣布的数论结果；扩展到无界问题需要 skolemBound_explicit。整体证明待独立审阅，优先权待核实。运行 `python -B experiments/dyadic-isolation/baseline.py`、`python -B experiments/dyadic-isolation/test_boundaries.py` 以及 `lean DyadicPrecision.lean`。求解函数 `decide(coefficients, initial, bound)` 接收从旧到新排列的系数，区间为 [0,bound]。实验之外默认使用系统随机源。
+
+
 从 STATEMENT_AUDIT.md 阅读两份归档声明，从 THEOREM_DAG.md 阅读条件性 coRP 推论与独立模筛命题。LITERATURE.md 给出证据级别和优先权检索范围，RESEARCH_PLAN.md 记录研究路线，RESEARCH_LOG.md 记录实际运行。paper.tex 和 paper.pdf 为英文工作稿。
 
 ## 复现

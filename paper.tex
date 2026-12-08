@@ -2,11 +2,11 @@
 \usepackage{amsmath,amssymb,amsthm,url}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}{Proposition}
-\title{A conditional fixed-order Skolem reduction and a limitation of fixed modular filters}
+\title{Dyadic candidate isolation for Bounded Skolem and effective modular zero covers}
 \author{Working research note}\date{8 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We audit the binary size of the witness bound in the released statement of Alp\"oge. Subject to the witness-bound assertion alone, the bounded algorithm of Bacik, Ouaknine and Worrell gives a one-sided polynomial-time test for every fixed order. A separate elementary example quantifies false candidates for a predetermined product of odd primes. For one fixed positive simple order-three sequence we also determine the exact progression-cover size of a family of modular zero sets. It grows superpolynomially in the binary modulus length. For arbitrary binary recurrences a logarithmic prefix and one residue class suffice, but computing the phase includes discrete logarithm search. Canonical prime-level phases yield unambiguous certificates for both answers to bounded modular Skolem at order two. On discriminant-supported moduli we give a deterministic phase algorithm without integer factorization. We make no priority claim.
+We give a research proof of a uniform one-sided randomized algorithm for Bounded Skolem in time $2^{O(d^2)}(L+1)^{O(1)}$, where $d$ is the recurrence order and $L$ includes the binary search bound. Dyadic slope normalization preserves zero indices. On branches of unchanged minimal order an integer Hankel determinant bounds the precision needed to observe a unit component, and branches of lower order are handled recursively. This refines the parameter dependence sought in the fixed-order approach of Bacik, Ouaknine and Worrell. An extension to unbounded Skolem assumes the announced short-witness assertion. We also analyze finite prime-power zeros, binary modular phases and limits of divisibility certificates. The uniform proof has not undergone independent peer review.
 \end{abstract}
 \section{The decision reduction}
 Encode coefficients and initial terms as signed binary integers. Let $L$ be their total encoded length, $k$ the supplied recurrence length, and $M$ the largest absolute input value. We use the positive language asking whether some $u_n=0$, including $n=0$.
@@ -46,6 +46,7 @@ has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this 
 \input{smooth-orders}
 \input{return-times}
 \input{prime-power-covers}
+\input{dyadic-isolation}
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
 \begin{thebibliography}{9}

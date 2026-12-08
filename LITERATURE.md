@@ -66,3 +66,9 @@ alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas s
 * Bodin–Drouin, Solutions of a polynomial equation modulo a prime power, Lemma 4.4、§7.1、Prop. 7.2 已给出归一化剩余次数、根树宽度与有限模数解集的球覆盖，并列出更早来源。本项目的多项式模根压缩直接采用这个机制。https://arxiv.org/abs/2510.07168
 * Mukhamedov 研究局部插值的有限精度 Strassmann 证书以及余类细化；Bacik–Ouaknine–Purser–Worrell 区分精确 p 进零点、重根和整数命中。前者的解析指标、后者在 p 进 Schanuel 猜想下的终止性均应与给定精度的整除零点区分。https://arxiv.org/abs/2607.14339 · https://arxiv.org/abs/2504.14413
 * Tonelli-Cueto 研究平方自由 p 进多项式的根隔离；Shin 研究三维范数环中局部迹函数的奇异支及特殊三次提升机制。它们都构成本轮的相关在先研究。https://arxiv.org/abs/2203.07016 · https://arxiv.org/abs/2605.21939
+
+## 参数化 Bounded Skolem 与主动采用坏素数
+
+BOW 第 3.2 引理选 p>d+1 且 p∤a₀，p 的上界取决于 (d+1)!|a₀| 的对数，后续步长至多 p^{d²}；原文表述为每个固定 d 的多项式时间。其第 3.3 引理用全局有效次数约束细化后的系数估值。研究稿复用这一隔离思想，改用投影和整数 Hankel 行列式处理固定的坏素数 2；最高最小估值系数的有限环证明也覆盖小素数。作者建立的大素数界追溯到 van der Poorten–Schlickewei (1991)，该文摘要用阶数、定义域次数和根的素理想因子个数界定零点数。https://arxiv.org/abs/2507.11234 · https://doi.org/10.1017/S0004972700029646
+
+以 parameterized complexity、fixed-parameter tractable、Bounded Skolem 等词检索，最直接匹配仍为 BOW、On the p-adic Skolem Problem 及计数版、特定下标集合的工作。本次检索未核实一个现成的、指数中不含 d 的统一位时间归约；检索缺失不能证明优先权。后续应对经典 p 进指数多项式、矩阵幂零测试及坏素数局部估值的非 arXiv 文献扩展核查。https://arxiv.org/abs/2504.14413 · https://arxiv.org/abs/2403.00098 · https://arxiv.org/abs/2308.01152
