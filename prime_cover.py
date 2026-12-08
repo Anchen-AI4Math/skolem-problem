@@ -40,7 +40,7 @@ def tail_matrix(c, p, e, singular):
         product = matmul(product,c,p)
         h += 1
     if not singular:
-        return c, h, 0
+        return c, h, 0, unit
     # This starting lift commutes with c even before the idempotent refinement.
     proj = matpow(c, ((d+h-1)//h)*h, q)
     known = 1
@@ -49,7 +49,7 @@ def tail_matrix(c, p, e, singular):
         proj = linear(3,square,-2,matmul(square,proj,q),q)
         known *= 2
     lifted = linear(1,matmul(c,proj,q),1,linear(1,unit,-1,proj,q),q)
-    return lifted, h, d*e
+    return lifted, h, d*e, proj
 
 
 def interpolate(delta, state, p, e, b):
@@ -142,7 +142,7 @@ def solve(coefficients, initial, p, e):
         raise ValueError("coefficient and initial vectors must have equal positive length")
     unit = identity(d)
     c = unit[1:] + (tuple(v%q for v in coefficients),)
-    a,h,cutoff = tail_matrix(c,p,e,coefficients[0]%p == 0)
+    a,h,cutoff,proj = tail_matrix(c,p,e,coefficients[0]%p == 0)
     b = 2 if p == 2 else 1
     if p==2:
         h *= 2
@@ -152,6 +152,8 @@ def solve(coefficients, initial, p, e):
         if state[0] == 0:
             prefix.append(n)
         state = matvec(c,state,q)
+    # Use the stable projection at absolute index zero for precision certificates.
+    state = matvec(proj,initial,q)
     scale = p**b
     diff = linear(1,matpow(a,h,q*scale),-1,unit,q*scale)
     if any(value%scale for row in diff for value in row):
@@ -165,7 +167,7 @@ def solve(coefficients, initial, p, e):
         nodes += visited
         for offset,step in local:
             period = h*step
-            classes.append(((cutoff+r+h*offset)%period,period))
+            classes.append(((r+h*offset)%period,period))
         state = matvec(a,state,q)
     return Cover(cutoff,tuple(prefix),tuple(sorted(classes)),h,peak,nodes)
 
