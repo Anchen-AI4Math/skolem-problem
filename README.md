@@ -52,3 +52,5 @@ PRIME_POWER_COVERS.md 给出随精度增长仍有有界个尾部同余类的算�
 ## Hankel 引理与可核查的取样证书（12 月 9 日）
 
 SAMPLED_PRECISION.md 给出任意维 Hankel 精度界的 Lean 对应关系、叶子判据及只取递推样本的隔离方法。formal/ 是锁定 mathlib 的独立 Lean 包。运行 `python -B experiments/sample-certificates/baseline.py` 复现实验；当前目录下的 `dyadic.decide(a,v,N,kernel="samples")` 使用取样后端。多项式后端保留为默认值与对照。
+
+SLOPE_LATTICE.md 给出分数斜率的整数矩阵及模 2 剩余特征式。experiments/graded-slope/dyadic.py 的有界判定入口使用逐项精确整除的取样；每个相位仍单独检验最小阶。formal/SlopeLattice.lean 验证了到固定临界矩阵幂的特征式等价。

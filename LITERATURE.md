@@ -82,3 +82,7 @@ Antony 与 Barman 的三阶递推论文研究 Tribonacci 估值猜想推广及�
 Kelmendi（LMCS 2023）§3.1、定理 3.2 引 Everest、van der Poorten、Shparlinski 与 Ward 的《Recurrence Sequences》(2003)，给出一个公共周期至多 2^{O(d√log d)}，其全部剩余类子序列均非退化或恒零。定理在此处依 Kelmendi 正文核读，专著原定理尚未直接复核。同节明确使用不同特征根的商及其单位根阶的最小公倍数。本文的单指数估计只覆盖使局部算法递归的碰撞，允许终端剩余类仍退化。两者所界定的步长具有不同的用途。https://doi.org/10.46298/lmcs-19(4:16)2023
 
 《Twisted Rational Zeros and Local-Global Principles for Linear Recurrence Sequences》也从标准的非退化子列分解出发讨论局部与整体零点。以上核查没有确定本文的参数化决策界在文献中的优先权。https://arxiv.org/abs/2609.16392
+
+## Newton 边的剩余多项式
+
+Moraes de Oliveira–Nart 从归纳赋值定义并计算剩余多项式算子，追溯了 Ore 和 Montes 的工作；Guàrdia–Montes–Nart 在局部理想计算的原文中同样使用斜率片段及其剩余算子。2026 年《Computating decomposition groups and inertia groups using Newton polygons》给出沿格点取系数的 associated polynomial 定义。因此 SLOPE_LATTICE.md 中 H 的来源是已有 Newton 多边形理论。本项目具体验证其与整数递推逐相位转移、降阶及二进隔离的关系。https://doi.org/10.1016/j.jpaa.2021.106668 · https://arxiv.org/abs/1005.1156 · https://arxiv.org/abs/2606.26888
