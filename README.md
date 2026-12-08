@@ -15,3 +15,7 @@
 
 MODULAR_ZERO_COVERS.md 给出无条件的二阶与三阶对照、固定高斯二项式序列的闭式、两个精确覆盖数和二进制输入长度。CRTProgressions.lean 核验局部三项引理与递推恒等式。用 `python crt_filter.py 217 13` 可从数值模数恢复周期 15 并判定下标 13 幸存。复现实验运行 `python experiments/crt/baseline.py`，代码只依赖 Python 标准库，原始逐行结果在同目录 run.log。论文新增章节的排版源为 modular-covers.tex。
 专用识别器的回归检查运行 `python -B -m unittest test_crt_filter`。
+
+## 任意二阶模递推
+
+BINARY_MODULAR_TAILS.md 给出短前缀和单剩余类定理、达到上界的例子，以及从离散对数搜索到尾部相位和有界模判定的归约。实现、实验脚本和原始日志在 experiments/binary-tails/。示例 `python experiments/binary-tails/binary_zeros.py 2 0 0 1 16` 对应系数 A,B，初值 x,y 和模数 m，输出截止点 8、掩码 85 及此后全零的模尾部。掩码第 i 位为 1 表示第 i 项模 m 为零。运行 `python -B experiments/binary-tails/test_queries.py` 检查计数与二分查询；运行同目录的 baseline.py 可重放穷举实验。Lean 引理用 `lean BinaryTails.lean` 校验。位复杂度为多项式的阶段截止到 prepare，finish 可能枚举长轨道。

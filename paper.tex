@@ -6,7 +6,7 @@
 \author{Working research note}\date{8 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We audit the binary size of the witness bound in the released statement of Alp\"oge. Subject to the witness-bound assertion alone, the bounded algorithm of Bacik, Ouaknine and Worrell gives a one-sided polynomial-time test for every fixed order. A separate elementary example quantifies false candidates for a predetermined product of odd primes. For one fixed positive simple order-three sequence we also determine the exact progression-cover size of a family of modular zero sets. It grows superpolynomially in the binary modulus length. We make no priority claim.
+We audit the binary size of the witness bound in the released statement of Alp\"oge. Subject to the witness-bound assertion alone, the bounded algorithm of Bacik, Ouaknine and Worrell gives a one-sided polynomial-time test for every fixed order. A separate elementary example quantifies false candidates for a predetermined product of odd primes. For one fixed positive simple order-three sequence we also determine the exact progression-cover size of a family of modular zero sets. It grows superpolynomially in the binary modulus length. For arbitrary binary recurrences a logarithmic prefix and one residue class suffice, but computing the phase includes discrete logarithm search. We make no priority claim.
 \end{abstract}
 \section{The decision reduction}
 Encode coefficients and initial terms as signed binary integers. Let $L$ be their total encoded length, $k$ the supplied recurrence length, and $M$ the largest absolute input value. We use the positive language asking whether some $u_n=0$, including $n=0$.
@@ -40,6 +40,7 @@ The construction extends to a finite nonempty set of arbitrary moduli greater th
 \]
 has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this positive sequence has minimal order two. Its companion determinant $a$ is coprime to every chosen modulus. All even indices survive and form one progression. The quantifiers allow the sequence to depend on the predetermined moduli.
 \input{modular-covers}
+\input{binary-tails}
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
 \begin{thebibliography}{9}
@@ -47,6 +48,7 @@ Experiments in this work were run and tracked with OpenResearch~\cite{openresear
 \bibitem{bow} P. Bacik, J. Ouaknine and J. Worrell, On the Complexity of the Skolem Problem at Low Orders, arXiv:2507.11234v3, 2026.
 \bibitem{hurlimann} W. H{\"u}rlimann, From the Modular Properties of (a,b)-Fibonacci Sequences to those of Generalized Lucas Sequences, IOSR J. Math. 12 (2016), 35--40.
 \bibitem{yang} S. Yang and Y. Zhong, Positivity of polynomial quotients of $q$-binomial coefficients, arXiv:2611.38489, 2026.
+\bibitem{xu} G. Xu and Y. M. Zou, Linear dynamical systems over finite rings, Journal of Algebra 321 (2009), 2149--2155.
 \bibitem{openresearch} alphaXiv, OpenResearch: The local-first harness and workspace for research agents, 2026. \url{https://github.com/alphaXiv/OpenResearch}.
 \end{thebibliography}
 \end{document}

@@ -22,3 +22,12 @@ alphaXiv 检索使用 binary recurrence、rank of apparition、zeros modulo、ar
 * S. Yang, Y. Zhong (2026)，第 2 节式 (2.4)–(2.5) 使用分子分母指标的倍数计数给出 cyclotomic 因子的指数；T. Amdeberhan, R. Tauraso (2024) 第 1 页使用标准 Gaussian polynomial。三阶序列就是高斯二项式，局部整除结构有经典来源。对这里的整数特化能直接通过素因子的乘法阶证明，不需要假设梅森数是素数。https://arxiv.org/abs/2611.38489 · https://arxiv.org/abs/2406.12332
 
 本轮未核实在先文献是否已明确给出“固定正的简单三阶递推，模数为二进制输入，精确普通并集的最优输出大小超多项式”的组合命题。还需考察一元自动机及 semilinear set 输出大小的研究。不能从这次检索推出可发表的新颖性。
+
+## 有限环像链与奇异二阶（2026-12-08）
+
+1. Guangwu Xu 与 Yi Ming Zou，Linear dynamical systems over finite rings，Journal of Algebra 321 (2009), 2149–2155。原文定理 2.1 在有限交换环 R、维数 n 上给出像链在 ⌈n log₂|R|⌉ 后稳定；例 1.1 给出模 8 的二维六步幂零实例。对数级状态瞬态有明确在先工作。本项目需额外证明坐标零点在尾部是单类。https://arxiv.org/abs/0810.3164
+2. Kantic 等，On the Dynamics of Linear Finite Dynamical Systems Over Galois Rings，2026 年预印本。第 1 页及算法讨论处理循环模上的有限动力系统，目标为周期长度和树高。其文献 [22] 指向 Xu–Zou，已追溯至原文。https://arxiv.org/abs/2604.01548
+3. Panraksa 与 Somasunderam 的有限域二阶轨道研究以 GL₂ 为出发点；Shi 等 2026 年预印本明确研究可逆二阶递推及素数与素数平方的周期。这些结论与奇异部分的单坐标零测试有不同假设。https://arxiv.org/abs/2408.09561 · https://arxiv.org/abs/2603.25343
+
+检索词包括 second-order linear recurrences、preperiod、singular、rank of apparition、finite rings、linear dynamical systems，以及 discrete logarithm、orbit problem 和 finite fields。文献中的固定点系统判定、循环长度和某一坐标的零点下标是三个不同问题。离散对数归约直接用两项指数和表示目标，方法本身初等，整体陈述未取得首创性结论。
+补充查询：OpenAlex 对短语 “modular Skolem”、联合短语 “bounded Skolem” 与 “discrete logarithm”、以及 “discrete logarithm” 与 “modular orbit problem” 的三次查询均返回零条。短语匹配会遗漏其他术语下的工作。
