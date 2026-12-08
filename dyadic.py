@@ -1,5 +1,6 @@
 """Deterministic dyadic candidate extraction and a one-sided randomized bounded Skolem test."""
 from dataclasses import dataclass
+from fractions import Fraction
 from slope_lattice import scaled_phases, slope, v2
 from random import SystemRandom
 
