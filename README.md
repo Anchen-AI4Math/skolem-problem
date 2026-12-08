@@ -35,3 +35,7 @@ RAMIFIED_PHASES.md 证明可以直接用二进制合数模数求相位，无需�
 ## 光滑局部阶
 
 SMOOTH_ORDERS.md 给出可检验的二阶子类。运行 `python -B experiments/smooth/baseline.py` 复现实验，`lean SmoothConflict.lean` 检查整数无零点族。调用 `solve(a,b,x,y,m,cutoff)` 可取得完整描述，或已解相位及剩余模数。实验目录中的 run.log 保存了原始观测。
+
+## 模筛排空区间所需的模数
+
+RETURN_TIMES.md 给出固定模数上可逆二阶系数的最长返回时间公式与移位 Fibonacci 的区间证书下界。运行 `python -B experiments/extremal/baseline.py` 与 `lean ReturnBounds.lean` 可复核实验和已形式化引理。

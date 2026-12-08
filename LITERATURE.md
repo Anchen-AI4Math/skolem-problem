@@ -51,3 +51,11 @@ alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas s
 * Pohlig 和 Hellman 的原文摘要明确给出 p−1 仅含小素因子时有限域离散对数的改进算法。SMOOTH_ORDERS.md 的逐位搜索使用这条经典路线，并在证明中单独处理复合模数商群可能非循环时的成员资格。https://doi.org/10.1109/TIT.1978.1055817
 * Williams 的原文摘要以 p+1 只有小素因子为条件，用于发现合数的因子，并说明与 Pollard 的 p−1 方法类比。这是用光滑指数和 Lucas 算术识别素因子的直接在先工作。本项目的输入允许模所有素因子的局部阶均光滑，此时提取结果可为整个合数，随后仍需恢复任意初值的共同相位。https://doi.org/10.1090/S0025-5718-1982-0658227-7
 * Helmreich 和 Webster 的全文给出固定判别式下的 Lucas 伪素数、p−(Δ/p) 类型的局部条件及其枚举；主要任务是列出伪素数。文献核查还未确定任意初值、完全不提供分解、同时输出可解部分和剩余模数的组合命题是否已有相同表述。https://arxiv.org/abs/2306.17691
+
+## 出现秩极值的历史来源
+
+* Sallé, A Maximum Value for the Rank of Apparition of Integers in Recursive Sequences, Fibonacci Quarterly 13 (1975), 159–161。已核读原刊第 159 页，其定理假设递推 Rₙ₊₁=aRₙ+bRₙ₋₁ 中 b=±1、a,Δ>0、R₀=0、R₁>0，结论为出现秩至多 2M。该页已经使用 odd p±1,p 三种界和偶因子合并时的节省。https://www.fq.math.ca/Scanned/13-2/salle.pdf
+* E. Trojovská (2020) 引言和历史引文记录 Sallé 的 Fibonacci 界及 Marques 的进一步界；固定 Fibonacci 达到该上界的例子 6·5ᵏ 不是原创。https://doi.org/10.3390/math8010124
+* Renault 的期刊摘要界定了对一般整数系数且 determinant 与模数互素时的 period、rank 和 order，其 order 是 period/rank，与本文 projective order（等于 rank）不同。2024 年后续综述主要处理 Lucas 序列周期、进入点与阶的关系。https://doi.org/10.4169/math.mag.86.5.372 · https://arxiv.org/abs/2408.14632
+
+原刊第 160 页明确列出 Fibonacci 恰在 6,30,150,750,… 达到 2M，并给出 Pell 情形 4M/3 的等号例；第 161 页用 a=4,b=6 及 3|M 说明一般系数可能没有正下标模零点。该反例有 gcd(b,M)>1，恰落在本文可逆假设之外。补查有限环射影线性群元阶的索引时，所返条目主要涉及有限域或其他环上图结构，尚未定位到完整极值公式的先前出处。https://www.fq.math.ca/Scanned/13-2/salle.pdf
