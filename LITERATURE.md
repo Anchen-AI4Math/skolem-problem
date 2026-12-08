@@ -31,3 +31,9 @@ alphaXiv 检索使用 binary recurrence、rank of apparition、zeros modulo、ar
 
 检索词包括 second-order linear recurrences、preperiod、singular、rank of apparition、finite rings、linear dynamical systems，以及 discrete logarithm、orbit problem 和 finite fields。文献中的固定点系统判定、循环长度和某一坐标的零点下标是三个不同问题。离散对数归约直接用两项指数和表示目标，方法本身初等，整体陈述未取得首创性结论。
 补充查询：OpenAlex 对短语 “modular Skolem”、联合短语 “bounded Skolem” 与 “discrete logarithm”、以及 “discrete logarithm” 与 “modular orbit problem” 的三次查询均返回零条。短语匹配会遗漏其他术语下的工作。
+
+## 相位证书的文献边界（2026-12-08）
+
+alphaXiv 针对 Skolem、modular、orbit problem、discrete logarithm、unambiguous 与 linear recurrences 检索。Dong–Shafrir 的首页给出任意有限表示的有限生成正特征交换环上 Skolem 问题的可判定性，明确使用了不同的输入模型。Bacik 等关于 p-adic Skolem 的论文讨论 p 进解析零点，所求对象不同。另一个检索结果 arXiv:2403.00098 已撤回，未用作证据。本轮未定位明确写出“输入二进制复合模数，二阶有界模零点判定属于 UP∩coUP”的既有陈述。有限域循环群、Hensel 型的一阶提升及已分解阶的验证均为标准素材，不能以检索无命中主张原创。https://arxiv.org/abs/2510.27603 · https://arxiv.org/abs/2504.14413
+
+理论核验器使用 Agrawal、Kayal、Saxena 的确定性多项式素性判定定理。程序走另一条路线：给出并核验 p−1 的完整分解与生成元；其可能非唯一是实现与无歧义语言证明的实质区别。https://annals.math.princeton.edu/2004/160-2/p12
