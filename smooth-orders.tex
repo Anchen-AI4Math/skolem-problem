@@ -1,0 +1,17 @@
+\section{Smooth local orders without factoring the modulus}
+After the preceding reductions, let $R$ be the remaining factor coprime to $2A\Delta$, and let $\alpha$ be the normalized unit state. Write $[t]$ for the class of $t$ modulo scalar units in the quadratic algebra with $t^2=Bt+A$. Fix an integer $S\ge2$.
+\begin{proposition}
+In deterministic bit time polynomial in $S$ and in the binary input length, one can extract the largest divisor $D$ of $R$ on which all prime-level orders of $[t]$ are $S$-smooth, and compute the complete modular zero phase on $D$ or certify its absence. No factorization of $R$ is required.
+\end{proposition}
+\begin{proof}
+The algebra modulo $p\mid R$ is split or a quadratic field, hence its projective unit group has order $p-1$ or $p+1$. Form
+\[
+ E=\prod_{\ell\le\min(S,R+1),\,\ell\ \mathrm{prime}}\ell^{\lfloor\log_\ell(R+1)\rfloor}.
+\]
+Writing $t^E=u+vt\bmod R$, set $h=\gcd(R,v)$ and $D=\gcd(R,h^{\lceil\log_2(R+1)\rceil})$. The primes dividing $h$ are exactly those with order dividing $E$, and $D$ contains all their powers in $R$. Return immediately for $h=1$. Otherwise strip prime divisors from $E$ by scalarity tests to obtain the exact order $d$ modulo $h$. Starting with $r=0,k=1$, choose a prime $\ell\mid d/k$. Test the $\ell$ digits $j$ for which
+\[
+ [(\alpha t^r)^{d/(k\ell)}(t^{d/\ell})^j]=1.
+\]
+Every true phase $n\equiv r\bmod k$ supplies a passing digit $(n-r)/k\bmod\ell$; at most one passes by the order of $[t^{d/\ell}]$. If none passes, the phase is absent. Update $(r,k)$ to $(r+jk,k\ell)$ until $k=d$, then test $[\alpha t^r]=1$. This final test and the exact order certify the entire solution class even over a noncyclic ambient group. Lift from $h$ to $D$ by the preceding composite precision lemma. Since $\log_2 E\le S\log_2(R+1)$, digit search, order stripping and lifting have the claimed bit complexity.
+\end{proof}
+This uses the classical smooth-order discrete logarithm method~\cite{ph}. Smooth-exponent gcd extraction for Lucas sequences has antecedents in factoring algorithms~\cite{williams}. We make no priority claim for these ingredients. For example, $2^n-36$ has zeros at $0\bmod4$ modulo $5$ and $1\bmod8$ modulo $17$. The incompatible phases give an integer nonvanishing certificate for every recurrence with initial terms $-35,-34$ and coefficients $A=-2-85k,B=3$ for $k\in\mathbb Z$.

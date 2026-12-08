@@ -45,3 +45,9 @@ alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas s
 * Kimura 的《On Lucas zeta functions and Laxton groups》首页明确给出了初值对在二次代数中的表示以及模标量单位的 Laxton 群，并引用 Laxton 1969 年《On groups of linear recurrences. I》。这确认上轮用到的二次代数语言有直接在先来源。Kimura 使用的系数坐标与本文相差基变换。https://arxiv.org/abs/2611.40834
 * Ross、Shen 与 Cai《Cyclotomic Congruences and Lucas Sequences》从经典 Lucas 估值出发研究同余；Cera da Conceição《Explicit Prime Densities for Lucas Sequence Rank Divisibility》首页的出现秩采用初值 (0,1)。须区分“基准序列首次命中的正下标”与“任意初值所对应的余数”。https://arxiv.org/abs/2512.03468 · https://arxiv.org/abs/2604.20014
 * Saunders 与 Stephens 的《Residues of Terms of Lucas Sequences Modulo 3^k》研究特定参数及初值下的剩余值频率。本次没有在所读条目中核实任意初值、未分解合数输入和端到端确定性位时间三者并存的既有算法。OpenAlex 返回《The p-Adic Valuation of Lucas Sequences》的 DOI，当前读取接口未取得全文，故未将其某个定理当作证明依据。https://arxiv.org/abs/2511.00722 · https://doi.org/10.1080/00150517.2016.12427821
+
+## 光滑阶方法的在先工作
+
+* Pohlig 和 Hellman 的原文摘要明确给出 p−1 仅含小素因子时有限域离散对数的改进算法。SMOOTH_ORDERS.md 的逐位搜索使用这条经典路线，并在证明中单独处理复合模数商群可能非循环时的成员资格。https://doi.org/10.1109/TIT.1978.1055817
+* Williams 的原文摘要以 p+1 只有小素因子为条件，用于发现合数的因子，并说明与 Pollard 的 p−1 方法类比。这是用光滑指数和 Lucas 算术识别素因子的直接在先工作。本项目的输入允许模所有素因子的局部阶均光滑，此时提取结果可为整个合数，随后仍需恢复任意初值的共同相位。https://doi.org/10.1090/S0025-5718-1982-0658227-7
+* Helmreich 和 Webster 的全文给出固定判别式下的 Lucas 伪素数、p−(Δ/p) 类型的局部条件及其枚举；主要任务是列出伪素数。文献核查还未确定任意初值、完全不提供分解、同时输出可解部分和剩余模数的组合命题是否已有相同表述。https://arxiv.org/abs/2306.17691

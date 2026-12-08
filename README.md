@@ -31,3 +31,7 @@ PHASE_CERTIFICATES.md 证明二阶有界模零点判定属于 UP∩coUP。PhaseL
 ## 判别式支撑模数上的确定性算法
 
 RAMIFIED_PHASES.md 证明可以直接用二进制合数模数求相位，无需提供分解或素数相位见证。实现及逐项实验在 experiments/ramified/。运行 `python -B experiments/ramified/ramified.py -1 8 0 1 225` 可得到 0 mod 75；初值改为 15,121 后尾部为空。若输出 answer=None，请把 relative_class 同 residual 上的归一化尾部条件相交。运行 `python -B experiments/ramified/test_ramified.py`、`lean RamifiedBase.lean` 可复核边界情况和整数无零点族；运行同目录 baseline.py 可复现实验。
+
+## 光滑局部阶
+
+SMOOTH_ORDERS.md 给出可检验的二阶子类。运行 `python -B experiments/smooth/baseline.py` 复现实验，`lean SmoothConflict.lean` 检查整数无零点族。调用 `solve(a,b,x,y,m,cutoff)` 可取得完整描述，或已解相位及剩余模数。实验目录中的 run.log 保存了原始观测。
