@@ -13,3 +13,12 @@
 alphaXiv 初检覆盖 Skolem Problem、Bounded Skolem、arithmetic circuit identity testing、linear recurrence sequences、Alpöge；再检 Alpöge + Skolem + coRP 与 EqSLP + arithmetic circuit identity testing + Skolem。候选另含 2409.01221（四阶）、2504.14413（p-adic）、2607.15510（猜想性判定）、2204.13417 和 2308.01152（条件性途径）。这些条目供后续精读。给定的 2612.abc-vojta-announced-results 页面读取失败，不能据此引用作者或定理。Google 查询连接重置。HN 联合查询返回两项评论，MathOverflow 的 Alpöge 查询与有限的回复抽查没有给出明确的当日优先权材料。这些检索可能遗漏未索引网页、讨论和私人交流。
 
 截至本次检索，已定位到 BOW 对归约路线的明确表述和 Waterloo 对多项式高度的明确表述。没有核实谁首先将两者套用于这批声明。条件性 coRP 属于直接应用；本文的可复查工作是核对原始量词、位长、转置系数约定与奇异递推的接口。
+
+## 模零点与等差数列表示（2026-12-08）
+
+alphaXiv 检索使用 binary recurrence、rank of apparition、zeros modulo、arithmetic progressions、idempotents；另查 Gaussian binomial、cyclotomic、q-Lucas。OpenAlex 检索到二阶递推的既有工作，关于三阶精确覆盖的长查询连接重置。查读的资料中：
+
+* W. Hürlimann (2016)，第 1–2 页回顾广义 Fibonacci 递推的 period、rank、multiplier 和 restricted period，并研究向广义 Lucas 初值推广的条件。二阶单类结论在此作自足的轨道论证，不主张二阶结果的优先权。https://doi.org/10.9790/5728-1205023540
+* S. Yang, Y. Zhong (2026)，第 2 节式 (2.4)–(2.5) 使用分子分母指标的倍数计数给出 cyclotomic 因子的指数；T. Amdeberhan, R. Tauraso (2024) 第 1 页使用标准 Gaussian polynomial。三阶序列就是高斯二项式，局部整除结构有经典来源。对这里的整数特化能直接通过素因子的乘法阶证明，不需要假设梅森数是素数。https://arxiv.org/abs/2611.38489 · https://arxiv.org/abs/2406.12332
+
+本轮未核实在先文献是否已明确给出“固定正的简单三阶递推，模数为二进制输入，精确普通并集的最优输出大小超多项式”的组合命题。还需考察一元自动机及 semilinear set 输出大小的研究。不能从这次检索推出可发表的新颖性。

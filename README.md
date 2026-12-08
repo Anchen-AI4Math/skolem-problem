@@ -10,3 +10,8 @@
 * 基线逐步生成精确整数和模 1155 的状态，用真零点指标集合检查候选覆盖。对各扫描单独计时三次取中位数，再单独测一次 tracemalloc 峰值（含输出索引列表）。这两列衡量筛选与精确扫描本身，筛选耗时不含候选的精确复核。
 
 项目自有 Lean 文件验证递推模筛和逻辑蕴含。条件性复杂度证明使用明确列出的外部文献和未证声明；研究计划中的其余问题保持开放。
+
+## 固定三阶递推的精确候选表示
+
+MODULAR_ZERO_COVERS.md 给出无条件的二阶与三阶对照、固定高斯二项式序列的闭式、两个精确覆盖数和二进制输入长度。CRTProgressions.lean 核验局部三项引理与递推恒等式。用 `python crt_filter.py 217 13` 可从数值模数恢复周期 15 并判定下标 13 幸存。复现实验运行 `python experiments/crt/baseline.py`，代码只依赖 Python 标准库，原始逐行结果在同目录 run.log。论文新增章节的排版源为 modular-covers.tex。
+专用识别器的回归检查运行 `python -B -m unittest test_crt_filter`。
