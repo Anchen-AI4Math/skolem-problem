@@ -39,3 +39,7 @@ SMOOTH_ORDERS.md 给出可检验的二阶子类。运行 `python -B experiments/
 ## 模筛排空区间所需的模数
 
 RETURN_TIMES.md 给出固定模数上可逆二阶系数的最长返回时间公式与移位 Fibonacci 的区间证书下界。运行 `python -B experiments/extremal/baseline.py` 与 `lean ReturnBounds.lean` 可复核实验和已形式化引理。
+
+## 任意阶的素数幂模筛
+
+PRIME_POWER_COVERS.md 给出随精度增长仍有有界个尾部同余类的算法，包括非可逆输入。`python -B experiments/prime-cover/baseline.py` 复现实验，`lean CubicObstruction.lean` 核查一族不可约三阶整数递推的全下标无零点证书。

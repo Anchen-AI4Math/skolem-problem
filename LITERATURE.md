@@ -59,3 +59,10 @@ alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas s
 * Renault 的期刊摘要界定了对一般整数系数且 determinant 与模数互素时的 period、rank 和 order，其 order 是 period/rank，与本文 projective order（等于 rank）不同。2024 年后续综述主要处理 Lucas 序列周期、进入点与阶的关系。https://doi.org/10.4169/math.mag.86.5.372 · https://arxiv.org/abs/2408.14632
 
 原刊第 160 页明确列出 Fibonacci 恰在 6,30,150,750,… 达到 2M，并给出 Pell 情形 4M/3 的等号例；第 161 页用 a=4,b=6 及 3|M 说明一般系数可能没有正下标模零点。该反例有 gcd(b,M)>1，恰落在本文可逆假设之外。补查有限环射影线性群元阶的索引时，所返条目主要涉及有限域或其他环上图结构，尚未定位到完整极值公式的先前出处。https://www.fq.math.ca/Scanned/13-2/salle.pdf
+
+## 高阶素数幂与有效插值
+
+* Bacik–Ouaknine–Worrell 定理 2.5 在 p>d+1 且 p 不整除常数项时，已明确给出 Strassmann 指数 ≤d−1，并用 Cayley–Hamilton、Mahler 系数和阶乘估值证明；作者追溯到参考 [24, Lemma 2]。本项目的大素数界及核心插值步骤对应该方法。其引理 3.3 还给出缩放后估值至多线性增加；本文后续检验小素数与非可逆输入的统一参数复杂度。https://arxiv.org/abs/2507.11234
+* Bodin–Drouin, Solutions of a polynomial equation modulo a prime power, Lemma 4.4、§7.1、Prop. 7.2 已给出归一化剩余次数、根树宽度与有限模数解集的球覆盖，并列出更早来源。本项目的多项式模根压缩直接采用这个机制。https://arxiv.org/abs/2510.07168
+* Mukhamedov 研究局部插值的有限精度 Strassmann 证书以及余类细化；Bacik–Ouaknine–Purser–Worrell 区分精确 p 进零点、重根和整数命中。前者的解析指标、后者在 p 进 Schanuel 猜想下的终止性均应与给定精度的整除零点区分。https://arxiv.org/abs/2607.14339 · https://arxiv.org/abs/2504.14413
+* Tonelli-Cueto 研究平方自由 p 进多项式的根隔离；Shin 研究三维范数环中局部迹函数的奇异支及特殊三次提升机制。它们都构成本轮的相关在先研究。https://arxiv.org/abs/2203.07016 · https://arxiv.org/abs/2605.21939

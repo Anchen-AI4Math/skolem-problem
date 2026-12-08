@@ -1,0 +1,19 @@
+{"seed": 20261208, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "a6c363a1f2350ecf5fcafb438c4742f1f2041c48"}
+::orx:: {"phase": "exhaustive", "step": 0, "of": 3, "unit": "precisions"}
+::orx:: {"step": 1, "m": {"tested": 64}}
+::orx:: {"step": 2, "m": {"tested": 128}}
+::orx:: {"step": 3, "m": {"tested": 192}}
+::orx:: {"phase": "mixed", "step": 0, "of": 6, "unit": "batches"}
+::orx:: {"step": 1, "m": {"tested": 216}}
+::orx:: {"step": 2, "m": {"tested": 240}}
+::orx:: {"step": 3, "m": {"tested": 264}}
+::orx:: {"step": 4, "m": {"tested": 288}}
+::orx:: {"step": 5, "m": {"tested": 312}}
+::orx:: {"step": 6, "m": {"tested": 336}}
+::orx:: {"phase": "structured", "step": 0, "of": 5, "unit": "families"}
+::orx:: {"step": 1, "m": {"tested": 338}}
+::orx:: {"step": 2, "m": {"tested": 340}}
+::orx:: {"step": 3, "m": {"tested": 342}}
+::orx:: {"step": 4, "m": {"tested": 344}}
+::orx:: {"step": 5, "m": {"tested": 345}}
+{"summary": true, "small": {"inputs": 336, "singular": 155, "positions": 10237, "max_branch_width": 1}, "delayed_nodes": [3, 4, 7, 18], "planted": {"precision": 72, "modulus_bits": 168, "largest_phase_bits": 93, "classes": 2, "tree_nodes": 141, "seconds": 0.2718709999899147, "peak_python_bytes": 21068}, "mismatches": 0}
