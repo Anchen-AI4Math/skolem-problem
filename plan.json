@@ -1,1 +1,1 @@
-{"plan":[{"phase":"exhaustive","of":3,"unit":"coefficients"},{"phase":"mixed","of":4,"unit":"orders"},{"phase":"structured","of":4,"unit":"batches"}]}
+{"plan":[{"phase":"certificates","of":4,"unit":"precisions"},{"phase":"crosscheck","of":5,"unit":"orders"},{"phase":"weights","of":4,"unit":"weights"}]}

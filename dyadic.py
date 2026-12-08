@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import gcd
 from random import SystemRandom
 
+from sample_tree import partition, stable_contents, zero_classes
 from prime_cover import identity, matpow, matvec, solve as cover, tail_matrix
 
 
@@ -63,11 +64,13 @@ class Isolation:
     stats: dict
 
 
-def isolate(coefficients, initial, bound):
+def isolate(coefficients, initial, bound, *, kernel="polynomial"):
+    if kernel not in ("samples","polynomial"):
+        raise ValueError("unknown isolation kernel")
     d = len(coefficients)
     if d < 1 or d != len(initial) or bound < 0:
         raise ValueError("expected an order >=1 and a nonnegative inclusive bound")
-    stats = dict(rank_drops=0,fractional=0,mixed=0,max_precision=0,max_depth=0)
+    stats = dict(rank_drops=0,fractional=0,mixed=0,max_precision=0,max_depth=0,sample_nodes=0)
     candidates = []
     first = next((i for i,a in enumerate(coefficients) if a), d)
     for n in range(min(first,bound+1)):
@@ -107,8 +110,7 @@ def isolate(coefficients, initial, bound):
             _,base,_,_ = tail_matrix(companion,2,1,singular)
             h = 2*base
             samples = terms(a,v,2*k*h)
-            retained = set()
-            max_val = 0
+            retained = {}
             for z in range(min(h,local_limit+1)):
                 reduced,state,det = minimal(samples[z::h],k)
                 if len(reduced)<k:
@@ -117,11 +119,15 @@ def isolate(coefficients, initial, bound):
                     if witness is not None:
                         return witness
                 else:
-                    retained.add(z)
-                    max_val = max(max_val,valuation(det))
+                    retained[z] = valuation(det)
             if not retained:
                 continue
-            precision = max_val + max(1,2*k-2)*(local_limit+1).bit_length() + 1
+            K = max(1,2*k-2)
+            if kernel == "samples":
+                contents = stable_contents(a,v,h,retained)
+                precision = max(contents.values()) + K*(local_limit+1).bit_length() + (K-K.bit_count()) + 1
+            else:
+                precision = max(retained.values()) + K*(local_limit+1).bit_length() + 1
             stats["max_precision"] = max(stats["max_precision"],precision)
             cutoff = k*precision if singular else 0
             for n,value in enumerate(terms(a,v,min(cutoff,local_limit+1))):
@@ -129,10 +135,16 @@ def isolate(coefficients, initial, bound):
                     return origin+spacing*n
             if cutoff>local_limit:
                 continue
-            result = cover(a,v,2,precision)
-            if result.stride != h or result.cutoff != cutoff:
-                raise ArithmeticError("inconsistent dyadic decomposition")
-            for residue,period in result.classes:
+            if kernel == "samples":
+                leaves,nodes = partition(a,v,h,precision,cutoff,retained)
+                stats["sample_nodes"] += nodes
+                classes = zero_classes(leaves,h,precision,cutoff)
+            else:
+                result = cover(a,v,2,precision)
+                if result.stride != h or result.cutoff != cutoff:
+                    raise ArithmeticError("inconsistent dyadic decomposition")
+                classes = result.classes
+            for residue,period in classes:
                 if residue%h not in retained:
                     continue
                 n = cutoff+(residue-cutoff)%period
@@ -149,9 +161,9 @@ def isolate(coefficients, initial, bound):
     return Isolation(witness,() if witness is not None else tuple(sorted(candidates)),stats)
 
 
-def decide(coefficients, initial, bound, rng=None):
+def decide(coefficients, initial, bound, rng=None, *, kernel="polynomial"):
     """True on every YES input. False with probability >=1/2 on every NO input."""
-    data = isolate(coefficients,initial,bound)
+    data = isolate(coefficients,initial,bound,kernel=kernel)
     if data.witness is not None:
         return True
     if not data.candidates:
