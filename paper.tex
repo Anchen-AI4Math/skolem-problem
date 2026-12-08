@@ -6,7 +6,7 @@
 \author{Working research note}\date{9 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We give a research proof of a uniform one-sided randomized algorithm for Bounded Skolem in time $2^{O(d^2)}(L+1)^{O(1)}$, where $d$ is the recurrence order and $L$ includes the binary search bound. Dyadic slope normalization preserves zero indices. On branches of unchanged minimal order an integer Hankel determinant bounds the precision needed to observe a unit component, and branches of lower order are handled recursively. This refines the parameter dependence sought in the fixed-order approach of Bacik, Ouaknine and Worrell. An extension to unbounded Skolem assumes the announced short-witness assertion. We also analyze finite prime-power zeros, binary modular phases and limits of divisibility certificates. The uniform proof has not undergone independent peer review.
+We give a research proof of a uniform one-sided randomized algorithm for Bounded Skolem in time $2^{O(d)}(L+1)^{O(1)}$, where $d$ is the recurrence order and $L$ includes the binary search bound. Dyadic slope normalization preserves zero indices. On branches of unchanged minimal order an integer Hankel determinant bounds the precision needed to observe a unit component, and branches of lower order are handled recursively. This refines the parameter dependence sought in the fixed-order approach of Bacik, Ouaknine and Worrell. An extension to unbounded Skolem assumes the announced short-witness assertion. We also analyze finite prime-power zeros, binary modular phases and limits of divisibility certificates. The uniform proof has not undergone independent peer review.
 \end{abstract}
 \section{The decision reduction}
 Encode coefficients and initial terms as signed binary integers. Let $L$ be their total encoded length, $k$ the supplied recurrence length, and $M$ the largest absolute input value. We use the positive language asking whether some $u_n=0$, including $n=0$.
@@ -47,12 +47,14 @@ has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this 
 \input{return-times}
 \input{prime-power-covers}
 \input{dyadic-isolation}
+\input{amortized-stride}
 \input{sample-certificates}
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
 \begin{thebibliography}{9}
 \bibitem{archive} L. Alp\"oge, released Lean statements, \url{https://alpo.ge/statements_only.tar.gz}, snapshot checked 8 December 2026.
 \bibitem{bow} P. Bacik, J. Ouaknine and J. Worrell, On the Complexity of the Skolem Problem at Low Orders, arXiv:2507.11234v3, 2026.
+\bibitem{kelmendi} E. Kelmendi, Computing the Density of the Positivity Set for Linear Recurrence Sequences, Logical Methods in Computer Science 19(4), 16, 2023. \url{https://doi.org/10.46298/lmcs-19(4:16)2023}.
 \bibitem{hurlimann} W. H{\"u}rlimann, From the Modular Properties of (a,b)-Fibonacci Sequences to those of Generalized Lucas Sequences, IOSR J. Math. 12 (2016), 35--40.
 \bibitem{yang} S. Yang and Y. Zhong, Positivity of polynomial quotients of $q$-binomial coefficients, arXiv:2611.38489, 2026.
 \bibitem{xu} G. Xu and Y. M. Zou, Linear dynamical systems over finite rings, Journal of Algebra 321 (2009), 2149--2155.

@@ -76,3 +76,9 @@ BOW 第 3.2 引理选 p>d+1 且 p∤a₀，p 的上界取决于 (d+1)!|a₀| 的
 ## 二进制估值树与单叶证书（12 月 9 日）
 
 Antony 与 Barman 的三阶递推论文研究 Tribonacci 估值猜想推广及阶乘丢番图应用。Boultinghouse 等讨论奇素数下二次多项式的估值树；Snyder 分析多项式乘积的估值树和终端节点。此处对既有估值树概念不作首创主张。当前测试的是任意阶有限精度递推、从 k+1 个样本验证整片进程，以及这些证书在统一有界隔离证明中的精度接口。https://arxiv.org/abs/2402.18279 · https://arxiv.org/abs/2309.16637 · https://arxiv.org/abs/2308.11718
+
+## 统一消退化步长与单条递归路径
+
+Kelmendi（LMCS 2023）§3.1、定理 3.2 引 Everest、van der Poorten、Shparlinski 与 Ward 的《Recurrence Sequences》(2003)，给出一个公共周期至多 2^{O(d√log d)}，其全部剩余类子序列均非退化或恒零。定理在此处依 Kelmendi 正文核读，专著原定理尚未直接复核。同节明确使用不同特征根的商及其单位根阶的最小公倍数。本文的单指数估计只覆盖使局部算法递归的碰撞，允许终端剩余类仍退化。两者所界定的步长具有不同的用途。https://doi.org/10.46298/lmcs-19(4:16)2023
+
+《Twisted Rational Zeros and Local-Global Principles for Linear Recurrence Sequences》也从标准的非退化子列分解出发讨论局部与整体零点。以上核查没有确定本文的参数化决策界在文献中的优先权。https://arxiv.org/abs/2609.16392
