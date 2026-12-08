@@ -1,0 +1,15 @@
+# 文献与优先权（检索截至 2026-12-08）
+
+## 直接证据
+
+1. P. Bacik, J. Ouaknine, J. Worrell, *On the Complexity of the Skolem Problem at Low Orders*, arXiv:2507.11234v3。第 1–3 页限定二进制输入与非零末系数，定理 3.1 对每一固定阶给出 Bounded Skolem 到 EqSLP 的析取归约；典型步骤有 p-adic 插值、缩小剩余类、矩阵幂电路及乘积电路。定理 3.6 处理有界零集表示，推论 3.7 给出四阶无界结果。**第 14 页结论已明确指出，指数大小的零点界将给出无界到有界的多项式时间归约。** 作者以非退化序列的最大零点来讨论这一途径；存在性问题只需要一个短见证。归约思路有明确在先文献。https://arxiv.org/abs/2507.11234
+2. A. Schönhage, *On the power of random access machines* (1979), pp. 520–529，是上述文献参考 [20] 给出的 EqSLP ∈ coRP 来源。本次通过 BOW 核对了引用及其使用，未独立复核 1979 年原证明。这里是无变量整数电路的零测试。任意多项式电路的确定性 PIT 进展不能直接当作本问题的确定性算法。
+3. V. Shirandami, *Pseudo-Effectivity in the Skolem–Mahler–Lech Theorem*，2026 年预印本。首页区分有效界与允许受控例外集的伪有效界。高阶有特征根高度条件，不能用它替换全称的输入假设。https://arxiv.org/abs/2609.32901
+4. P. Bacik, *Twisted Rational Zeros and Local-Global Principles for Linear Recurrence Sequences*，2026 年预印本。第 1–2 页说明限制模数为素数幂的局部整体强化有反例；其整数指标可为负，与基线的有限非负指标问题不同。须区分“每个模数都存在某个指标”和“同一个指标在多个模数下幸存”。https://arxiv.org/abs/2609.16392
+5. Waterloo 文本第 40、41 节和附录给出声明含义、日期及指纹，已指出固定阶时 B 对 M 为多项式。该页未检得 coRP。数论假设直接取自作者归档，不以二手说明充当证明。https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#st-SkolemProblem
+
+## 检索范围及遗漏
+
+alphaXiv 初检覆盖 Skolem Problem、Bounded Skolem、arithmetic circuit identity testing、linear recurrence sequences、Alpöge；再检 Alpöge + Skolem + coRP 与 EqSLP + arithmetic circuit identity testing + Skolem。候选另含 2409.01221（四阶）、2504.14413（p-adic）、2607.15510（猜想性判定）、2204.13417 和 2308.01152（条件性途径）。这些条目供后续精读。给定的 2612.abc-vojta-announced-results 页面读取失败，不能据此引用作者或定理。Google 查询连接重置。HN 联合查询返回两项评论，MathOverflow 的 Alpöge 查询与有限的回复抽查没有给出明确的当日优先权材料。这些检索可能遗漏未索引网页、讨论和私人交流。
+
+截至本次检索，已定位到 BOW 对归约路线的明确表述和 Waterloo 对多项式高度的明确表述。没有核实谁首先将两者套用于这批声明。条件性 coRP 属于直接应用；本文的可复查工作是核对原始量词、位长、转置系数约定与奇异递推的接口。

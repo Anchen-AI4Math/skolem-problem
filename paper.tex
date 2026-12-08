@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\title{A conditional fixed-order Skolem reduction and a limitation of fixed modular filters}
+\author{Working research note}\date{8 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We audit the binary size of the witness bound in the released statement of Alp\"oge. Subject to the witness-bound assertion alone, the bounded algorithm of Bacik, Ouaknine and Worrell gives a one-sided polynomial-time test for every fixed order. A separate elementary example quantifies false candidates for a predetermined product of odd primes. We make no priority claim for either observation.
+\end{abstract}
+\section{The decision reduction}
+Encode coefficients and initial terms as signed binary integers. Let $L$ be their total encoded length, $k$ the supplied recurrence length, and $M$ the largest absolute input value. We use the positive language asking whether some $u_n=0$, including $n=0$.
+
+\begin{proposition}
+Assume the component \texttt{skolemBound\_explicit} of the archived Skolem statement~\cite{archive}. For every fixed $d$, the Skolem problem on integer recurrences presented with length at most $d$ belongs to $\mathrm{coRP}$.
+\end{proposition}
+\begin{proof}
+Write $F=k!$, $P=((2F)^{F+1})!$. For $k\ge1$, the intermediate quantity $R$ in the source equals
+\[
+ k^2 (2P)^k F k^{k^2}(M+1)^{P+k^2}.
+\]
+The remaining expression for $T$ is affine in $R$ and $M$ with coefficients depending only on $k$, including a fixed-height tower at $2k+F+440$. The bound $B$ is affine in $T$. Thus $B(k,M)\le B(k,1)(M+1)^{P+k^2}$ and its binary length is $O_k(1+\log(M+1))$. The integer formula is evaluable by binary arithmetic in time polynomial in $L$ at each fixed $k$. Take a maximum over $k\le d$.
+
+The length-zero convention gives an immediate yes. In chronological coefficient order write $u_{m+k}=\sum_{i<k}a_i u_{m+i}$. For all zero coefficients, $u_k=0$. Otherwise let $t$ be the least index with $a_t\ne0$. Check the first $t$ terms directly. The suffix starting at $t$ satisfies the shortened recurrence with coefficients $a_t,\ldots,a_{k-1}$ and initial terms $u_t,\ldots,u_{k-1}$. Its characteristic polynomial has nonzero constant term. The hypothesis makes the suffix decision equivalent to the bounded problem on $[0,B(k-t,M)]$. Apply Theorem~3.1 of~\cite{bow} once. Its positive instances are accepted surely, and negative instances rejected with probability at least one half.
+\end{proof}
+The arithmetic-circuit test in this argument uses the published candidate-isolation algorithm. Short binary witnesses alone do not provide candidate isolation. The degree of the running-time polynomial may depend on $d$.
+
+\section{An elementary filter obstruction}
+\begin{proposition}
+For every finite nonempty set of odd primes, there exists a strictly positive, simple, nondegenerate integer recurrence of minimal order two with coprime initial terms whose indices surviving the simultaneous divisibility tests are exactly the odd integers.
+\end{proposition}
+\begin{proof}
+Let $Q$ be the product of the primes. Set $u_n=(Q-1)^n+1$. Its characteristic roots $1,Q-1$ are distinct positive integers with non-torsion ratio. Both coefficients in the exponential sum are nonzero, so the order is two. The first terms $2,Q$ are coprime. All terms are positive and $u_n\equiv(-1)^n+1\bmod Q$. Since $Q$ is odd and exceeds one, this residue vanishes exactly at odd indices.
+\end{proof}
+On $[0,N]$ this gives $\lfloor(N+1)/2\rfloor$ spurious indices. A single progression represents all of them. This distinction matters when analyzing algorithms that can process residue classes in bulk.
+
+The construction extends to a finite nonempty set of arbitrary moduli greater than one. Let $q$ be their least common multiple, put $a=2q-1$, and define $v_0=q$ and $v_{n+1}=v_n+a^n$. The initial terms $q,q+1$ are coprime. The two-step increment $(1+a)a^n$ is divisible by $q$, so the successive residues alternate between zero and one for every modulus in the set. The closed form
+\[
+ v_n=q-\frac{1}{a-1}+\frac{a^n}{a-1}
+\]
+has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this positive sequence has minimal order two. Its companion determinant $a$ is coprime to every chosen modulus. All even indices survive and form one progression. The quantifiers allow the sequence to depend on the predetermined moduli.
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
+\begin{thebibliography}{9}
+\bibitem{archive} L. Alp\"oge, released Lean statements, \url{https://alpo.ge/statements_only.tar.gz}, snapshot checked 8 December 2026.
+\bibitem{bow} P. Bacik, J. Ouaknine and J. Worrell, On the Complexity of the Skolem Problem at Low Orders, arXiv:2507.11234v3, 2026.
+\bibitem{openresearch} alphaXiv, OpenResearch: The local-first harness and workspace for research agents, 2026. \url{https://github.com/alphaXiv/OpenResearch}.
+\end{thebibliography}
+\end{document}
