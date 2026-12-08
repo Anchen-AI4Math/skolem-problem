@@ -48,3 +48,7 @@ RETURN_TIMES.md 给出固定模数上可逆二阶系数的最长返回时间公�
 ## 任意阶的素数幂模筛
 
 PRIME_POWER_COVERS.md 给出随精度增长仍有有界个尾部同余类的算法，包括非可逆输入。`python -B experiments/prime-cover/baseline.py` 复现实验，`lean CubicObstruction.lean` 核查一族不可约三阶整数递推的全下标无零点证书。
+
+## Hankel 引理与可核查的取样证书（12 月 9 日）
+
+SAMPLED_PRECISION.md 给出任意维 Hankel 精度界的 Lean 对应关系、叶子判据及只取递推样本的隔离方法。formal/ 是锁定 mathlib 的独立 Lean 包。运行 `python -B experiments/sample-certificates/baseline.py` 复现实验；当前目录下的 `dyadic.decide(a,v,N,kernel="samples")` 使用取样后端。多项式后端保留为默认值与对照。

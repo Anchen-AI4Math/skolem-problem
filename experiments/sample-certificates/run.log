@@ -1,0 +1,18 @@
+{"seed": 20261208, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "efc58c75d838b33aa0a59bd1a932d628e98a4ab2"}
+::orx:: {"phase": "certificates", "step": 0, "of": 4, "unit": "precisions"}
+::orx:: {"step": 1, "m": {"tested": 64}}
+::orx:: {"step": 2, "m": {"tested": 128}}
+::orx:: {"step": 3, "m": {"tested": 192}}
+::orx:: {"step": 4, "m": {"tested": 256}}
+::orx:: {"phase": "crosscheck", "step": 0, "of": 5, "unit": "orders"}
+::orx:: {"step": 1, "m": {"tested": 296}}
+::orx:: {"step": 2, "m": {"tested": 336}}
+::orx:: {"step": 3, "m": {"tested": 376}}
+::orx:: {"step": 4, "m": {"tested": 416}}
+::orx:: {"step": 5, "m": {"tested": 456}}
+::orx:: {"phase": "weights", "step": 0, "of": 4, "unit": "weights"}
+::orx:: {"step": 1, "m": {"tested": 457}}
+::orx:: {"step": 2, "m": {"tested": 458}}
+::orx:: {"step": 3, "m": {"tested": 459}}
+::orx:: {"step": 4, "m": {"tested": 460}}
+{"summary": true, "small": {"partitions": 356, "leaves": 2978, "tamper_rejections": 1068, "bounded": 100}, "controlled": [{"weight_bits": 0, "polynomial": {"seconds_median": 0.0912695999868447, "precision": 221, "candidates": 1, "peak_python_bytes": 90932}, "samples": {"seconds_median": 0.01364189999003429, "precision": 205, "candidates": 1, "peak_python_bytes": 227336}}, {"weight_bits": 24, "polynomial": {"seconds_median": 0.1371889000001829, "precision": 269, "candidates": 1}, "samples": {"seconds_median": 0.013989900005981326, "precision": 205, "candidates": 1}}, {"weight_bits": 96, "polynomial": {"seconds_median": 0.3498486000025878, "precision": 413, "candidates": 1}, "samples": {"seconds_median": 0.013625499996123835, "precision": 205, "candidates": 1}}, {"weight_bits": 256, "polynomial": {"seconds_median": 1.3557463999895845, "precision": 733, "candidates": 1}, "samples": {"seconds_median": 0.014463799991062842, "precision": 205, "candidates": 1}}], "mismatches": 0}

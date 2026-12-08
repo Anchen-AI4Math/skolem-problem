@@ -72,3 +72,7 @@ alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas s
 BOW 第 3.2 引理选 p>d+1 且 p∤a₀，p 的上界取决于 (d+1)!|a₀| 的对数，后续步长至多 p^{d²}；原文表述为每个固定 d 的多项式时间。其第 3.3 引理用全局有效次数约束细化后的系数估值。研究稿复用这一隔离思想，改用投影和整数 Hankel 行列式处理固定的坏素数 2；最高最小估值系数的有限环证明也覆盖小素数。作者建立的大素数界追溯到 van der Poorten–Schlickewei (1991)，该文摘要用阶数、定义域次数和根的素理想因子个数界定零点数。https://arxiv.org/abs/2507.11234 · https://doi.org/10.1017/S0004972700029646
 
 以 parameterized complexity、fixed-parameter tractable、Bounded Skolem 等词检索，最直接匹配仍为 BOW、On the p-adic Skolem Problem 及计数版、特定下标集合的工作。本次检索未核实一个现成的、指数中不含 d 的统一位时间归约；检索缺失不能证明优先权。后续应对经典 p 进指数多项式、矩阵幂零测试及坏素数局部估值的非 arXiv 文献扩展核查。https://arxiv.org/abs/2504.14413 · https://arxiv.org/abs/2403.00098 · https://arxiv.org/abs/2308.01152
+
+## 二进制估值树与单叶证书（12 月 9 日）
+
+Antony 与 Barman 的三阶递推论文研究 Tribonacci 估值猜想推广及阶乘丢番图应用。Boultinghouse 等讨论奇素数下二次多项式的估值树；Snyder 分析多项式乘积的估值树和终端节点。此处对既有估值树概念不作首创主张。当前测试的是任意阶有限精度递推、从 k+1 个样本验证整片进程，以及这些证书在统一有界隔离证明中的精度接口。https://arxiv.org/abs/2402.18279 · https://arxiv.org/abs/2309.16637 · https://arxiv.org/abs/2308.11718

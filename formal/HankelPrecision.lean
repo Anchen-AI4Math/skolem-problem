@@ -113,4 +113,39 @@ theorem matrix_orbit_survivor {m k r : ℕ} [Nontrivial (ZMod m)] (small : r < k
     ∃ i : Fin k, observed a S b i.val ≠ 0 :=
   hankel_survivor k r m small y _ _ (orbit_rec a S b) c T f split nondiv
 
+/-- k+1 equal residues certify a whole matrix-observation progression.
+Use over ZMod (2^(c+1)) with residue 2^c for a valuation-c leaf. -/
+theorem constant_samples {R : Type*} [CommRing R] [Nontrivial R] {k : ℕ}
+    (row : Matrix (Fin 1) (Fin k) R) (T : Matrix (Fin k) (Fin k) R)
+    (col : Matrix (Fin k) (Fin 1) R) (start step : ℕ) (value : R)
+    (samples : ∀ j, j≤k → observed row T col (start+step*j)=value) :
+    ∀ j, observed row T col (start+step*j)=value := by
+  let S := T^step
+  let a := row*T^start
+  let g := observed a S col
+  have atStep (j : ℕ) : observed row T col (start+step*j) = g j := by
+    simp only [g,a,S,observed,pow_add,pow_mul,Matrix.mul_assoc]
+  have recurrence := orbit_rec a S col
+  let diff := fun j => g (j+1)-g j
+  have hdiff : ∀ n, diff (n+k) = ∑ i : Fin k, -S.charpoly.coeff i.val * diff (n+i.val) := by
+    intro n
+    change g (n+k+1)-g (n+k) = _
+    rw [show n+k+1=n+1+k by omega,show g (n+1+k)=_ from recurrence (n+1),
+        show g (n+k)=_ from recurrence n,← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [diff,mul_sub]
+    rw [show n+1+i.val=n+i.val+1 by omega]
+  have vanishes := propagate diff _ hdiff (by
+    intro i
+    change g (i.val+1) - g i.val = 0
+    rw [←atStep,←atStep,samples _ (by omega),samples _ (by omega),sub_self])
+  intro j
+  rw [atStep]
+  induction j with
+  | zero => exact (atStep 0).symm.trans (samples 0 (by omega))
+  | succ j ih =>
+    have eq : g (j+1)-g j=0 := vanishes j
+    exact (sub_eq_zero.mp eq).trans ih
+
 end SkolemPrecision

@@ -1,0 +1,12 @@
+\section{Auditing the dyadic precision with scalar samples}
+The determinant implication in Proposition~\ref{prop:fpt} has been formalized for all dimensions and all nontrivial residue rings, given the two matrix-observation components. The proof pads the rectangular Hankel factorization with zero columns and rows, then applies determinant multiplicativity over the ring. The formal result does not require nonsingularity over a field.
+
+On a retained branch let $\beta_z=\min_{j<k}v_2(g_j)\le D_z$ for the stable component. At precision $e$ start at the first time $n\ge ke$ congruent to $z\bmod h$. Inspect $k$ original observations spaced by $h$. The nonunit component has vanished, and the stable orbit is purely periodic at every finite precision. A block of $k$ zeros propagates forward by Cayley--Hamilton and back to the initial time by periodicity. Doubling $e$ until a sample is nonzero therefore gives the exact $\beta_z$ without constructing the stable projection.
+
+For any progression, $k+1$ observations with the same residue modulo a modulus certify constancy along the progression, since the first differences are again observations in dimension $k$. In the dyadic case $k+1$ equal finite valuations $c$ mean equal residues $2^c\bmod 2^{c+1}$. Otherwise split by the parity of the progression coordinate. Each child of a nonroot digit in the normalized polynomial tree has constant valuation. The multiplicity budget thus bounds the number of inspected nodes per initial phase by $1+2Ke$. A verifier independently checks the prefix partition and recomputes the samples by taking powers of $X$ modulo the recurrence polynomial.
+
+This function-value stopping rule requires a precision argument even when a polynomial with surviving coefficients is zero as a function. In the notation of Proposition~\ref{prop:fpt}, the $J$th forward difference at zero of $Q(a+2^\ell Y)$ has valuation $c+\ell J+v_2(J!)$ whenever the precision exceeds this value. Indeed monomial $Y^i$ contributes $J!S(i,J)$ with $S(J,J)=1$, and all higher coefficients of the transformed polynomial have strictly greater valuation than its coefficient at $J$. Thus
+\[
+ E=1+\max_z\beta_z+K\operatorname{bitlen}(N'+1)+v_2(K!)
+\]
+still forces every full zero leaf to contain at most one candidate from the window. On the example $(n-R)(1+2^{a+n})$ with $R=N=2^{32}+37$, the determinant-based formula gives $221+2a$ whereas this sample-based formula gives $205$ for every $a\ge0$.
