@@ -1,1 +1,1 @@
-{"plan":[{"phase":"binary","of":1,"unit":"sweeps"},{"phase":"crt","of":14,"unit":"moduli"}]}
+{"plan":[{"phase":"exhaustive","of":12,"unit":"moduli"},{"phase":"mixed","of":6,"unit":"moduli"},{"phase":"families","of":2,"unit":"families"}]}
