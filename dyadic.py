@@ -1,7 +1,6 @@
 """Deterministic dyadic candidate extraction and a one-sided randomized bounded Skolem test."""
 from dataclasses import dataclass
-from fractions import Fraction
-from math import gcd
+from slope_lattice import scaled_phases, slope, v2
 from random import SystemRandom
 
 from sample_tree import partition, stable_contents, zero_classes
@@ -53,10 +52,6 @@ def minimal(samples, bound):
     return (),(),0
 
 
-def valuation(x):
-    return (abs(x) & -abs(x)).bit_length()-1
-
-
 @dataclass(frozen=True)
 class Isolation:
     witness: int | None
@@ -84,18 +79,14 @@ def isolate(coefficients, initial, bound, *, kernel="polynomial"):
         k = len(coeff)
         if not k:
             return shift
-        slope = min(Fraction(valuation(a),k-i) for i,a in enumerate(coeff) if a)
-        s,t = slope.numerator,slope.denominator
+        rho = slope(coeff)
+        t = rho.denominator
         stats["fractional"] += t>1
-        raw = terms(coeff,initial,t*2*k)
+        phases = scaled_phases(coeff,initial,rho)
         for r in range(min(t,limit+1)):
             local_limit = (limit-r)//t
             origin,spacing = shift+stride*r,stride*t
-            sample = [raw[t*j+r] << (s*(2*k-1-j)) for j in range(2*k)]
-            content = gcd(*sample)
-            if content:
-                sample = [v//content for v in sample]
-            a,v,_ = minimal(sample,k)
+            a,v,_ = minimal(phases[r],k)
             if len(a)<k:
                 stats["rank_drops"] += 1
                 witness = visit(a,v,local_limit,origin,spacing,depth+1)
@@ -119,7 +110,7 @@ def isolate(coefficients, initial, bound, *, kernel="polynomial"):
                     if witness is not None:
                         return witness
                 else:
-                    retained[z] = valuation(det)
+                    retained[z] = v2(det)
             if not retained:
                 continue
             K = max(1,2*k-2)
@@ -178,4 +169,3 @@ def decide(coefficients, initial, bound, rng=None, *, kernel="polynomial"):
         if all(matvec(matpow(companion,n,m),initial,m)[0] for n in data.candidates):
             return False
     return True
-
