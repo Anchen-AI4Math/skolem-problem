@@ -27,3 +27,7 @@ PHASE_CERTIFICATES.md 证明二阶有界模零点判定属于 UP∩coUP。PhaseL
     python -B experiments/phase-cert/certificate_cli.py prove -1 2 -2 -1 25 1 | python -B experiments/phase-cert/certificate_cli.py verify -1 2 -2 -1 25 1
 
 应得到 exists=false、period=25、residue=2。输入依次为 A,B,x,y,m,N，区间是闭区间 [0,N]。独立检查可用 python -B experiments/phase-cert/test_certificates.py 与 lean PhaseLift.lean。可运行验证器校验 Lucas–Pratt 素性见证；理论上的唯一证书使用确定性多项式素性测试。
+
+## 判别式支撑模数上的确定性算法
+
+RAMIFIED_PHASES.md 证明可以直接用二进制合数模数求相位，无需提供分解或素数相位见证。实现及逐项实验在 experiments/ramified/。运行 `python -B experiments/ramified/ramified.py -1 8 0 1 225` 可得到 0 mod 75；初值改为 15,121 后尾部为空。若输出 answer=None，请把 relative_class 同 residual 上的归一化尾部条件相交。运行 `python -B experiments/ramified/test_ramified.py`、`lean RamifiedBase.lean` 可复核边界情况和整数无零点族；运行同目录 baseline.py 可复现实验。

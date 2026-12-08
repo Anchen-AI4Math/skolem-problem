@@ -37,3 +37,11 @@ alphaXiv 检索使用 binary recurrence、rank of apparition、zeros modulo、ar
 alphaXiv 针对 Skolem、modular、orbit problem、discrete logarithm、unambiguous 与 linear recurrences 检索。Dong–Shafrir 的首页给出任意有限表示的有限生成正特征交换环上 Skolem 问题的可判定性，明确使用了不同的输入模型。Bacik 等关于 p-adic Skolem 的论文讨论 p 进解析零点，所求对象不同。另一个检索结果 arXiv:2403.00098 已撤回，未用作证据。本轮未定位明确写出“输入二进制复合模数，二阶有界模零点判定属于 UP∩coUP”的既有陈述。有限域循环群、Hensel 型的一阶提升及已分解阶的验证均为标准素材，不能以检索无命中主张原创。https://arxiv.org/abs/2510.27603 · https://arxiv.org/abs/2504.14413
 
 理论核验器使用 Agrawal、Kayal、Saxena 的确定性多项式素性判定定理。程序走另一条路线：给出并核验 p−1 的完整分解与生成元；其可能非唯一是实现与无歧义语言证明的实质区别。https://annals.math.princeton.edu/2004/160-2/p12
+
+## 判别式素因子、Lucas 出现秩与群表示（2026-12-08）
+
+alphaXiv 检索 linear recurrences、rank of apparition、discriminant、Lucas sequences、prime powers、discrete logarithm、composite modulus 后核对如下原文。
+
+* Kimura 的《On Lucas zeta functions and Laxton groups》首页明确给出了初值对在二次代数中的表示以及模标量单位的 Laxton 群，并引用 Laxton 1969 年《On groups of linear recurrences. I》。这确认上轮用到的二次代数语言有直接在先来源。Kimura 使用的系数坐标与本文相差基变换。https://arxiv.org/abs/2611.40834
+* Ross、Shen 与 Cai《Cyclotomic Congruences and Lucas Sequences》从经典 Lucas 估值出发研究同余；Cera da Conceição《Explicit Prime Densities for Lucas Sequence Rank Divisibility》首页的出现秩采用初值 (0,1)。须区分“基准序列首次命中的正下标”与“任意初值所对应的余数”。https://arxiv.org/abs/2512.03468 · https://arxiv.org/abs/2604.20014
+* Saunders 与 Stephens 的《Residues of Terms of Lucas Sequences Modulo 3^k》研究特定参数及初值下的剩余值频率。本次没有在所读条目中核实任意初值、未分解合数输入和端到端确定性位时间三者并存的既有算法。OpenAlex 返回《The p-Adic Valuation of Lucas Sequences》的 DOI，当前读取接口未取得全文，故未将其某个定理当作证明依据。https://arxiv.org/abs/2511.00722 · https://doi.org/10.1080/00150517.2016.12427821

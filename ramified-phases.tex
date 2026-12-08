@@ -1,0 +1,17 @@
+\section{Deterministic phases on discriminant-supported moduli}
+Let $q$ be the reduced invertible modulus after the binary preprocessing, and write $\Delta=B^2+4A$.
+\begin{proposition}
+If every odd prime divisor of $q$ divides $\Delta$, the full binary modular zero description can be computed deterministically in polynomial bit time from the unfactored input. This promise can itself be tested in polynomial time.
+\end{proposition}
+\begin{proof}
+Split off the full power of two from $q$, leaving the odd part $o$. Compute $D=\gcd(o,\Delta^{\operatorname{bitlen}(o)})$ by modular powering. The promise is $D=o$. Write the primitive state as $\alpha=c+xt$ in the preceding quadratic algebra. If its norm fails to be a unit, the tail is empty.
+
+For $D>1$ start at $h=\gcd(D,\Delta)$. This shares all prime divisors of $D$. In the algebra modulo $h$, $\lambda=B/2$ is a unit and $\epsilon=t-\lambda$ has square zero. Write $\alpha=s+x\epsilon$. The scalar $s$ is a unit and the $\epsilon$ coefficient of $\alpha t^n$ is $\lambda^n(x+ns/\lambda)$. This gives a single phase modulo $h$, and $[t]$ has exact order $h$.
+
+Given a phase $r$ and order $d$ at precision $h$, let $h'=\gcd(D,h^2)$ and $w=h'/h$. Write $t^d=u+vt$ and $\alpha t^r=s+zt$ modulo $h'$. The first-order expansion used in the preceding section still applies because $w\mid h$. The admissible digits $j$ satisfy
+\[
+ j (v/h)s/u \equiv -z/h \pmod w .
+\]
+Put $g=\gcd(v/h,w)$. If $g\nmid z/h$ there is no lift. Otherwise there is a unique digit modulo $w/g$, obtained by one modular inverse after cancellation, and the exact new order is $dw/g$. Indeed the returning digits are exactly the multiples of $w/g$. Iterate until $h=D$. Each local precision exponent doubles until it reaches its cap, so $O(1+\log\log(q+2))$ rounds suffice. On the power-of-two part start by trying all projective phases modulo two (at most three), then lift by the same rule. Combine by generalized CRT. The operations in each round are binary powers with polynomial bit length, gcds and modular inverses. For mixed inputs these steps still isolate the residual modulus $o/D$.
+\end{proof}
+For a small integer application take $u_0=3,u_1=4$ and $u_{n+2}=u_{n+1}-(9k+1)u_n$. Modulo three every third index survives, whereas modulo nine the terms cycle through $3,4,1,6,5,8$. This proves nonvanishing over the integers for every integer $k$.
