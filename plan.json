@@ -1,1 +1,1 @@
-{"plan":[{"phase":"exact","of":4,"unit":"orders"},{"phase":"structured","of":6,"unit":"orders"},{"phase":"heights","of":4,"unit":"heights"}]}
+{"plan":[{"phase":"orders","of":12,"unit":"degrees"},{"phase":"frobenius","of":8,"unit":"degrees"},{"phase":"path","of":1,"unit":"recurrences"}]}

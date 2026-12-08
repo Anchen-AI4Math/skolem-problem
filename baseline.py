@@ -1,165 +1,180 @@
-"""Cross-check the integral slope transfer, residual characteristic and phase streams."""
-from itertools import product
-from math import gcd
-from statistics import median
+"""Direct finite-ring and matrix audits of exceptional dyadic branching."""
+from itertools import combinations
+from math import gcd, lcm
 from unittest.mock import patch
-from time import perf_counter
 import json
 import os
 import platform
-import random
-import tracemalloc
 
-from dyadic import isolate, minimal, terms
-from slope_lattice import residual_characteristic, rows, scaled_phases, slope, v2
+import dyadic
+from prime_cover import identity
+from slope_lattice import scaled_phases, slope
 
 
 def event(**fields):
     print("::orx:: " + json.dumps(fields), flush=True)
 
 
-def identity(k):
-    return [[int(i == j) for j in range(k)] for i in range(k)]
+def divmod_binary(a,b):
+    q = 0
+    while a and a.bit_length() >= b.bit_length():
+        shift = a.bit_length() - b.bit_length()
+        q |= 1 << shift
+        a ^= b << shift
+    return q,a
 
 
-def companion(last):
-    return identity(len(last))[1:] + [list(last)]
+def order_x(poly):
+    val, degree, count = 1, poly.bit_length()-1, 0
+    while True:
+        val <<= 1
+        if val >> degree:
+            val ^= poly
+        count += 1
+        if val == 1:
+            return count
+        assert count < 1 << degree
 
 
-def multiply(a, b):
-    cols = list(zip(*b))
-    return [[sum(x*y for x,y in zip(row,col)) for col in cols] for row in a]
-
-
-def characteristic(a):
-    # Faddeev--LeVerrier over the integers, before reducing coefficients mod 2.
-    k = len(a)
-    b = identity(k)
-    coeff = [1]
-    for j in range(1,k+1):
-        b = multiply(a,b)
-        value, rem = divmod(-sum(b[i][i] for i in range(k)), j)
-        assert rem == 0
-        coeff.append(value)
-        for i in range(k):
-            b[i][i] += value
-    return coeff[::-1]
-
-
-def direct_phases(a, u, rho):
-    k = len(a)
-    s,t = rho.as_integer_ratio()
-    raw = terms(a,u,2*k*t)
-    out = []
-    for r in range(t):
-        sample = [raw[r+t*j] << (s*(2*k-1-j)) for j in range(2*k)]
-        content = gcd(*sample) or 1
-        out.append(tuple(x//content for x in sample))
+def multiply_mod(x,y,poly):
+    out = 0
+    while y:
+        if y & 1:
+            out ^= x
+        x <<= 1
+        if x.bit_length() == poly.bit_length():
+            x ^= poly
+        y >>= 1
     return out
 
 
-def audit(a, u, stats):
-    rho = slope(a)
-    s,t = rho.as_integer_ratio()
-    k = len(a)
-    normalized = scaled_phases(a,u,rho)
-    assert normalized == direct_phases(a,u,rho)
-    expected = residual_characteristic(a,rho)
-    stable = k - v2(expected)
-    assert stable >= 1 and stable % t == 0
-    sequence_rows = rows(a,rho)
-    old = identity(k)
-    for _ in range(t):
-        old = multiply(companion(a), old)
-    for r in range(t):
-        monodromy = identity(k)
-        for n in range(r,r+t):
-            row = sequence_rows[n % t]
-            for j,c in enumerate(a):
-                assert row[j] << (s*(n+k)//t - s*(n+j)//t) == c
-            monodromy = multiply(companion(row),monodromy)
-        for i,j in product(range(k),repeat=2):
-            assert monodromy[i][j] << (s+s*(r+i)//t) == old[i][j] << (s*(r+j)//t)
-        coeff = characteristic(monodromy)
-        assert sum((c % 2) << i for i,c in enumerate(coeff)) == expected
-        if k <= 4:
-            sol,_,_ = minimal(normalized[r],k)
-            kmin = len(sol)
-            if kmin == k:
-                assert tuple(-x for x in coeff[:-1]) == sol
-            elif kmin and all(c % 2 == 0 for c in sol):
-                stats["nonempty_unit_loss"] += 1
-        stats["phase_checks"] += 1
-    if k <= 4 and stats["inputs"] % 7 == 0:
-        limit = 40
-        found = isolate(a,u,limit,kernel="samples")
-        with patch("dyadic.scaled_phases", direct_phases):
-            assert isolate(a,u,limit,kernel="samples") == found
-        zeros = {i for i,y in enumerate(terms(a,u,limit+1)) if y == 0}
-        if found.witness is None:
-            assert zeros <= set(found.candidates)
-        else:
-            assert found.witness in zeros
-        stats["isolation_checks"] += 1
-    stats["inputs"] += 1
-    stats["fractional"] += int(t>1)
+def pow_mod(x,n,poly):
+    out = 1
+    while n:
+        if n & 1:
+            out = multiply_mod(out,x,poly)
+        x = multiply_mod(x,x,poly)
+        n >>= 1
+    return out
 
 
-def profile(function, coeff, state, rho):
-    times = []
-    for _ in range(3):
-        start = perf_counter()
-        phases = function(coeff,state,rho)
-        times.append(perf_counter()-start)
-        assert all(all(x==1 for x in phase) for phase in phases)
-    tracemalloc.start()
-    function(coeff,state,rho)
-    _,peak = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    return dict(seconds_median=median(times), peak_python_bytes=peak)
+def frobenius_orbit(x,poly):
+    vals = []
+    val = x
+    while val not in vals:
+        vals.append(val)
+        val = multiply_mod(val,val,poly)
+    assert val == x
+    return vals
+
+
+def controls():
+    # sin(2*pi*n/3)/sin(2*pi/3) plus a positive scaled cubic recurrence.
+    cubic = dyadic.terms((1,1,0),(1,1,1),180)
+    observed = [(0,1,-1)[n%3]+(v << n) for n,v in enumerate(cubic)]
+    coeff,state,_ = dyadic.minimal(observed[:10],5)
+    assert dyadic.terms(coeff,state,len(observed)) == observed
+    assert min(observed)>0
+    log = []
+    original = dyadic.tail_matrix
+
+    def traced(c,p,e,singular):
+        value = original(c,p,e,singular)
+        log.append((len(c),2*value[1]))
+        return value
+
+    with patch.object(dyadic,"tail_matrix",traced):
+        output = dyadic.isolate(coeff,state,167,kernel="samples")
+    assert log[:2] == [(5,6),(3,14)]
+    assert output.witness is None and all(observed[n] for n in output.candidates)
+    # Independently reconstruct the zero-mod-six phase before the second event.
+    sub,ini,_ = dyadic.minimal(observed[:60:6],5)
+    assert len(sub)==3 and slope(sub)==6
+    sub2,_,_ = dyadic.minimal(scaled_phases(sub,ini,slope(sub))[0],3)
+    step = 2*original(identity(3)[1:]+(sub2,),2,1,False)[1]
+    assert step==14
+    return dict(first_path=log[:2],layers=[2,3],stride=6*step,
+                rank_drops=output.stats["rank_drops"],bound=167)
 
 
 def main():
-    seed = 20261209
-    rng = random.Random(seed)
-    stats = dict(inputs=0,phase_checks=0,fractional=0,nonempty_unit_loss=0,isolation_checks=0)
-    print(json.dumps(dict(seed=seed,python=platform.python_version(),platform=platform.platform(),
-                          commit=os.getenv("ORX_COMMIT"))), flush=True)
-    event(phase="exact",step=0,of=4,unit="orders")
-    for k in range(1,5):
-        for a in product((-4,-2,0,1,4), repeat=k):
-            if a[0] == 0:
-                continue
-            u = tuple(rng.randint(-6,6) for _ in a)
-            audit(a,u,stats)
-        event(step=k,m={"tested":stats["inputs"]})
-    event(phase="structured",step=0,of=6,unit="orders")
-    audit((-4,2,2),(2,2,6),stats)
-    loss = scaled_phases((-4,2,2),(2,2,6),slope((-4,2,2)))
-    assert [minimal(x,3)[0] for x in loss] == [(-2,3),(2,)]
-    for k in range(3,9):
-        for run in range(10):
-            t = rng.randrange(2,k+1)
-            s = t+1
-            # Make index k-t tight, give other terms at least the prescribed valuation.
-            a = [rng.choice((-3,-1,1,3)) << ((s*(k-i)+t-1)//t+rng.randrange(3)) for i in range(k)]
-            a[k-t] = 3 << s
-            u = tuple(rng.randrange(-8,9) << (s*i//t) for i in range(k))
-            audit(a,u,stats)
-        event(step=k-2,m={"tested":stats["inputs"]})
-    event(phase="heights",step=0,of=4,unit="heights")
-    memory = []
-    for j,s in enumerate((1,127,1021,8191),1):
-        d = 11
-        a = (1 << s,) + (0,)*(d-1)
-        u = tuple(1 << (s*i//d) for i in range(d))
-        rho = slope(a)
-        assert rho.denominator == d
-        memory.append(dict(s=s, sliding=profile(scaled_phases,a,u,rho),
-                           old=profile(direct_phases,a,u,rho)))
-        event(step=j,m={"tested":stats["inputs"]+j})
-    print(json.dumps(dict(summary=True, checks=stats, explicit_loss=[[-2,3],[2]],
-                          heights=memory,mismatches=0)),flush=True)
+    print(json.dumps(dict(commit=os.getenv("ORX_COMMIT"),python=platform.python_version(),
+                          platform=platform.platform(),seed=None)),flush=True)
+    irreducibles = []
+    orders = {}
+    bins = []
+    tested = 0
+    event(phase="orders",step=0,of=12,unit="degrees")
+    for m in range(1,13):
+        excess = composite = equality = 0
+        for f in range((1<<m)+1,1<<(m+1),2):
+            n = order_x(f)
+            rem, factors = f, []
+            for g in irreducibles:
+                if 2*(g.bit_length()-1) > rem.bit_length()-1:
+                    break
+                while True:
+                    quo,rest = divmod_binary(rem,g)
+                    if rest:
+                        break
+                    factors.append(g)
+                    rem = quo
+            if rem>1:
+                factors.append(rem)
+            if factors == [f]:
+                irreducibles.append(f)
+                orders[f] = n
+            # Validate factor-based order independently against direct enumeration.
+            maximal = max(factors.count(g) for g in set(factors))
+            odd = lcm(*(orders[g] for g in factors))
+            assert n == odd << (maximal-1).bit_length()
+            if 2*n == 1<<m:
+                equality += 1
+            if 2*n > 1<<m:
+                excess += 1
+                composite += len(factors)>1
+                deg = [g.bit_length()-1 for g in factors]
+                assert maximal==1 and min(deg)>=2
+                assert all(orders[g]==(1<<(g.bit_length()-1))-1 for g in factors)
+                assert all(gcd(i,j)==1 for i,j in combinations(deg,2))
+            tested += 1
+        bins.append(dict(degree=m,exceptional=excess,composite=composite,equality=equality))
+        event(step=m,m={"tested":tested})
+    event(phase="frobenius",step=0,of=8,unit="degrees")
+    powers = collapsed_primitive = same_orbit_bounds = 0
+    for f in range(1,9):
+        for poly in (g for g in irreducibles if g.bit_length()==f+1):
+            alpha = divmod_binary(2,poly)[1]
+            roots = frobenius_orbit(alpha,poly)
+            assert len(roots)==f
+            for stride in range(1,33):
+                gamma = pow_mod(alpha,stride,poly)
+                orbit = frobenius_orbit(gamma,poly)
+                images = {pow_mod(z,stride,poly) for z in roots}
+                assert images == set(orbit)
+                ordgamma = orders[poly]//gcd(stride,orders[poly])
+                if ordgamma == (1<<len(orbit))-1:
+                    if len(images)==f:
+                        assert ordgamma==orders[poly] and gcd(ordgamma,stride)==1
+                    else:
+                        collapsed_primitive += 1
+                powers += 1
+            if orders[poly]==(1<<f)-1:
+                for j in range(1,f):
+                    ratio = pow_mod(alpha,(1<<j)-1,poly)
+                    expected = ((1<<f)-1)//((1<<gcd(f,j))-1)
+                    assert pow_mod(ratio,expected,poly)==1
+                    assert all(pow_mod(ratio,n,poly)!=1 for n in range(1,expected) if expected%n==0)
+                    assert expected**2 > 1<<f
+                    same_orbit_bounds += 1
+        event(step=f,m={"tested":tested+powers})
+    event(phase="path",step=0,of=1,unit="recurrences")
+    path = controls()
+    assert sum(row["composite"] for row in bins)>0 and collapsed_primitive>0
+    event(step=1,m={"tested":tested+powers+1})
+    print(json.dumps(dict(summary=True,companions=tested,by_degree=bins,powers=powers,
+                          collapsed_primitive=collapsed_primitive,same_orbit_bounds=same_orbit_bounds,
+                          path=path,mismatches=0)),flush=True)
 
 
 if __name__ == "__main__":
