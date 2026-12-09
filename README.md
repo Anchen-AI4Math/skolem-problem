@@ -68,3 +68,5 @@ RESIDUE_BRANCHES.md 给出显式树的步长上界 2^d d^{4+o(1)} 和顶点数�
 integer_phase_cover 已将同一结论接到整数矩阵的原始相位观测：给出可核查的模 2 周期、非零种子和 Hankel 行列式条件后，整个窗口最多需要 min(N+1,kE)+2(k−1) 个候选，包括截止点之前的前缀。
 
 regular_integer_phase 进一步从输入选择周期和精度，只需核查模 2 矩阵的 k 次幂非零、所研究相位的整数 Hankel 行列式非零。BinaryPeriod.lean 给出可执行的周期搜索与随特征多项式非零根部分次数变化的上界。
+
+IntegralDescent.lean 证明奇异 Hankel 相位在全部下标上满足严格低阶的整数首一递推。integer_phase_alternatives 将此结论和非奇异相位的候选界接到同一输入。

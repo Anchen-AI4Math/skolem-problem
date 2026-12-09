@@ -3,6 +3,7 @@ import DyadicRootCover
 import ProjectorLift
 import ProjectedHankel
 import BinaryPeriod
+import IntegralDescent
 
 namespace SkolemIsolation
 
@@ -425,5 +426,23 @@ theorem regular_integer_phase {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
   have : Fact (1 < 2^(t+1)) := ⟨Nat.one_lt_pow (by omega) (by decide)⟩
   exact integer_phase_cover (E := E) (t := t) C a b h E z N positive
     (Nat.le_of_lt Nat.lt_two_pow_self) per seed (by dsimp [E,t]; omega) cert
+
+/-- The two cases on an integer phase with a surviving binary component use
+the same computed period, actual samples and window. A singular branch returns
+a monic integer recurrence of smaller order, valid beyond the window as well. -/
+theorem integer_phase_alternatives {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
+    (a : Matrix (Fin 1) (Fin k) ℤ) (b : Matrix (Fin k) (Fin 1) ℤ) (z N : ℕ)
+    (survives : (reduceMatrix 2 C)^k ≠ 0) :
+    let h := binaryPeriod (reduceMatrix 2 C)
+    let y := fun n => observed a C b (z+2*h*n)
+    let Δ := (hankel k y).det
+    let E := Δ.natAbs.log2+(N.log2+1)*(2*(k-1))+1
+    (Δ = 0 ∧ ∃ r < k, ∃ c : Fin r → ℤ, ∀ n, y (n+r) = ∑ i, c i * y (n+i.val)) ∨
+    (Δ ≠ 0 ∧ ∃ ns : List ℕ, ns.length ≤ min (N+1) (k*E) + 2*(k-1) ∧
+      (∀ n ∈ ns, n ≤ N) ∧ ∀ n ≤ N, y n = 0 → n ∈ ns) := by
+  intro h y Δ E
+  by_cases zero : Δ = 0
+  · exact Or.inl ⟨zero,singular_integer_phase_drop a C b z (2*h) zero⟩
+  · exact Or.inr ⟨zero,regular_integer_phase C a b z N survives zero⟩
 
 end SkolemIsolation

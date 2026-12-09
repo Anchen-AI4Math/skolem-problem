@@ -88,3 +88,6 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 第五个检查点消去了上一版的低维分解输入。有限交换环上，幂等矩阵 P 有一个可逆元素时，adj(I−P)(I−P)P=0 推出 det(I−P)=0。若投影观测的前 k 项为零，则 Cayley–Hamilton 传播到全列，原 Hankel 矩阵通过 I−P 分解，行列式也为零（ProjectedHankel.lean）。模 2 的种子 C^(kh) 非零便给出所需的可逆元素。integer_phase_cover 只要求原矩阵的周期等式、非零种子、该整数相位的 Hankel 行列式非整除条件，以及显式精度不等式；在整个窗口覆盖整数零点，表长不超过 min(N+1,kE)+2(k−1)。该分支定理仍需与选择周期、处理奇异 Hankel 的降阶递归及可执行位成本相接。
 
 第六个检查点从原始数据选择周期和精度。写模 2 特征多项式为 X^s g，g(0)≠0。商环 F₂[X]/(g) 的基给出 2^deg(g) 个元素，其中 X 为单位。该单位的阶给出 g | X^h−1，Cayley–Hamilton 给出 A^(k+h)=A^k，h≤2^(k−s)。binaryPeriod_spec 证明有限逐幂扫描返回满足同一界的正周期。regular_integer_phase 取 t=⌊log₂ |det H|⌋、E=t+(⌊log₂ N⌋+1)·2(k−1)+1。只需 A^k≠0 和按该周期生成的相位有 det H≠0，即可从原数据推出全窗口候选数界；所有奇异相位的递归和跨相位位复杂度仍待证明。
+## 整数相位的严格降阶（12 月 9 日）
+
+初始 Hankel 块奇异给出两组移位系数。取其差的最大非零指标，得到整个相位的严格低阶有理递推（FiniteRecurrence.lean）。原整数首一多项式与低阶有理递推多项式的最大公因式仍湮灭该相位，因为它是二者的 Bézout 组合。化首一后，整闭性与高斯引理给出同次数的整数首一湮灭多项式；展开系数即可恢复全列递推（IntegralDescent.lean）。integer_phase_alternatives 将这一分支与 regular_integer_phase 接合。最小递推系数的实际求解、斜率归一化后的标量递归和全树位成本仍待接入。

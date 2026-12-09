@@ -62,3 +62,6 @@ name = "ProjectedHankel"
 
 [[lean_lib]]
 name = "BinaryPeriod"
+
+[[lean_lib]]
+name = "IntegralDescent"
