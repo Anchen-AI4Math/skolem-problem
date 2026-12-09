@@ -1,5 +1,5 @@
 name = "skolemPrecision"
-defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover"]
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift"]
 
 [[require]]
 name = "mathlib"
@@ -47,3 +47,6 @@ name = "PolynomialBranch"
 
 [[lean_lib]]
 name = "DyadicRootCover"
+
+[[lean_lib]]
+name = "ProjectorLift"

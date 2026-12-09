@@ -78,3 +78,5 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 * `input_observation → product_bits → candidate_decision → recurrence_decision`。矩阵乘法快速幂和整数观测乘积的高度已证明。均匀随机字选择区间 [1,2^w] 中的模数，2w 次独立试验的误收元组至多一半。密度来自 Mathlib 已证明的区间最小公倍数下界。此处枚举元组仅用于计数证明。
 * `child_budget → split_degree → ballRoots_length`，并由 `ballRoots_complete → interpolated_cover` 接入窗口。若 P 模 2 非零、剩余次数为 J，窗口位深 D、精度 E>DJ，则具体的数学根树列表最多含 J 个下标，并包含该窗口内所有模 2^E 的根。归一化的多项式商目前使用经典选择，尚待可执行实现及位成本的精化。
 * 还需把二进斜率归一化与标量最小递推的实际降阶、稳定投影与有限插值、跨递归路径的单指数界及二进制位成本统一接入。一般有限模筛可留下整个窗口；它的正确性不蕴含论文中的时间界。
+
+* `projector_from_period` 以模 p 的等式 C^(k+h)=C^k 为输入，从整数矩阵幂构造交换投影。迭代 3X²−2X³ 使幂等误差的 p 进精度逐次加倍；在模 p^E 上证明 C^(kE)(1−P)=0。`doubled_stride` 从 A^h−I 可被 2 整除推出 A^(2h)−I 可被 4 整除。还需从原始输入构造合适的 h 并证明其规模、接入稳定部分的标量插值。
