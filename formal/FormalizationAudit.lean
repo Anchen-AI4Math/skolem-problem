@@ -1,6 +1,7 @@
 import MinimumOrder
 import PhaseAssembly
 import NormalizationBridge
+import SlopeSelection
 
 #print axioms SkolemIsolation.recover_minimal_orbit
 #print axioms SkolemIsolation.recovery_from_samples
@@ -11,3 +12,8 @@ import NormalizationBridge
 #print axioms SkolemLattice.normState_scaling
 #print axioms SkolemLattice.normPhase_zeros
 #print axioms SkolemLattice.normPhase_survives
+
+#print axioms SkolemLattice.slopeData_exists
+#print axioms SkolemLattice.SlopeData.phase_zeros
+#print axioms SkolemLattice.SlopeData.survives
+#print axioms SkolemLattice.normalization_phase_assembly
