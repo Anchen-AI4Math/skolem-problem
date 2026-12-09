@@ -81,3 +81,9 @@ HankelPrecision.lean 在 Lean 4.33.1、mathlib 固定提交 0df444a3 上验证�
 作者确认署名和许可后，alphaXiv 已发布 Yuxuan Xu（Wuhan University）的《Dyadic candidate isolation for Bounded Skolem and effective modular zero covers》。投稿使用 AI 撰写通道和平台非独占许可。提交的 PDF 对应 Git 提交 `1a7e35d`。平台筛查已通过，数学证明仍待独立复核。
 
 https://www.alphaxiv.org/abs/2612.dyadic-isolation-bounded-skolem-modular-zeros
+
+### 2026-12-09 · v2 归档与引用
+
+Yuxuan Xu. *Dyadic candidate isolation for Bounded Skolem and effective modular zero covers*. v2, Zenodo, 2026. https://doi.org/10.5281/zenodo.24992789
+
+DataCite 登记的版本为 v2，状态为 findable，关联标识符含 alphaXiv 原文。已下载 Zenodo 的 skolem-dyadic-isolation-v2.pdf，与已发布 v2 的本地 PDF 逐字节比对一致（181238 字节，SHA-256 为 f45c8ddc6e87310c1d279492c84c839e0648a664090deb1e9f85b8f15d660160）。
