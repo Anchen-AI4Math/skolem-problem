@@ -5,6 +5,7 @@ import SlopeSelection
 import GlobalIsolation
 import UniformIsolation
 import StrideAmortization
+import ExecutableSlope
 
 #print axioms SkolemIsolation.recover_minimal_orbit
 #print axioms SkolemIsolation.recovery_from_samples
@@ -35,3 +36,9 @@ import StrideAmortization
 #print axioms SkolemStride.repeated_charges_product
 #print axioms SkolemStride.amortized_path_product
 #print axioms SkolemStride.amortized_tree_budget
+
+#print axioms SkolemLattice.exponent_maximal
+#print axioms SkolemLattice.computed_factorization
+#print axioms SkolemLattice.computed_odd
+#print axioms SkolemLattice.leastScore_spec
+#print axioms SkolemLattice.computeSlopeData_none
