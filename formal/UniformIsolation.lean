@@ -174,25 +174,36 @@ theorem tree_phase_assembly (u : ℕ → ℤ) (N step H D K : ℕ) (pos : 0<step
       TreeOutcome (fun j => u (z.val+step*j)) (phaseWindow N step z.val) H D K) :
     TreeOutcome u N (step*H) (D+1) K := by
   classical
-  by_cases witness : ∃ z : Fin step, ∃ j ≤ phaseWindow N step z.val,
-      z.val≤N ∧ u (z.val+step*j)=0
-  · obtain ⟨z,j,hj,hz,zero⟩ := witness
-    exact Or.inl ⟨z.val+step*j,phase_index_bound N step z.val j pos hz hj,zero⟩
-  · have choice (z : Fin step) : ∃ tree : ResidueTree,
-        tree.Within 1 H ∧ tree.Fits D ∧ tree.LeafLimit K ∧
-        tree.LeafChecks (fun j => z.val+step*j≤N ∧ u (z.val+step*j)=0) := by
-      by_cases hz : z.val≤N
-      · rcases children z hz with ⟨j,hj,zero⟩ | ⟨tree,within,fits,limit,checks⟩
-        · exact (witness ⟨z,j,hj,hz,zero⟩).elim
-        · refine ⟨tree,within,fits,limit,tree.checks_congr _ _ checks ?_⟩
-          intro j hj
-          refine ⟨?_,hj.2⟩
-          unfold phaseWindow
-          apply (Nat.le_div_iff_mul_le pos).mpr
-          rw [Nat.mul_comm]
-          omega
-      · exact ⟨.empty,trivial,trivial,trivial,fun j hj => hz (by omega)⟩
-    choose tree cert using choice
+  -- Select one of the supplied child results first. The branch below
+  -- inspects only these finite tags, never the original zero predicate
+  -- over the whole query interval.
+  let W (z : Fin step) := {j : ℕ // z.val+step*j≤N ∧ u (z.val+step*j)=0}
+  let T (z : Fin step) := {tree : ResidueTree // tree.Within 1 H ∧
+    tree.Fits D ∧ tree.LeafLimit K ∧
+    tree.LeafChecks (fun j => z.val+step*j≤N ∧ u (z.val+step*j)=0)}
+  have result (z : Fin step) : Nonempty (Sum (W z) (T z)) := by
+    by_cases hz : z.val≤N
+    · rcases children z hz with ⟨j,hj,zero⟩ | ⟨tree,within,fits,limit,checks⟩
+      · exact ⟨Sum.inl ⟨j,phase_index_bound N step z.val j pos hz hj,zero⟩⟩
+      · refine ⟨Sum.inr ⟨tree,within,fits,limit,tree.checks_congr _ _ checks ?_⟩⟩
+        intro j hj
+        refine ⟨?_,hj.2⟩
+        unfold phaseWindow
+        apply (Nat.le_div_iff_mul_le pos).mpr
+        rw [Nat.mul_comm]
+        omega
+    · exact ⟨Sum.inr ⟨.empty,trivial,trivial,trivial,fun j hj => hz (by omega)⟩⟩
+  let pick (z : Fin step) : Sum (W z) (T z) := Classical.choice (result z)
+  by_cases hit : ∃ z : Fin step, ∃ j : W z, pick z=Sum.inl j
+  · obtain ⟨z,j,_⟩ := hit
+    exact Or.inl ⟨z.val+step*j.val,j.property.1,j.property.2⟩
+  · have right (z : Fin step) : Nonempty (T z) := by
+      cases eq : pick z with
+      | inl j => exact (hit ⟨z,j,eq⟩).elim
+      | inr tree => exact ⟨tree⟩
+    let chosen (z : Fin step) := Classical.choice (right z)
+    let tree (z : Fin step) := (chosen z).val
+    have cert (z : Fin step) := (chosen z).property
     refine Or.inr ⟨.split step tree,?_,?_,?_,?_⟩
     · refine ⟨by positivity,fun i => ?_⟩
       simpa only [Nat.mul_one,one_mul] using (tree i).within_scale 1 H step (cert i).1
