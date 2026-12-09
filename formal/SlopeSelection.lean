@@ -99,7 +99,12 @@ theorem minimum_slope_exists {k : ℕ} (v : Fin (k+1) → Option ℕ)
       _ = t*(g*s) := by ring
       _ = t*b := by rw [gb]
   refine ⟨s,t,tp,tk,cop,bound,⟨i,?_⟩⟩
-  simp [faceIndices,feedback,hb,hit]
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_univ _,?_⟩
+  change feedback s t v i ≠ 0
+  unfold feedback
+  rw [hb]
+  simp [hit]
 
 /-- Normalization data extracted from an arbitrary nonzero feedback vector.
 This is an existence specification; selecting it effectively and accounting
