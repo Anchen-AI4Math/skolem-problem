@@ -34,3 +34,5 @@ PR CI run [48265865188](https://github.com/Anchen-AI4Math/skolem-problem/actions
 ## Arithmetic amortization interface
 
 `StrideAmortization.lean` charges each valuation layer at most `8^weight`, applies the existing cyclotomic collision bound to earlier repeated dyadic strides, and derives the arithmetic path cap `16*d^4*8^d` and resulting tree budgets. The spectral path-accounting invariant (that each actual step is classified and charged with total layer mass at most d, with collision witnesses in fields of degree at most d²) is still required. This is a proof-source candidate awaiting CI, not a verification of the unconditional single-exponential result.
+
+UniformIsolation compiled successfully in CI run [48290660792](https://github.com/Anchen-AI4Math/skolem-problem/actions/runs/48290660792). That run failed only on the arithmetic charge module's power rewrite, corrected in the subsequent commit; the combined audit must still pass.

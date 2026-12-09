@@ -21,7 +21,7 @@ theorem LayerCharge.cost_le (c : LayerCharge) : c.cost≤8^c.weight := by
     c.normalize_le.trans (Nat.le_of_lt Nat.lt_two_pow_self)
   have b : c.first≤(4:ℕ)^c.weight := by
     apply c.first_le.trans
-    rw [show (4:ℕ)=2^2 by decide,pow_mul]
+    rw [show (4:ℕ)=2^2 by decide,←pow_mul]
     exact Nat.pow_le_pow_right (by decide) (by have := c.positive; omega)
   calc
     c.cost ≤ 2^c.weight*4^c.weight := Nat.mul_le_mul a b
