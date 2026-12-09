@@ -92,11 +92,14 @@ theorem hankelOrder_spec (y : ℕ → ℤ) (k : ℕ) :
     hankelOrder y k ≤ k ∧ (hankel (hankelOrder y k) y).det ≠ 0 ∧
     ∀ j ≤ k, (hankel j y).det ≠ 0 → j ≤ hankelOrder y k := by
   induction k with
-  | zero => simp [hankelOrder, Matrix.det_fin_zero]
+  | zero =>
+    change 0 ≤ 0 ∧ (hankel 0 y).det ≠ 0 ∧ _
+    refine ⟨le_rfl, ?_, fun _ hj _ => hj⟩
+    rw [Matrix.det_fin_zero]
+    decide
   | succ k ih =>
-    rw [hankelOrder]
-    split
-    · rename_i hz
+    by_cases hz : (hankel (k+1) y).det = 0
+    · simp only [hankelOrder, if_pos hz]
       refine ⟨ih.1.trans (Nat.le_succ k), ih.2.1, ?_⟩
       intro j hj hd
       have hj' : j ≤ k := by
@@ -105,8 +108,8 @@ theorem hankelOrder_spec (y : ℕ → ℤ) (k : ℕ) :
         subst j
         exact hd hz
       exact ih.2.2 j hj' hd
-    · rename_i nz
-      exact ⟨le_rfl, nz, fun _ hj _ => hj⟩
+    · simp only [hankelOrder, if_neg hz]
+      exact ⟨le_rfl, hz, fun _ hj _ => hj⟩
 
 /-- Recover coefficients from the same finite samples used by the order
 scan. No independently supplied minimal recurrence is used. -/

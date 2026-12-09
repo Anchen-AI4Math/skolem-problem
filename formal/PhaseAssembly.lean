@@ -46,7 +46,6 @@ theorem phase_index_bound (N step z j : ℕ) (pos : 0 < step) (hz : z ≤ N)
     (hj : j ≤ phaseWindow N step z) : z+step*j ≤ N := by
   have h := (Nat.le_div_iff_mul_le pos).mp hj
   rw [Nat.mul_comm] at h
-  dsimp [phaseWindow] at h
   omega
 
 theorem index_in_phase (N step n : ℕ) (pos : 0 < step) (hn : n ≤ N) :
