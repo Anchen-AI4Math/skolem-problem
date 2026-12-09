@@ -32,7 +32,7 @@ pays at most 8^d for all first charges combined. -/
 theorem layer_charges_product (charges : List LayerCharge) (d : ℕ)
     (mass : (charges.map LayerCharge.weight).sum≤d) :
     (charges.map LayerCharge.cost).prod≤8^d := by
-  have local : ∀ cs : List LayerCharge,
+  have product_bound : ∀ cs : List LayerCharge,
       (cs.map LayerCharge.cost).prod≤8^(cs.map LayerCharge.weight).sum := by
     intro cs
     induction cs with
@@ -40,7 +40,7 @@ theorem layer_charges_product (charges : List LayerCharge) (d : ℕ)
     | cons x xs ih =>
       simp only [List.map_cons,List.prod_cons,List.sum_cons,pow_add]
       exact Nat.mul_le_mul x.cost_le ih
-  exact (local charges).trans (Nat.pow_le_pow_right (by decide) mass)
+  exact (product_bound charges).trans (Nat.pow_le_pow_right (by decide) mass)
 
 /-- All earlier repeated dyadic strides divide the accumulated stride.
 A later recursive collision bounds their product by the degree of the
