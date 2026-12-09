@@ -1,4 +1,5 @@
 import GlobalIsolation
+import ExecutableSlope
 import ResidueTree
 import Mathlib.Tactic
 
@@ -259,8 +260,8 @@ theorem recurrence_tree_coarse : ∀ (d : ℕ) (u : ℕ → ℤ) (a : Fin d → 
     | zero =>
       exact Or.inl ⟨0,Nat.zero_le _,by simpa using law 0⟩
     | succ k =>
-      by_cases live : ∃ i, a i≠0
-      · obtain ⟨S⟩ := slopeData_exists a live
+      cases hS : computeSlopeData a with
+      | some S =>
         let t := S.t
         let H := coarseStride k
         have hp := coarseStride_pos k
@@ -304,9 +305,8 @@ theorem recurrence_tree_coarse : ∀ (d : ℕ) (u : ℕ → ℤ) (a : Fin d → 
           rw [pow_succ',←Nat.mul_assoc]
           exact stride_local_bound k t (2^(k+1)) S.denominator le_rfl
         exact out.mono cap (by omega) le_rfl
-      · have zero (i : Fin (k+1)) : a i=0 := by
-          by_contra h
-          exact live ⟨i,h⟩
+      | none =>
+        have zero := (computeSlopeData_none a).mp hS
         have out := zero_feedback_outcome a u law zero N
         exact (TreeOutcome.ofWindow out).mono (by have := coarseStride_pos (k+1); omega)
           (Nat.zero_le _) (by omega)

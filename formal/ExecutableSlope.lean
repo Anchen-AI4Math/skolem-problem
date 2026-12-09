@@ -219,4 +219,12 @@ theorem computeSlopeData_none {k : ℕ} (a : Fin (k+1) → ℤ) :
     simp [computeSlopeData,h]
     exact fun zero => nz (zero i)
 
+-- Executable regression checks. These evaluate data, not new axioms.
+#guard computedExponent (-40) == 3
+#guard computedOddPart (-40) == -5
+#guard (computeSlopeData (fun _ : Fin 2 => 0)).isNone
+#guard ((computeSlopeData (![2,4] : Fin 2 → ℤ)).map (fun D => (D.s,D.t))) == some (1,2)
+#guard ((computeSlopeData (![-8,0] : Fin 2 → ℤ)).map (fun D => (D.s,D.t))) == some (3,2)
+#guard ((computeSlopeData (![0,-1] : Fin 2 → ℤ)).map (fun D => (D.s,D.t))) == some (0,1)
+
 end SkolemLattice
