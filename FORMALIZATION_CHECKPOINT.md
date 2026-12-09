@@ -10,3 +10,7 @@ Proof-source candidate, awaiting Lean kernel checking against the pinned Lean/Ma
 The definitions using classical choice/determinants are mathematical specifications, not yet verified bit-time implementations. Fractional-slope normalization, full recursive closure, amortized stride and bit-cost bounds, and the separate paper propositions remain open. No external short-witness assertion is assumed here.
 
 Run from formal/: lake exe cache get; lake build; lake env lean FormalizationAudit.lean. Inspect each printed axiom list for nonstandard axioms or sorryAx.
+
+## Integer normalization bridge
+
+NormalizationBridge.lean constructs the integral time-dependent companion using a certified slope and exact powers-of-two coefficient factorization. The lattice invariant identifies every weighted state coordinate with the corresponding original recurrence term, using a single common positive scaling factor. Periodicity then represents each normalized phase by an integer matrix power. The phase zero equivalence and reduction of the actual matrix modulo two connect this construction to ResidualFace.lean; the attained face supplies the nonzero stable-component premise of the binary phase theorem. These additions are proof-source candidates pending kernel checking. Still required: construct the minimum rational slope from arbitrary input coefficients, close the recursion with a global precision/candidate budget, and prove the executable bit bounds.
