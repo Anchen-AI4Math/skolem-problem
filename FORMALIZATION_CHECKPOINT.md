@@ -22,3 +22,11 @@ SlopeSelection.lean proves the existence of dyadic coefficient data, selects a m
 ## Global correctness tree
 
 GlobalIsolation.lean introduces an inductive finite isolation plan with explicit regular leaves, exact witnesses, finite phase partitions and zero-equivalence transports. Strong induction strictly lowers the recurrence order on singular matrix phases and composes normalization and binary phase partitions. The soundness target gives a per-input, window-independent affine bound in the binary length of N. This is a specification-level proof tree, not the paper’s uniform FPT or executable algorithm: the plan constants are coarse and still need the amortized stride/height and bit-cost proofs. The module is pending kernel validation.
+
+## Verified baseline (2026-12-09)
+
+PR CI run [48265865188](https://github.com/Anchen-AI4Math/skolem-problem/actions/runs/48265865188) successfully built all five new proof modules and audited fifteen theorem endpoints, each using only `propext`, `Classical.choice`, `Quot.sound`. This supersedes the earlier pending-kernel status for those modules.
+
+## Coarse uniform residue-tree bound
+
+`UniformIsolation.lean` separates exact short-prefix checks from modular tail candidates, constructs a finite residue-tree certificate by strict order descent, and targets an explicit path product of `2^(d*(d+2))`, depth `2*d`, at most that many leaves, and a candidate bound `2*d*2^(d*(d+2))`. This is a proof-source candidate pending CI. The bound concerns the produced certificate and its candidate list, not the executable bit-time complexity. The valuation-layer amortization needed for the paper's sharper single-exponential bound remains open.

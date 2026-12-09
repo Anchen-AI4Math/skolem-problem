@@ -3,6 +3,7 @@ import PhaseAssembly
 import NormalizationBridge
 import SlopeSelection
 import GlobalIsolation
+import UniformIsolation
 
 #print axioms SkolemIsolation.recover_minimal_orbit
 #print axioms SkolemIsolation.recovery_from_samples
@@ -22,3 +23,8 @@ import GlobalIsolation
 #print axioms SkolemIsolation.IsolationPlan.sound
 #print axioms SkolemIsolation.recurrence_isolation_plan
 #print axioms SkolemIsolation.recurrence_log_cover
+
+#print axioms SkolemIsolation.integer_tail_cover
+#print axioms SkolemIsolation.regular_short_cover
+#print axioms SkolemIsolation.recurrence_tree_coarse
+#print axioms SkolemIsolation.recurrence_sparse_coarse
