@@ -84,3 +84,5 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 * `factorial_weight → mahler_eval → stride_interpolant → integer_interpolant`：在模 2^E 上，若稳定步长满足 T^h=1+4D，则构造有限的下降阶乘多项式，并证明同一整数系数提升对所有 n 都给出 T^(z+hn) 的标量观测。构造使用奇部可逆与 v₂(j!)<j。此处的多项式次数随 E 增长；仍需证明去除二进内容后，剩余次数只依赖于递推阶数，并给出位成本。
 
 第四个检查点接合了上述两条链。对大小 k 的稳定步长 I+4D，二项基的单位三角关系与 Cayley–Hamilton 推出，整系数提升按系数公共二因子归一化后，模 2 次数至多 K=2(k−1)（effective_degree）。若一个观测在模 2^(t+1) 下可见，E>t+(⌊log₂ N⌋+1)K 时，stable_window_cover 给出长度至多 K 的候选表。projected_stride_from_period 将同一个 1+4D 用于所有起点的投影轨道，在 kE 之后等于原轨道。tail_candidates_from_period 用较低维的互补轨道与 Hankel 行列式作证，对原矩阵相位在截止点之后的模零点给出相同的预算。这里仍输入模 2 周期、低维分解和非整除证书，且没有给出该表的可执行位成本。
+
+第五个检查点消去了上一版的低维分解输入。有限交换环上，幂等矩阵 P 有一个可逆元素时，adj(I−P)(I−P)P=0 推出 det(I−P)=0。若投影观测的前 k 项为零，则 Cayley–Hamilton 传播到全列，原 Hankel 矩阵通过 I−P 分解，行列式也为零（ProjectedHankel.lean）。模 2 的种子 C^(kh) 非零便给出所需的可逆元素。integer_phase_cover 只要求原矩阵的周期等式、非零种子、该整数相位的 Hankel 行列式非整除条件，以及显式精度不等式；在整个窗口覆盖整数零点，表长不超过 min(N+1,kE)+2(k−1)。该分支定理仍需与选择周期、处理奇异 Hankel 的降阶递归及可执行位成本相接。

@@ -139,6 +139,24 @@ theorem periodic_seed {M : Type*} [Monoid M] (C : M) (s h : ℕ) (pos : 0<h)
 def reduceMatrix {k : ℕ} (m : ℕ) :=
   (Int.castRingHom (ZMod m)).mapMatrix (m := Fin k)
 
+theorem projector_mod_base {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
+    (p h s : ℕ) (pos : 0<h)
+    (per : (reduceMatrix p C)^(k+h) = (reduceMatrix p C)^k) :
+    reduceMatrix p (refineProjector (C^(k*h)) s) = (reduceMatrix p C)^(k*h) := by
+  let g := reduceMatrix (k := k) p
+  let S := C^(k*h)
+  have hs : g S = (g C)^(k*h) := map_pow ..
+  have base : multiple p 1 (S^2-S) := by
+    apply (multiple_iff_zero_mod p 1 _).mpr
+    rw [pow_one]
+    change g (S^2-S) = 0
+    rw [map_sub,map_pow,hs,pow_two,(periodic_seed _ k h pos per).1.eq,sub_self]
+  have eq := (multiple_iff_zero_mod p 1 _).mp (refine_congr p S base s)
+  rw [pow_one] at eq
+  change g (refineProjector S s - S) = 0 at eq
+  rw [map_sub,sub_eq_zero] at eq
+  exact eq.trans hs
+
 /-- Construct the lifted stable projector from an actual tail-period
 identity modulo p. The only period input is checked at precision one. -/
 theorem projector_from_period {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
@@ -156,12 +174,8 @@ theorem projector_from_period {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
     rw [pow_one]
     change reduceMatrix p (S^2-S) = 0
     rw [map_sub, map_pow, redS, pow_two, seed.1.eq, sub_self]
-  have redL : reduceMatrix p L = reduceMatrix p S := by
-    have e := (multiple_iff_zero_mod p 1 (L-S)).mp (refine_congr p S start n)
-    rw [pow_one] at e
-    change reduceMatrix p (L-S) = 0 at e
-    rw [map_sub] at e
-    exact sub_eq_zero.mp e
+  have redL : reduceMatrix p L = reduceMatrix p S :=
+    (projector_mod_base C p h n hp period).trans redS.symm
   have baseNil : multiple p 1 (C^k*(1-L)) := by
     apply (multiple_iff_zero_mod p 1 (C^k*(1-L))).mpr
     rw [pow_one]
@@ -206,21 +220,14 @@ theorem projected_stride_from_period {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
   let X := 1 + L*(C^h-1)
   let g := reduceMatrix (k := k) 2
   let f := reduceMatrix (k := k) (2^E)
-  have hs : g S = (g C)^(k*h) := map_pow ..
-  have base : multiple 2 1 (S^2-S) := by
-    apply (multiple_iff_zero_mod 2 1 _).mpr
-    change g (S^2-S) = 0
-    rw [map_sub,map_pow,hs,pow_two,(periodic_seed _ k h pos period).1.eq,sub_self]
-  have same := (multiple_iff_zero_mod 2 1 _).mp (refine_congr 2 S base s)
-  change g (L-S) = 0 at same
-  rw [map_sub,sub_eq_zero] at same
+  have same : g L = (g C)^(k*h) := projector_mod_base C 2 h s pos period
   have late (z : ℕ) (hz : k ≤ z) : g C^z*g C^h = g C^z := by
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hz
     rw [Nat.add_comm k d,pow_add,mul_assoc,← pow_add,period]
   have even : multiple 2 1 (X^1-1) := by
     apply (multiple_iff_zero_mod 2 1 _).mpr
     change g (X^1-1) = 0
-    simp only [X,pow_one,add_sub_cancel_left,map_mul,map_sub,map_pow,same,hs,
+    simp only [X,pow_one,add_sub_cancel_left,map_mul,map_sub,map_pow,same,
       mul_sub,mul_one]
     exact sub_eq_zero.mpr (late _ (by simpa using Nat.mul_le_mul_left k pos))
   obtain ⟨B,hB⟩ := doubled_stride X 1 even

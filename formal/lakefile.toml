@@ -56,3 +56,6 @@ name = "FiniteInterpolation"
 
 [[lean_lib]]
 name = "EffectiveDegree"
+
+[[lean_lib]]
+name = "ProjectedHankel"

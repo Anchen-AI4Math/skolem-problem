@@ -1,6 +1,7 @@
 import FiniteInterpolation
 import DyadicRootCover
 import ProjectorLift
+import ProjectedHankel
 
 namespace SkolemIsolation
 
@@ -264,5 +265,133 @@ theorem tail_candidates_from_period {k r E t : ℕ} [Nontrivial (ZMod (2^E))]
   refine ⟨ns,size,bounds,fun n hn late zero => cover n hn ?_⟩
   rw [←orbit,fixed _ late]
   exact zero
+
+private theorem unit_of_odd_lift (v : ℤ) (t : ℕ) (bit : (v : ZMod 2) ≠ 0) :
+    IsUnit (v : ZMod (2^(t+1))) := by
+  let x : ZMod (2^(t+1)) := v
+  let red := ZMod.castHom (show 2 ∣ 2^(t+1) from dvd_pow_self _ (by omega)) (ZMod 2)
+  have hx := ZMod.natCast_zmod_val x
+  have valbit : (x.val : ZMod 2) ≠ 0 := by
+    have eq := congrArg red hx
+    change red (x.val : ZMod (2^(t+1))) = red (v : ZMod (2^(t+1))) at eq
+    rw [map_natCast,map_intCast] at eq
+    exact eq ▸ bit
+  change IsUnit x
+  rw [←hx]
+  exact (ZMod.isUnit_natCast_iff_not_dvd_pow Nat.prime_two (by omega : 0 < t+1)).mpr
+    (fun h => valbit ((ZMod.natCast_eq_zero_iff ..).mpr h))
+
+/-- A phase certificate using the base period, nonzero binary stable seed,
+and the actual unprojected phase samples. No decomposition is supplied. -/
+theorem certified_phase_cover {k E t : ℕ} [Nontrivial (ZMod (2^E))]
+    [Nontrivial (ZMod (2^(t+1)))] (C : Matrix (Fin k) (Fin k) ℤ)
+    (h s z N : ℕ) (pos : 0<h) (room : E ≤ 2^s)
+    (period : (reduceMatrix 2 C)^(k+h) = (reduceMatrix 2 C)^k)
+    (seed : (reduceMatrix 2 C)^(k*h) ≠ 0)
+    (precision : t+(N.log2+1)*(2*(k-1)) < E)
+    (a : Matrix (Fin 1) (Fin k) (ZMod (2^E))) (b : Matrix (Fin k) (Fin 1) (ZMod (2^E))) :
+    let A := reduceMatrix (2^E) C
+    let low := ZMod.castHom (pow_dvd_pow 2 (by omega : t+1 ≤ E)) (ZMod (2^(t+1)))
+    (Matrix.of fun i j : Fin k => low (observed a A b (z+2*h*(i.val+j.val)))).det ≠ 0 →
+    ∃ ns : List ℕ, ns.length ≤ 2*(k-1) ∧ (∀ n ∈ ns, n ≤ N) ∧
+      ∀ n ≤ N, k*E ≤ z+2*h*n → observed a A b (z+2*h*n) = 0 → n ∈ ns := by
+  intro A low cert
+  let L := refineProjector (C^(k*h)) s
+  let P := reduceMatrix (2^E) L
+  have present : reduceMatrix 2 L ≠ 0 := by
+    rw [show reduceMatrix 2 L = _ from projector_mod_base C 2 h s pos period]
+    exact seed
+  obtain ⟨i,j,bit⟩ : ∃ i j, reduceMatrix 2 L i j ≠ 0 := by
+    by_contra! van
+    exact present (by ext i j; exact van i j)
+  have unit : IsUnit (low (P i j)) := by
+    change IsUnit (low ((L i j : ℤ) : ZMod (2^E)))
+    rw [map_intCast]
+    exact unit_of_odd_lift _ _ bit
+  let row := a*A^z
+  let T := A^(2*h)
+  have unprojected (n : ℕ) : observed row T b n = observed a A b (z+2*h*n) := by
+    simp only [observed,row,T,pow_add,pow_mul,Matrix.mul_assoc]
+  have det : (Matrix.of fun l m : Fin k =>
+      observed (row.map low) (T.map low) (b.map low) (l.val+m.val)).det ≠ 0 := by
+    simpa only [←map_observed low row T b, unprojected] using cert
+  let f := low.mapMatrix (m := Fin k)
+  obtain ⟨idem,comm,_⟩ := projector_from_period C 2 h E s pos (by omega) room period
+  have idp : IsIdempotentElem (P.map low) := by
+    change f P*f P=f P
+    rw [←map_mul,idem.eq]
+  have commute : Commute (T.map low) (P.map low) := (comm.pow_left (2*h)).map f
+  obtain ⟨q,hq⟩ := projector_hankel_witness (row.map low) (T.map low) (P.map low)
+    (b.map low) idp commute i j unit det
+  rw [←Matrix.map_mul, ←map_observed low row T (P*b)] at hq
+  obtain ⟨D,fixed,prog⟩ := projected_stride_from_period C h E s pos (by omega) room period
+  let stableRow := a*(A^z*P)
+  have spec (n : ℕ) : observed row T (P*b) n = observed stableRow (1+4 • D) b n := by
+    calc
+      _ = (a*(A^(z+2*h*n)*P)*b) 0 0 := by
+        simp only [observed,row,T,pow_add,pow_mul,Matrix.mul_assoc]
+      _ = _ := by rw [prog z n]; simp only [observed,stableRow,A,P,L,Matrix.mul_assoc]
+  rw [spec] at hq
+  have visible : ¬(2:ZMod (2^E))^(t+1) ∣ observed stableRow (1+4 • D) b q.val := by
+    rintro ⟨w,hw⟩
+    apply hq
+    rw [hw,map_mul,map_pow,map_ofNat]
+    have zero : (2:ZMod (2^(t+1)))^(t+1) = 0 := by
+      exact_mod_cast (ZMod.natCast_eq_zero_iff (2^(t+1)) (2^(t+1))).mpr (dvd_refl _)
+    rw [zero,zero_mul]
+  obtain ⟨ns,size,bounds,cover⟩ := stable_window_cover stableRow D b N t q.val visible precision
+  refine ⟨ns,size,bounds,fun n hn late zero => cover n hn ?_⟩
+  have eq : observed row T (P*b) n = observed a A b (z+2*h*n) := by
+    calc
+      _ = (a*(A^(z+2*h*n)*P)*b) 0 0 := by
+        simp only [observed,row,T,pow_add,pow_mul,Matrix.mul_assoc]
+      _ = _ := by rw [fixed _ late]; rfl
+  exact (spec n).symm.trans (eq.trans zero)
+
+/-- Whole-window integer form. The simple prefix list costs at most kE
+additional indices. Both phase tests concern the original integer data. -/
+theorem integer_phase_cover {k E t : ℕ} [Nontrivial (ZMod (2^E))]
+    [Nontrivial (ZMod (2^(t+1)))] (C : Matrix (Fin k) (Fin k) ℤ)
+    (a : Matrix (Fin 1) (Fin k) ℤ) (b : Matrix (Fin k) (Fin 1) ℤ)
+    (h s z N : ℕ) (pos : 0<h) (room : E ≤ 2^s)
+    (period : (reduceMatrix 2 C)^(k+h) = (reduceMatrix 2 C)^k)
+    (seed : (reduceMatrix 2 C)^(k*h) ≠ 0)
+    (precision : t+(N.log2+1)*(2*(k-1)) < E)
+    (cert : ¬((2^(t+1) : ℕ):ℤ) ∣ (hankel k (fun n => observed a C b (z+2*h*n))).det) :
+    ∃ ns : List ℕ, ns.length ≤ min (N+1) (k*E) + 2*(k-1) ∧ (∀ n ∈ ns, n ≤ N) ∧
+      ∀ n ≤ N, observed a C b (z+2*h*n) = 0 → n ∈ ns := by
+  let f := Int.castRingHom (ZMod (2^E))
+  let low := ZMod.castHom (pow_dvd_pow 2 (by omega : t+1 ≤ E)) (ZMod (2^(t+1)))
+  let y := fun n => observed a C b (z+2*h*n)
+  have orig (n : ℕ) : observed (a.map f) (reduceMatrix (2^E) C) (b.map f) (z+2*h*n) =
+      f (y n) := (map_observed f a C b _).symm
+  have smallDet : (Matrix.of fun i j : Fin k => low (observed (a.map f)
+      (reduceMatrix (2^E) C) (b.map f) (z+2*h*(i.val+j.val)))).det ≠ 0 := by
+    simp only [orig]
+    let g := Int.castRingHom (ZMod (2^(t+1)))
+    have eq (n : ℕ) : low (f (y n)) = g (y n) := map_intCast low _
+    simp only [eq]
+    change (g.mapMatrix (hankel k y)).det ≠ 0
+    rw [←RingHom.map_det]
+    exact fun hz => cert ((ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp hz)
+  obtain ⟨tail,size,bounds,cover⟩ := certified_phase_cover C h s z N pos room period seed
+    precision (a.map f) (b.map f) smallDet
+  let pre := List.range (min (N+1) (k*E))
+  refine ⟨pre++tail, ?_, ?_, ?_⟩
+  · simpa only [List.length_append,pre,List.length_range] using Nat.add_le_add_left size pre.length
+  · intro n hn
+    rcases List.mem_append.mp hn with hpre | htail
+    · have := List.mem_range.mp hpre; omega
+    · exact bounds _ htail
+  · intro n hn zero
+    apply List.mem_append.mpr
+    by_cases cutoff : k*E ≤ z+2*h*n
+    · right
+      apply cover n hn cutoff
+      rw [orig,show y n=0 from zero,map_zero]
+    · left
+      apply List.mem_range.mpr
+      have stride : n ≤ 2*h*n := by simpa using Nat.mul_le_mul_right n (show 1 ≤ 2*h by omega)
+      omega
 
 end SkolemIsolation
