@@ -99,17 +99,31 @@ theorem hankelOrder_spec (y : ℕ → ℤ) (k : ℕ) :
     decide
   | succ k ih =>
     by_cases hz : (hankel (k+1) y).det = 0
-    · simp only [hankelOrder, if_pos hz]
-      refine ⟨ih.1.trans (Nat.le_succ k), ih.2.1, ?_⟩
-      intro j hj hd
-      have hj' : j ≤ k := by
-        by_contra! h
-        have eq : j = k+1 := by omega
-        subst j
-        exact hd hz
-      exact ih.2.2 j hj' hd
-    · simp only [hankelOrder, if_neg hz]
-      exact ⟨le_rfl, hz, fun _ hj _ => hj⟩
+    · have eq : hankelOrder y (k+1) = hankelOrder y k := by
+        rw [hankelOrder, if_pos hz]
+      have de : (hankel (hankelOrder y (k+1)) y).det =
+          (hankel (hankelOrder y k) y).det :=
+        congrArg (fun n => (hankel n y).det) eq
+      refine ⟨?_, fun h => ih.2.1 (de.symm.trans h), ?_⟩
+      · rw [eq]
+        exact ih.1.trans (Nat.le_succ k)
+      · intro j hj hd
+        rw [eq]
+        have hj' : j ≤ k := by
+          by_contra! h
+          have same : j = k+1 := by omega
+          subst j
+          exact hd hz
+        exact ih.2.2 j hj' hd
+    · have eq : hankelOrder y (k+1) = k+1 := by
+        rw [hankelOrder, if_neg hz]
+      have de : (hankel (hankelOrder y (k+1)) y).det =
+          (hankel (k+1) y).det :=
+        congrArg (fun n => (hankel n y).det) eq
+      refine ⟨eq.le, fun h => hz (de.symm.trans h), ?_⟩
+      intro j hj _
+      rw [eq]
+      exact hj
 
 /-- Recover coefficients from the same finite samples used by the order
 scan. No independently supplied minimal recurrence is used. -/

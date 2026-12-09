@@ -101,7 +101,10 @@ theorem transfer_add {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     transfer f (m+n)=transfer (fun j => f (m+j)) n * transfer f m := by
   induction n with
   | zero => simp [transfer]
-  | succ n ih => simp only [Nat.add_succ, transfer, ih, mul_assoc]
+  | succ n ih =>
+    change f (m+n)*transfer f (m+n) =
+      (f (m+n)*transfer (fun j => f (m+j)) n)*transfer f m
+    rw [ih, Matrix.mul_assoc]
 
 /-- All starting entries are made integral by one common positive factor.
 The state then evolves entirely by integer matrix multiplication. -/
@@ -142,7 +145,9 @@ theorem normState_scaling {k s t : ℕ} (ht : 0<t)
       latticeWeight_mono s t (by have := i.isLt; omega)
     have e : latticeWeight s t i.val+(latticeWeight s t k-latticeWeight s t i.val)=
         latticeWeight s t k := by omega
-    simp only [normState, transfer, one_mul, initialColumn, Nat.zero_add]
+    rw [normState, transfer, Matrix.one_mul]
+    change (2:ℤ)^latticeWeight s t i.val *
+        ((2:ℤ)^(latticeWeight s t k-latticeWeight s t i.val)*u i.val) = _
     rw [← mul_assoc, ← pow_add, e]
   | succ n ih =>
     intro i
@@ -188,8 +193,7 @@ theorem normState_phase {k s t : ℕ} (ht : 0<t)
         fun q => normStep s t v oddPart (r+q) := by
       funext q
       rw [show r+t*j+q=r+q+t*j by omega, normStep_stride ht]
-    rw [Nat.mul_succ, ← Nat.add_assoc, normState_add, shifted, ih, pow_succ', mul_assoc]
-    rfl
+    rw [Nat.mul_succ, ← Nat.add_assoc, normState_add, shifted, ih, pow_succ', Matrix.mul_assoc]
 
 /-- An exact zero in a normalized phase is an exact zero of the original
 recurrence at the corresponding original index, and conversely. -/
@@ -289,7 +293,11 @@ theorem normPhase_survives {k s t : ℕ} (ht : 0<t) (cop : t.Coprime s)
   have rank := slope_stable_rank ht cop v hs ne r
   dsimp only at rank
   rw [← Matrix.toLin'_pow, gone] at rank
-  simp at rank
+  have hz : (0 : Matrix (Fin (k+1)) (Fin (k+1)) (ZMod 2)).toLin' = 0 := map_zero _
+  rw [hz, LinearMap.range_zero] at rank
+  have botrank : Module.finrank (ZMod 2)
+      (⊥ : Submodule (ZMod 2) (Fin (k+1) → ZMod 2)) = 0 := by simp
+  rw [botrank] at rank
   have lt := ((faceIndices s t v).min' ne).isLt
   omega
 
