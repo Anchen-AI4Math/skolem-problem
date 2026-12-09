@@ -18,3 +18,7 @@ NormalizationBridge.lean constructs the integral time-dependent companion using 
 ## Slope selection from arbitrary input
 
 SlopeSelection.lean proves the existence of dyadic coefficient data, selects a minimum rational slope and reduces its denominator using gcd, proves the denominator is bounded by the recurrence order and the face is attained, and packages the phase zero equivalence and nonzero stable component for any nonzero feedback. It also covers all-zero feedback separately and lifts phase outcomes back to original indices. The selection is an existence specification pending executable refinement and kernel acceptance. The remaining principal correctness obligation is to compose the normalization and binary-phase steps with strict recursive descent; uniform size and time bounds remain separate.
+
+## Global correctness tree
+
+GlobalIsolation.lean introduces an inductive finite isolation plan with explicit regular leaves, exact witnesses, finite phase partitions and zero-equivalence transports. Strong induction strictly lowers the recurrence order on singular matrix phases and composes normalization and binary phase partitions. The soundness target gives a per-input, window-independent affine bound in the binary length of N. This is a specification-level proof tree, not the paper’s uniform FPT or executable algorithm: the plan constants are coarse and still need the amortized stride/height and bit-cost proofs. The module is pending kernel validation.

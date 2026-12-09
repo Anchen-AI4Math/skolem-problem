@@ -2,6 +2,7 @@ import MinimumOrder
 import PhaseAssembly
 import NormalizationBridge
 import SlopeSelection
+import GlobalIsolation
 
 #print axioms SkolemIsolation.recover_minimal_orbit
 #print axioms SkolemIsolation.recovery_from_samples
@@ -17,3 +18,7 @@ import SlopeSelection
 #print axioms SkolemLattice.SlopeData.phase_zeros
 #print axioms SkolemLattice.SlopeData.survives
 #print axioms SkolemLattice.normalization_phase_assembly
+
+#print axioms SkolemIsolation.IsolationPlan.sound
+#print axioms SkolemIsolation.recurrence_isolation_plan
+#print axioms SkolemIsolation.recurrence_log_cover

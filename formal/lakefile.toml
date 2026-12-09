@@ -1,5 +1,5 @@
 name = "skolemPrecision"
-defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift", "EffectiveDegree", "HankelRecovery", "MinimumOrder", "PhaseAssembly", "NormalizationBridge", "SlopeSelection", "FormalizationAudit"]
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift", "EffectiveDegree", "HankelRecovery", "MinimumOrder", "PhaseAssembly", "NormalizationBridge", "SlopeSelection", "GlobalIsolation", "FormalizationAudit"]
 
 [[require]]
 name = "mathlib"
@@ -83,3 +83,6 @@ name = "NormalizationBridge"
 
 [[lean_lib]]
 name = "SlopeSelection"
+
+[[lean_lib]]
+name = "GlobalIsolation"
