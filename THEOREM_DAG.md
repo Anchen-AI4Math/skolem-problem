@@ -86,3 +86,5 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 第四个检查点接合了上述两条链。对大小 k 的稳定步长 I+4D，二项基的单位三角关系与 Cayley–Hamilton 推出，整系数提升按系数公共二因子归一化后，模 2 次数至多 K=2(k−1)（effective_degree）。若一个观测在模 2^(t+1) 下可见，E>t+(⌊log₂ N⌋+1)K 时，stable_window_cover 给出长度至多 K 的候选表。projected_stride_from_period 将同一个 1+4D 用于所有起点的投影轨道，在 kE 之后等于原轨道。tail_candidates_from_period 用较低维的互补轨道与 Hankel 行列式作证，对原矩阵相位在截止点之后的模零点给出相同的预算。这里仍输入模 2 周期、低维分解和非整除证书，且没有给出该表的可执行位成本。
 
 第五个检查点消去了上一版的低维分解输入。有限交换环上，幂等矩阵 P 有一个可逆元素时，adj(I−P)(I−P)P=0 推出 det(I−P)=0。若投影观测的前 k 项为零，则 Cayley–Hamilton 传播到全列，原 Hankel 矩阵通过 I−P 分解，行列式也为零（ProjectedHankel.lean）。模 2 的种子 C^(kh) 非零便给出所需的可逆元素。integer_phase_cover 只要求原矩阵的周期等式、非零种子、该整数相位的 Hankel 行列式非整除条件，以及显式精度不等式；在整个窗口覆盖整数零点，表长不超过 min(N+1,kE)+2(k−1)。该分支定理仍需与选择周期、处理奇异 Hankel 的降阶递归及可执行位成本相接。
+
+第六个检查点从原始数据选择周期和精度。写模 2 特征多项式为 X^s g，g(0)≠0。商环 F₂[X]/(g) 的基给出 2^deg(g) 个元素，其中 X 为单位。该单位的阶给出 g | X^h−1，Cayley–Hamilton 给出 A^(k+h)=A^k，h≤2^(k−s)。binaryPeriod_spec 证明有限逐幂扫描返回满足同一界的正周期。regular_integer_phase 取 t=⌊log₂ |det H|⌋、E=t+(⌊log₂ N⌋+1)·2(k−1)+1。只需 A^k≠0 和按该周期生成的相位有 det H≠0，即可从原数据推出全窗口候选数界；所有奇异相位的递归和跨相位位复杂度仍待证明。

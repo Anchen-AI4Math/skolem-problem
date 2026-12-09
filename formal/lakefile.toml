@@ -59,3 +59,6 @@ name = "EffectiveDegree"
 
 [[lean_lib]]
 name = "ProjectedHankel"
+
+[[lean_lib]]
+name = "BinaryPeriod"

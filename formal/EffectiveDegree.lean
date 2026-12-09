@@ -2,6 +2,7 @@ import FiniteInterpolation
 import DyadicRootCover
 import ProjectorLift
 import ProjectedHankel
+import BinaryPeriod
 
 namespace SkolemIsolation
 
@@ -393,5 +394,36 @@ theorem integer_phase_cover {k E t : ℕ} [Nontrivial (ZMod (2^E))]
       apply List.mem_range.mpr
       have stride : n ≤ 2*h*n := by simpa using Nat.mul_le_mul_right n (show 1 ≤ 2*h by omega)
       omega
+
+/-- For a phase with a nonzero integer Hankel determinant and a surviving
+binary component, choose the period and precision from the original data. -/
+theorem regular_integer_phase {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
+    (a : Matrix (Fin 1) (Fin k) ℤ) (b : Matrix (Fin k) (Fin 1) ℤ) (z N : ℕ)
+    (survives : (reduceMatrix 2 C)^k ≠ 0) :
+    let h := binaryPeriod (reduceMatrix 2 C)
+    let y := fun n => observed a C b (z+2*h*n)
+    let Δ := (hankel k y).det
+    let E := Δ.natAbs.log2+(N.log2+1)*(2*(k-1))+1
+    Δ ≠ 0 → ∃ ns : List ℕ, ns.length ≤ min (N+1) (k*E) + 2*(k-1) ∧
+      (∀ n ∈ ns, n ≤ N) ∧ (∀ n ≤ N, y n = 0 → n ∈ ns) := by
+  intro h y Δ E nz
+  obtain ⟨positive,_,per⟩ := binaryPeriod_spec (reduceMatrix 2 C)
+  have seed : (reduceMatrix 2 C)^(k*h) ≠ 0 := by
+    intro gone
+    have identity := (periodic_seed _ k h positive per).2
+    rw [gone,mul_zero] at identity
+    exact survives identity.symm
+  let t := Δ.natAbs.log2
+  have cert : ¬((2^(t+1):ℕ):ℤ) ∣ Δ := by
+    intro divides
+    have ab := Int.natAbs_dvd_natAbs.mpr divides
+    simp only [Int.natAbs_natCast] at ab
+    exact (Nat.lt_log2_self (n := Δ.natAbs)).not_ge
+      (Nat.le_of_dvd (Int.natAbs_pos.mpr nz) ab)
+  have factE : 0 < E := by dsimp [E]; omega
+  have : Fact (1 < 2^E) := ⟨Nat.one_lt_pow (by omega) (by decide)⟩
+  have : Fact (1 < 2^(t+1)) := ⟨Nat.one_lt_pow (by omega) (by decide)⟩
+  exact integer_phase_cover (E := E) (t := t) C a b h E z N positive
+    (Nat.le_of_lt Nat.lt_two_pow_self) per seed (by dsimp [E,t]; omega) cert
 
 end SkolemIsolation
