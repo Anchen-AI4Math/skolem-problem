@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}{Proposition}
 \title{Dyadic candidate isolation for Bounded Skolem and effective modular zero covers}
@@ -52,6 +53,19 @@ has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this 
 \input{amortized-stride}
 \input{residue-branches}
 \input{sample-certificates}
+\section*{Code availability}
+The Lean~4 sources accompanying this paper are archived at tag
+\texttt{preprint-v1} (commit \texttt{1a7e35d}) in the public repository
+\href{https://github.com/Anchen-AI4Math/skolem-problem/tree/1a7e35d1fcc8325cd5a0e5d4928e73813f6cef0f}{\nolinkurl{github.com/Anchen-AI4Math/skolem-problem/tree/preprint-v1}}.
+From a checkout of that tag, run \texttt{lean Sieve.lean} at the repository
+root to check the sieve lemmas with Lean~4.36.0. The other standalone
+\texttt{.lean} files at the root can be checked in the same way.
+For the four Mathlib modules, change to \texttt{formal/} and run
+\texttt{lake build} using the supplied Lean~4.33.1 toolchain and locked
+Mathlib revision. These modules cover the Hankel precision obstruction,
+cyclotomic collisions, slope normalization and the residual characteristic
+polynomial. The end-to-end candidate isolation and bit-complexity arguments
+are given in the text.
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
 \begin{thebibliography}{9}
