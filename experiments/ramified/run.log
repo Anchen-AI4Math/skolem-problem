@@ -1,0 +1,28 @@
+{"seed": 20261208, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "73ef4e583b25095185b482ab5734aa45a7dcabdb"}
+::orx:: {"phase": "exhaustive", "step": 0, "of": 10, "unit": "moduli"}
+::orx:: {"step": 1, "m": {"tested": 1}}
+::orx:: {"step": 2, "m": {"tested": 17}}
+::orx:: {"step": 3, "m": {"tested": 98}}
+::orx:: {"step": 4, "m": {"tested": 354}}
+::orx:: {"step": 5, "m": {"tested": 979}}
+::orx:: {"step": 6, "m": {"tested": 2275}}
+::orx:: {"step": 7, "m": {"tested": 4676}}
+::orx:: {"step": 8, "m": {"tested": 8772}}
+::orx:: {"step": 9, "m": {"tested": 15333}}
+::orx:: {"step": 10, "m": {"tested": 25333}}
+::orx:: {"phase": "mixed", "step": 0, "of": 10, "unit": "batches"}
+::orx:: {"step": 1, "m": {"tested": 25413}}
+::orx:: {"step": 2, "m": {"tested": 25493}}
+::orx:: {"step": 3, "m": {"tested": 25573}}
+::orx:: {"step": 4, "m": {"tested": 25653}}
+::orx:: {"step": 5, "m": {"tested": 25733}}
+::orx:: {"step": 6, "m": {"tested": 25813}}
+::orx:: {"step": 7, "m": {"tested": 25893}}
+::orx:: {"step": 8, "m": {"tested": 25973}}
+::orx:: {"step": 9, "m": {"tested": 26053}}
+::orx:: {"step": 10, "m": {"tested": 26133}}
+::orx:: {"phase": "edges", "step": 0, "of": 3, "unit": "cases"}
+::orx:: {"step": 1}
+::orx:: {"step": 2}
+::orx:: {"step": 3, "m": {"tested": 26136}}
+{"summary": true, "small": {"complete": 16668, "lifts": 3504, "nonunit_slopes": 1790, "residual": 9467}, "large": {"bits": 957, "phase_bits": 751, "lifts": 4}, "mismatches": 0}

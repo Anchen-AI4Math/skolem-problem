@@ -1,0 +1,23 @@
+{"python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "009473f13db1a5e9c840553a65e50278af6a2857"}
+::orx:: {"phase": "extrema", "step": 0, "of": 128, "unit": "moduli"}
+::orx:: {"step": 8, "m": {"tested": 123}}
+::orx:: {"step": 16, "m": {"tested": 863}}
+::orx:: {"step": 24, "m": {"tested": 2915}}
+::orx:: {"step": 32, "m": {"tested": 7043}}
+::orx:: {"step": 40, "m": {"tested": 13111}}
+::orx:: {"step": 48, "m": {"tested": 22963}}
+::orx:: {"step": 56, "m": {"tested": 36173}}
+::orx:: {"step": 64, "m": {"tested": 54067}}
+::orx:: {"step": 72, "m": {"tested": 76519}}
+::orx:: {"step": 80, "m": {"tested": 105389}}
+::orx:: {"step": 88, "m": {"tested": 139309}}
+::orx:: {"step": 96, "m": {"tested": 179717}}
+::orx:: {"step": 104, "m": {"tested": 231947}}
+::orx:: {"step": 112, "m": {"tested": 287269}}
+::orx:: {"step": 120, "m": {"tested": 351177}}
+::orx:: {"step": 128, "m": {"tested": 430317}}
+::orx:: {"phase": "windows", "step": 0, "of": 1024, "unit": "windows"}
+::orx:: {"step": 1024, "m": {"tested": 430317}}
+::orx:: {"phase": "witness", "step": 0, "of": 1, "unit": "orders"}
+::orx:: {"step": 1, "m": {"tested": 430317}}
+{"summary": true, "pairs": 430317, "moduli": 128, "equality": [6, 30, 42, 66, 78, 102, 114], "windows": 1024, "least_moduli": {"0": 2, "10": 6, "58": 30, "59": 50, "298": 150, "299": 206, "1023": 686}, "witness_bits": 166, "seconds": 1.006708200002322, "mismatches": 0}

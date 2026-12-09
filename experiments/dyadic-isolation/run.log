@@ -1,0 +1,16 @@
+{"seed": 20261208, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "8f02337ecc8c67bc4791f4c47c05f25b1b02fc68"}
+::orx:: {"phase": "exhaustive", "step": 0, "of": 3, "unit": "coefficients"}
+::orx:: {"step": 1, "m": {"tested": 27}}
+::orx:: {"step": 2, "m": {"tested": 54}}
+::orx:: {"step": 3, "m": {"tested": 81}}
+::orx:: {"phase": "mixed", "step": 0, "of": 4, "unit": "orders"}
+::orx:: {"step": 1, "m": {"tested": 105}}
+::orx:: {"step": 2, "m": {"tested": 129}}
+::orx:: {"step": 3, "m": {"tested": 153}}
+::orx:: {"step": 4, "m": {"tested": 177}}
+::orx:: {"phase": "structured", "step": 0, "of": 4, "unit": "batches"}
+::orx:: {"step": 1, "m": {"tested": 182}}
+::orx:: {"step": 2, "m": {"tested": 183}}
+::orx:: {"step": 3, "m": {"tested": 184}}
+::orx:: {"step": 4, "m": {"tested": 185}}
+{"summary": true, "small": {"inputs": 182, "terms": 9773, "rank_drops": 106, "fractional": 11, "mixed": 35}, "large": [{"kind": "scaled double root", "bits": 61, "rank_drops": 0, "fractional": 0, "mixed": 0, "max_precision": 127, "max_depth": 0}, {"kind": "mixed true zero", "bits": 61, "rank_drops": 0, "fractional": 0, "mixed": 1, "max_precision": 389, "max_depth": 0}, {"kind": "mixed false candidate", "bits": 91, "rank_drops": 0, "fractional": 0, "mixed": 1, "max_precision": 372, "max_depth": 0}], "large_seconds": 1.591518500004895, "mismatches": 0}

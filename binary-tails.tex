@@ -1,0 +1,25 @@
+\section{Singular binary transitions}
+Let $u_{n+2}=A u_n+B u_{n+1}$, with arbitrary integer data and positive modulus $m$. Put $L=\lfloor\log_2 m\rfloor$, $s=\gcd(m,A^L)$, $g=m/s$, and $H=2\lfloor\log_2 s\rfloor$. Thus $s$ contains the full prime powers of $m$ supported on $A$.
+
+\begin{proposition}
+For $n\ge H$, the condition $s\mid u_n$ is constant. If it holds, $m\mid u_n$ on this tail precisely when $g\mid u_n$, an empty set or a single residue class of period at most $g^2$. The whole zero set admits an explicit description of $O(\log(m+1))$ bits.
+\end{proposition}
+\begin{proof}
+Consider a prime power $p^e\parallel s$. If $p\mid B$, the companion matrix satisfies $C^2=BC+AI\equiv0\bmod p$, whence $C^{2e}=0\bmod p^e$. Otherwise take the fundamental solution $V_0=0,V_1=1$. For $n\ge1$, $V_n\equiv B^{n-1}\bmod p$ is a unit modulo $p^e$. Taking determinants gives
+\[
+ u_nV_{n+1}-u_{n+1}V_n=(-A)^n u_0 .
+\]
+For $n\ge e$, the two factors $V_n,V_{n+1}$ are units and the right side vanishes modulo $p^e$. The two consecutive terms therefore vanish simultaneously modulo $p^e$. Combine the prime powers and use $H\ge2e$. On the coprime part apply the preceding binary proposition from the state at time $H$. Its primitive projective orbit has at most $g^2$ points. Store a bitmap of length $H$, an empty-tail flag or a period and a residue.
+\end{proof}
+The threshold is attained for $u_{2j}=0$, $u_{2j+1}=2^j$ modulo $2^e$, where the last nonzero term is at $2e-1$ and all later terms vanish. General finite-ring image stabilization in logarithmically many steps is classical~\cite{xu}; the coordinate zero set requires additional structure.
+
+The split and prefix require only modular powering, a gcd, and $H$ modular updates. To extract the tail phase one may traverse the invertible projective orbit. On primitive vectors collinearity is tested by a zero determinant: carry the initial vector to $(1,0)$ by a unimodular basis change. A primitive vector with second coordinate zero is a unit multiple of $(1,0)$.
+
+\begin{proposition}
+Computing the explicit phase of a nonempty tail for singular binary recurrences admits a polynomial-time reduction from prime-field discrete logarithm search.
+\end{proposition}
+\begin{proof}
+Given an odd prime $p$, a generator $b$ and a nonzero target $h$ modulo $p$, lift them to positive even integers $G,K<2p$. Use $m=2p$ and $u_n=G^n-K$. This gives coefficients $A=-G$, $B=G+1$ and initial terms $1-K,G-K$. For every $n\ge1$, the term vanishes modulo $2$ and it vanishes modulo $p$ precisely when $b^n=h$. Thus the tail phase modulo $p-1$ gives the discrete logarithm. The parameters have $O(\log p)$ bits. Varying $h$ gives $p-1$ distinct tails and a worst-case lower bound of $\Omega(\log m)$ bits on any self-contained encoding.
+\end{proof}
+The reduction addresses search. Existence is guaranteed on every reduced instance.
+There is also a reduction to bounded decision. At index zero the constructed term is odd, so the first modular hit lies in $[1,p-1]$, including the endpoint $p-1$ for $h=1$. Binary search on the inclusive bound uses $O(\log p)$ adaptive decision queries to recover the first hit and hence its discrete logarithm. This is a polynomial-time Turing reduction to bounded modular Skolem at order two. That modular language is in NP by binary matrix powering with a guessed index. The argument concerns a different predicate from integer zeroness in bounded Skolem.

@@ -1,0 +1,35 @@
+\section{Uniform dyadic isolation for Bounded Skolem}
+\label{sec:dyadic}
+Let $L$ include the bit length of the inclusive search bound $N$. We use a fixed prime, including when it divides the determinant of the companion. The large-good-prime method in~\cite[Lemmas 3.2--3.3]{bow} bounds the base period in terms of a prime that may grow with the coefficient height. The following argument seeks a uniform parameter dependence.
+\begin{proposition}
+\label{prop:fpt}
+Given an integer recurrence of order $d$, in deterministic $2^{O(d^2)}(L+1)^{O(1)}$ bit time one can either exhibit a zero in $[0,N]$ or list at most $2^{O(d^2)}$ indices in that interval containing all its zeros. Hence Bounded Skolem has a uniform one-sided randomized algorithm with the same form of running time.
+\end{proposition}
+\begin{proof}
+Strip oldest zero coefficients after checking the corresponding initial prefix. For a sequence satisfying some monic integer recurrence of order at most $k$, its first $2k$ terms suffice to find its minimal recurrence. Indeed, if the minimal order is $m>0$, the initial $m$-by-$m$ Hankel matrix is nonsingular: a dependence would yield a linear combination of shifts whose first $m$ terms vanish, hence an identically zero combination, contradicting minimality. All larger Hankel matrices are singular. Solve the nonsingular Hankel system at the largest valid size. The monic rational minimal polynomial divides the supplied monic integer polynomial and is integral. An identically zero branch supplies a witness when its interval is nonempty.
+
+At a node of minimal order $k$ with chronological coefficients $a_i$, put
+\[
+ \rho=\min_{i:a_i\ne0}\frac{v_2(a_i)}{k-i}=\frac{s}{t}
+ \quad\text{in lowest terms}.
+\]
+For each relevant residue $r<t\le k$, form $w_j=2^{s(2k-1-j)}u_{tj+r}$. These sequences satisfy a common monic integer polynomial of degree $k$ with at least one unit root in the $2$-adic sense. To see this, set $\pi^t=2$ and change the characteristic variable to $\pi^s Y$. After making the polynomial monic, all coefficients are algebraic integers and at least one lower coefficient is a unit above $2$. Thus the scaled roots are integral and some have valuation zero. Their $t$th powers are the eigenvalues of the rational matrix $C^t/2^s$. Its characteristic coefficients are rational algebraic integers, hence integers. Scaling fixes integrality of the samples and preserves zeros. If the minimal order of a sampled branch drops, recurse on it. Otherwise the minimal polynomial is the full normalized polynomial, so at least one unit mode remains.
+
+Write $C$ for the new companion. Let $h_0$ be its order on the stable image over $\mathbb F_2$, and put $h=2h_0$. We have $h\le2^{k+1}$. In fact, if the distinct irreducible factors on the stable image have degrees $b_i$ and the largest block exponent is $a$, the order divides $2^{\lceil\log_2a\rceil}\prod_i(2^{b_i}-1)$. Use $\sum b_i+a-1\le k$ and $\lceil\log_2a\rceil\le a-1$. For each relevant $z<h$ find the minimal order of $y_j=w_{hj+z}$. Again recurse on every smaller-order branch. On each retained branch we know
+\[
+ D_z=v_2\big(\det (y_{i+j})_{0\le i,j<k}\big)<\infty.
+\]
+
+Let $N'$ denote the current bound on the index of $w$, $K=\max(1,2k-2)$, $B=\operatorname{bitlen}(N'+1)$, and $E=1+\max_z D_z+KB$ over retained branches. Over $R=\mathbb Z/2^E\mathbb Z$ let $P$ be the commuting stable projector obtained by idempotent lifting in the preceding section. The summands $U=\operatorname{im}P$, $W=\operatorname{im}(I-P)$ are free by lifting bases of their reductions modulo $2$. Since $U$ has positive rank, $W$ has rank less than $k$. Denote by $g_j$ the projected component of $y_j$ on $U$, with absolute origin $z$. Some of $g_0,\ldots,g_{k-1}$ is nonzero modulo $2^{D_z+1}$. Otherwise Cayley--Hamilton forces all subsequent $g_j$ to vanish there, and the Hankel matrix defining $D_z$ is the Hankel matrix of the component on $W$. It factors through a free module of rank less than $k$, with zero determinant over this quotient ring, contradicting the definition of $D_z$.
+
+Apply the finite interpolation of the preceding section to the projected branch with initial vector $C^zPv$. Its polynomial $Q(X)=\sum q_iX^i\bmod 2^E$ has coefficient content valuation $c\le D_z$, by the preceding observation about its values. The largest index $J$ attaining that valuation is at most $K$. At any depth $\ell$, the coefficient of $Y^J$ in $Q(x+2^\ell Y)$ is
+\[
+ 2^{\ell J}\left(q_J+\sum_{i>J}{i\choose J}q_i x^{i-J}\right).
+\]
+The parenthesized expression has valuation $c$, by choice of the \emph{largest} such index. For $\ell\le B$ this coefficient survives modulo $2^E$. Consequently the coefficient-based root tree cannot terminate in a full ball at any such depth. Each terminal ball on a retained branch therefore contains at most one index in the search window. The effective degree budget gives at most $K$ balls per branch. Check the prefix of length $kE$ directly on singular inputs; after this cutoff the nonunit component vanishes at precision $E$. Every true zero is captured. This reasoning uses finite congruences even for an interpolant with multiple roots.
+
+There are at most $k2^{k+1}$ branches per level and recursion strictly lowers the order. Hence both node and candidate counts are $2^{O(d^2)}$. If the current input entries have at most $b$ bits, its first $m$ terms have $O((m+1)(b+\log(k+1)))$ bits. Computing all transition samples and determinants above uses $m\le2^{O(k)}$, including both sampling steps. Scaling and Hankel-system Cramer numerators and denominators leave each recursive child with bit size per entry at most $2^{O(k)}(1+b+\log(k+1))$. This bound is linear in $b$ and composes down the tree to $2^{O(d^2)}(L+1)$. The determinant valuation and hence $E$ have the same bound. The direct prefix scan has intermediate bit lengths at most $2^{O(d^2)}(L+1)^2$ and feeds no recursive child. All modular, polynomial and matrix computations have absolute polynomial complexity in their listed sizes. This proves the uniform time estimate.
+
+Finally form by binary matrix powering an arithmetic circuit for the product of original terms at candidate indices. A zero test in $\mathrm{coRP}$ concludes the decision, accepting every yes input. The implementation also gives a direct random modular test with an explicit prime-count bound.
+\end{proof}
+The archived short-witness assertion, if true, gives $\operatorname{bitlen}B(d,M)\le g(d)(1+\log(M+1))$ with computable $g$, and its integer formula is evaluable in parameterized time. Thus Proposition~\ref{prop:fpt} conditionally extends to unbounded integer Skolem with computable parameter dependence. The bounded argument uses no announced theorem. The uniform reduction and its prior-art status remain under review.

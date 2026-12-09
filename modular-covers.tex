@@ -1,0 +1,21 @@
+\section{Exact progression covers for one fixed sequence}
+Write $Z_M=\{n\ge0:M\mid u_n\}$. An exact cover is a union of progressions with positive differences, each contained in $Z_M$. Finite progressions and exceptional singletons are allowed.
+\begin{proposition}
+Let $u_0=1,u_1=7,u_2=35$ and $u_{n+3}=7u_{n+2}-14u_{n+1}+8u_n$. For distinct odd primes $p_1,\ldots,p_r$, $r\ge1$, set $M=\prod_i(2^{p_i}-1)$ and $T=\prod_i p_i$. The minimum finite cover size of $Z_M$ is $2^r$. The minimum on $[0,T-1]$, allowing finite progressions of arbitrary length, is $2^{r-1}$.
+\end{proposition}
+\begin{proof}
+The closed form is $u_n=(2^{n+1}-1)(2^{n+2}-1)/3$, the Gaussian binomial coefficient with upper index $n+2$, lower index $2$, and base $2$. It is positive and integral. Expansion gives three distinct bases $1,2,4$ with nonzero coefficients, hence minimal order three by the Vandermonde determinant. Their ratios are non-torsion. The factors of $M$ are pairwise coprime by the gcd identity for Mersenne numbers, and each is coprime to $3$. For any prime divisor of $2^{p_i}-1$, the multiplicative order of $2$ is $p_i$. Thus divisibility of $u_n$ by $2^{p_i}-1$ implies $p_i\mid n+1$ or $p_i\mid n+2$. Conversely either divisibility condition forces the whole Mersenne factor to divide the numerator. Consequently
+\[
+ M\mid u_n\quad\Longleftrightarrow\quad T\mid(n+1)(n+2).
+\]
+There are exactly $2^r$ admissible classes modulo $T$ by CRT. Three successive terms of a progression whose difference is nonzero modulo $p_i$ have three distinct residues there. Only two are admissible. Every infinite progression in $Z_M$ therefore has difference divisible by $T$ and covers at most one class. Every class must be reached infinitely often, so at least $2^r$ progressions are needed, and listing the classes attains equality. The same argument applied to a translation period shows that $T$ is the least period. On $[0,T-1]$ no admissible progression of length three fits. Pairing the points proves the matching upper bound.
+\end{proof}
+With the first $r$ odd primes, the binary input length $L$ of $M$ is $\Theta(r^2\log(r+1))$ by the growth of the $r$th prime. Thus the flat output requires superpolynomially many entries, even with a fixed sequence. On these inputs one can reconstruct the short predicate from $M$ alone by testing $2^p-1\mid M$ at all odd primes $p\le L$ and checking the product. This takes polynomial bit time.
+
+\begin{proposition}
+For $u_{n+2}=A u_n+B u_{n+1}$ and $\gcd(A,M)=1$, $Z_M$ is empty or one residue class.
+\end{proposition}
+\begin{proof}
+Divide the initial state and modulus by their common gcd. Modulus one is immediate. In the reduced ring the state is primitive. The invertible companion matrix permutes primitive vectors modulo multiplication by units. The primitive vectors with first coordinate zero form the single point represented by $(0,1)$. Visits to that point on a cycle are empty or a single class modulo the cycle length.
+\end{proof}
+Restricted periods and ranks of apparition in binary recurrences are classical subjects~\cite{hurlimann}. The Gaussian product also has a standard cyclotomic interpretation~\cite{yang}. Our claim concerns the minimum size of a specified output representation. Priority for that formulation remains open.

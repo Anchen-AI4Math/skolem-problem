@@ -1,0 +1,30 @@
+{"seed": 20261208, "exhaustive_max": 10, "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "commit": "631adc53ff2058fe2b5f954159597a6da29e37f0"}
+::orx:: {"phase": "exhaustive", "step": 0, "of": 10, "unit": "moduli"}
+::orx:: {"step": 1, "m": {"checked": 1}}
+::orx:: {"step": 2, "m": {"checked": 17}}
+::orx:: {"step": 3, "m": {"checked": 98}}
+::orx:: {"step": 4, "m": {"checked": 354}}
+::orx:: {"step": 5, "m": {"checked": 979}}
+::orx:: {"step": 6, "m": {"checked": 2275}}
+::orx:: {"step": 7, "m": {"checked": 4676}}
+::orx:: {"step": 8, "m": {"checked": 8772}}
+::orx:: {"step": 9, "m": {"checked": 15333}}
+::orx:: {"step": 10, "m": {"checked": 25333}}
+::orx:: {"phase": "structured", "step": 0, "of": 16, "unit": "batches"}
+::orx:: {"step": 1, "m": {"checked": 25433}}
+::orx:: {"step": 2, "m": {"checked": 25533}}
+::orx:: {"step": 3, "m": {"checked": 25633}}
+::orx:: {"step": 4, "m": {"checked": 25733}}
+::orx:: {"step": 5, "m": {"checked": 25833}}
+::orx:: {"step": 6, "m": {"checked": 25933}}
+::orx:: {"step": 7, "m": {"checked": 26033}}
+::orx:: {"step": 8, "m": {"checked": 26133}}
+::orx:: {"step": 9, "m": {"checked": 26233}}
+::orx:: {"step": 10, "m": {"checked": 26333}}
+::orx:: {"step": 11, "m": {"checked": 26433}}
+::orx:: {"step": 12, "m": {"checked": 26533}}
+::orx:: {"step": 13, "m": {"checked": 26633}}
+::orx:: {"step": 14, "m": {"checked": 26733}}
+::orx:: {"step": 15, "m": {"checked": 26833}}
+::orx:: {"step": 16, "m": {"checked": 26834}}
+{"summary": true, "oracle_instances": 26833, "outcomes": {"hit": 13668, "singular_miss": 5659, "prime_miss": 5468, "lift_miss": 1455, "crt_miss": 583}, "deep_exponent": 128, "deep_period": 340282366920938463463374607431768211456, "deep_phase": 85070591730234615865843651857942065209, "deep_certificate": [[[2, 0, []]], [[2, 128, 2, [[2, 1]], 1]]], "mismatches": 0}

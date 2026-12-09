@@ -1,0 +1,39 @@
+{"limit": 4095, "seed": 20261208, "modulus": 1155, "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]", "platform": "Windows-11-10.0.26300-SP0", "commit": "183898ce4c25fd2f919d72b5f3c485cc756fd4d1"}
+::orx:: {"phase": "scan", "step": 0, "of": 12, "unit": "instances"}
+{"case": "linear", "zeros": 1, "candidates": 3, "exact_ns": 3481000, "mod_ns": 3304500, "exact_bytes": 944, "mod_bytes": 944, "coeff": [-1, 2], "initial": [-2048, -2047]}
+::orx:: {"row": "instances", "m": {"case": "linear", "zeros": 1, "candidates": 3, "exact_ns": 3481000, "mod_ns": 3304500, "exact_bytes": 944, "mod_bytes": 944}}
+::orx:: {"step": 1, "m": {"candidates_total": 3}}
+{"case": "periodic", "zeros": 2048, "candidates": 2048, "exact_ns": 3061300, "mod_ns": 3173000, "exact_bytes": 77360, "mod_bytes": 77360, "coeff": [1, 0], "initial": [0, 1]}
+::orx:: {"row": "instances", "m": {"case": "periodic", "zeros": 2048, "candidates": 2048, "exact_ns": 3061300, "mod_ns": 3173000, "exact_bytes": 77360, "mod_bytes": 77360}}
+::orx:: {"step": 2, "m": {"candidates_total": 2051}}
+{"case": "primitive_adversary", "zeros": 0, "candidates": 2048, "exact_ns": 16634900, "mod_ns": 2920700, "exact_bytes": 28788, "mod_bytes": 77424, "coeff": [-1154, 1155], "initial": [2, 1155]}
+::orx:: {"row": "instances", "m": {"case": "primitive_adversary", "zeros": 0, "candidates": 2048, "exact_ns": 16634900, "mod_ns": 2920700, "exact_bytes": 28788, "mod_bytes": 77424}}
+::orx:: {"step": 3, "m": {"candidates_total": 4099}}
+{"case": "singular", "zeros": 4095, "candidates": 4095, "exact_ns": 3050800, "mod_ns": 3073100, "exact_bytes": 153584, "mod_bytes": 153584, "coeff": [0, 2], "initial": [5, 0]}
+::orx:: {"row": "instances", "m": {"case": "singular", "zeros": 4095, "candidates": 4095, "exact_ns": 3050800, "mod_ns": 3073100, "exact_bytes": 153584, "mod_bytes": 153584}}
+::orx:: {"step": 4, "m": {"candidates_total": 8194}}
+{"case": "random_0", "zeros": 1, "candidates": 32, "exact_ns": 6206300, "mod_ns": 6008700, "exact_bytes": 2976, "mod_bytes": 1160, "coeff": [1, -2, 2, -3, 1], "initial": [2, 1, -6, 5, -2]}
+::orx:: {"row": "instances", "m": {"case": "random_0", "zeros": 1, "candidates": 32, "exact_ns": 6206300, "mod_ns": 6008700, "exact_bytes": 2976, "mod_bytes": 1160}}
+::orx:: {"step": 5, "m": {"candidates_total": 8226}}
+{"case": "random_1", "zeros": 0, "candidates": 5, "exact_ns": 10289000, "mod_ns": 4366700, "exact_bytes": 8872, "mod_bytes": 968, "coeff": [1, 1, 1, 1, 3], "initial": [-1, 9, 5, 9, 3]}
+::orx:: {"row": "instances", "m": {"case": "random_1", "zeros": 0, "candidates": 5, "exact_ns": 10289000, "mod_ns": 4366700, "exact_bytes": 8872, "mod_bytes": 968}}
+::orx:: {"step": 6, "m": {"candidates_total": 8231}}
+{"case": "random_2", "zeros": 0, "candidates": 3, "exact_ns": 8903200, "mod_ns": 4351600, "exact_bytes": 7304, "mod_bytes": 936, "coeff": [-1, -3, -3, 1, -2], "initial": [6, -5, 1, -7, -7]}
+::orx:: {"row": "instances", "m": {"case": "random_2", "zeros": 0, "candidates": 3, "exact_ns": 8903200, "mod_ns": 4351600, "exact_bytes": 7304, "mod_bytes": 936}}
+::orx:: {"step": 7, "m": {"candidates_total": 8234}}
+{"case": "random_3", "zeros": 0, "candidates": 2, "exact_ns": 7785900, "mod_ns": 4156900, "exact_bytes": 6824, "mod_bytes": 936, "coeff": [0, 3, -1, 1, 2], "initial": [-5, -8, -4, -9, -4]}
+::orx:: {"row": "instances", "m": {"case": "random_3", "zeros": 0, "candidates": 2, "exact_ns": 7785900, "mod_ns": 4156900, "exact_bytes": 6824, "mod_bytes": 936}}
+::orx:: {"step": 8, "m": {"candidates_total": 8236}}
+{"case": "random_4", "zeros": 0, "candidates": 6, "exact_ns": 7819300, "mod_ns": 4797900, "exact_bytes": 6448, "mod_bytes": 968, "coeff": [-1, -2, 2, -2, 3], "initial": [-3, -7, -4, -9, 4]}
+::orx:: {"row": "instances", "m": {"case": "random_4", "zeros": 0, "candidates": 6, "exact_ns": 7819300, "mod_ns": 4797900, "exact_bytes": 6448, "mod_bytes": 968}}
+::orx:: {"step": 9, "m": {"candidates_total": 8242}}
+{"case": "random_5", "zeros": 2, "candidates": 6, "exact_ns": 7849000, "mod_ns": 3829900, "exact_bytes": 5632, "mod_bytes": 968, "coeff": [-1, -2, -3, -1, 2], "initial": [1, 4, 1, 0, 6]}
+::orx:: {"row": "instances", "m": {"case": "random_5", "zeros": 2, "candidates": 6, "exact_ns": 7849000, "mod_ns": 3829900, "exact_bytes": 5632, "mod_bytes": 968}}
+::orx:: {"step": 10, "m": {"candidates_total": 8248}}
+{"case": "random_6", "zeros": 0, "candidates": 3, "exact_ns": 7651300, "mod_ns": 4055400, "exact_bytes": 7108, "mod_bytes": 936, "coeff": [-2, 0, -1, 2, 2], "initial": [-8, -9, 1, -1, -3]}
+::orx:: {"row": "instances", "m": {"case": "random_6", "zeros": 0, "candidates": 3, "exact_ns": 7651300, "mod_ns": 4055400, "exact_bytes": 7108, "mod_bytes": 936}}
+::orx:: {"step": 11, "m": {"candidates_total": 8251}}
+{"case": "random_7", "zeros": 0, "candidates": 3, "exact_ns": 8378600, "mod_ns": 3908400, "exact_bytes": 7216, "mod_bytes": 936, "coeff": [-3, 3, 2, -2, 3], "initial": [4, -1, -5, 4, 9]}
+::orx:: {"row": "instances", "m": {"case": "random_7", "zeros": 0, "candidates": 3, "exact_ns": 8378600, "mod_ns": 3908400, "exact_bytes": 7216, "mod_bytes": 936}}
+::orx:: {"step": 12, "m": {"candidates_total": 8254}}
+{"summary": true, "indices": 49152, "zeros": 6147, "candidates": 8254, "missed": 0}

@@ -1,0 +1,48 @@
+{"primes": [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47], "seed": 20261208, "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]", "platform": "Windows-11-10.0.26300-SP0", "commit": "2de4c1d5728df9d8b9beec3be96b8ef87856d9fe"}
+::orx:: {"phase": "binary", "step": 0, "of": 1, "unit": "sweeps"}
+{"binary_orbits": 13602, "nonempty_orbits": 7719}
+::orx:: {"step": 1, "m": {"binary_orbits": 13602, "nonempty_orbits": 7719}}
+::orx:: {"phase": "crt", "step": 0, "of": 14, "unit": "moduli"}
+{"r": 1, "modulus_bits": 3, "period": 3, "classes": 2, "flat_bytes": 5, "factored_bytes": 3, "build_ns": 8700, "scan_terms": 3, "random_queries": 3}
+::orx:: {"row": "sizes", "m": {"r": 1, "modulus_bits": 3, "period": 3, "classes": 2, "flat_bytes": 5, "factored_bytes": 3, "build_ns": 8700, "scan_terms": 3, "random_queries": 3}}
+::orx:: {"step": 1, "m": {"classes": 2}}
+{"r": 2, "modulus_bits": 8, "period": 15, "classes": 4, "flat_bytes": 11, "factored_bytes": 5, "build_ns": 5800, "scan_terms": 15, "random_queries": 15}
+::orx:: {"row": "sizes", "m": {"r": 2, "modulus_bits": 8, "period": 15, "classes": 4, "flat_bytes": 11, "factored_bytes": 5, "build_ns": 5800, "scan_terms": 15, "random_queries": 15}}
+::orx:: {"step": 2, "m": {"classes": 4}}
+{"r": 3, "modulus_bits": 15, "period": 105, "classes": 8, "flat_bytes": 27, "factored_bytes": 7, "build_ns": 3500, "scan_terms": 105, "random_queries": 105}
+::orx:: {"row": "sizes", "m": {"r": 3, "modulus_bits": 15, "period": 105, "classes": 8, "flat_bytes": 27, "factored_bytes": 7, "build_ns": 3500, "scan_terms": 105, "random_queries": 105}}
+::orx:: {"step": 3, "m": {"classes": 8}}
+{"r": 4, "modulus_bits": 26, "period": 1155, "classes": 16, "flat_bytes": 67, "factored_bytes": 10, "build_ns": 6000, "scan_terms": 1155, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 4, "modulus_bits": 26, "period": 1155, "classes": 16, "flat_bytes": 67, "factored_bytes": 10, "build_ns": 6000, "scan_terms": 1155, "random_queries": 128}}
+::orx:: {"step": 4, "m": {"classes": 16}}
+{"r": 5, "modulus_bits": 39, "period": 15015, "classes": 32, "flat_bytes": 172, "factored_bytes": 13, "build_ns": 13900, "scan_terms": 15015, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 5, "modulus_bits": 39, "period": 15015, "classes": 32, "flat_bytes": 172, "factored_bytes": 13, "build_ns": 13900, "scan_terms": 15015, "random_queries": 128}}
+::orx:: {"step": 5, "m": {"classes": 32}}
+{"r": 6, "modulus_bits": 56, "period": 255255, "classes": 64, "flat_bytes": 421, "factored_bytes": 16, "build_ns": 22800, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 6, "modulus_bits": 56, "period": 255255, "classes": 64, "flat_bytes": 421, "factored_bytes": 16, "build_ns": 22800, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 6, "m": {"classes": 64}}
+{"r": 7, "modulus_bits": 75, "period": 4849845, "classes": 128, "flat_bytes": 1003, "factored_bytes": 19, "build_ns": 34400, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 7, "modulus_bits": 75, "period": 4849845, "classes": 128, "flat_bytes": 1003, "factored_bytes": 19, "build_ns": 34400, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 7, "m": {"classes": 128}}
+{"r": 8, "modulus_bits": 98, "period": 111546435, "classes": 256, "flat_bytes": 2304, "factored_bytes": 22, "build_ns": 64900, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 8, "modulus_bits": 98, "period": 111546435, "classes": 256, "flat_bytes": 2304, "factored_bytes": 22, "build_ns": 64900, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 8, "m": {"classes": 256}}
+{"r": 9, "modulus_bits": 127, "period": 3234846615, "classes": 512, "flat_bytes": 5461, "factored_bytes": 25, "build_ns": 207400, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 9, "modulus_bits": 127, "period": 3234846615, "classes": 512, "flat_bytes": 5461, "factored_bytes": 25, "build_ns": 207400, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 9, "m": {"classes": 512}}
+{"r": 10, "modulus_bits": 158, "period": 100280245065, "classes": 1024, "flat_bytes": 12184, "factored_bytes": 28, "build_ns": 394300, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 10, "modulus_bits": 158, "period": 100280245065, "classes": 1024, "flat_bytes": 12184, "factored_bytes": 28, "build_ns": 394300, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 10, "m": {"classes": 1024}}
+{"r": 11, "modulus_bits": 195, "period": 3710369067405, "classes": 2048, "flat_bytes": 28065, "factored_bytes": 31, "build_ns": 833500, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 11, "modulus_bits": 195, "period": 3710369067405, "classes": 2048, "flat_bytes": 28065, "factored_bytes": 31, "build_ns": 833500, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 11, "m": {"classes": 2048}}
+{"r": 12, "modulus_bits": 236, "period": 152125131763605, "classes": 4096, "flat_bytes": 62544, "factored_bytes": 34, "build_ns": 1606000, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 12, "modulus_bits": 236, "period": 152125131763605, "classes": 4096, "flat_bytes": 62544, "factored_bytes": 34, "build_ns": 1606000, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 12, "m": {"classes": 4096}}
+{"r": 13, "modulus_bits": 279, "period": 6541380665835015, "classes": 8192, "flat_bytes": 137866, "factored_bytes": 37, "build_ns": 3204900, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 13, "modulus_bits": 279, "period": 6541380665835015, "classes": 8192, "flat_bytes": 137866, "factored_bytes": 37, "build_ns": 3204900, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 13, "m": {"classes": 8192}}
+{"r": 14, "modulus_bits": 326, "period": 307444891294245705, "classes": 16384, "flat_bytes": 305394, "factored_bytes": 40, "build_ns": 7287500, "scan_terms": 0, "random_queries": 128}
+::orx:: {"row": "sizes", "m": {"r": 14, "modulus_bits": 326, "period": 307444891294245705, "classes": 16384, "flat_bytes": 305394, "factored_bytes": 40, "build_ns": 7287500, "scan_terms": 0, "random_queries": 128}}
+::orx:: {"step": 14, "m": {"classes": 16384}}
+{"summary": true, "binary_orbits": 13602, "nonempty_orbits": 7719, "largest": {"r": 14, "modulus_bits": 326, "period": 307444891294245705, "classes": 16384, "flat_bytes": 305394, "factored_bytes": 40, "build_ns": 7287500, "scan_terms": 0, "random_queries": 128}}

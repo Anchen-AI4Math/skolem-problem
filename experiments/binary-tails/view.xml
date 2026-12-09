@@ -1,0 +1,1 @@
+<signal name="cases" label="Exhaustive comparisons"/><view headline="cases"><stats of="cases random_cases log_targets"/></view>

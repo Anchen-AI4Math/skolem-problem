@@ -1,0 +1,48 @@
+{"commit": "c64cde1f9d1b2a5905ded425ca8945bc9bf6bbf8", "python": "3.14.7", "platform": "Windows-11-10.0.26300-SP0", "seed": null}
+::orx:: {"phase": "layers", "step": 0, "of": 14, "unit": "families"}
+{"gates": [[1, 0, 0], [16, 16, 3]], "nodes": 9, "leaves": 10, "hankels": 7, "periods": 7, "fractional": 0, "repeated_recursive": 6, "max_stride": 32, "max_repeated": 4}
+::orx:: {"step": 1, "m": {"tested": 1}}
+{"gates": [[3, 0, 1], [4, 4, 1], [5, 10, 2]], "nodes": 77, "leaves": 86, "hankels": 16, "periods": 16, "fractional": 0, "repeated_recursive": 2, "max_stride": 480, "max_repeated": 2}
+::orx:: {"step": 2, "m": {"tested": 2}}
+{"gates": [[3, 1, 0], [4, 3, 1], [5, 6, 2]], "nodes": 46, "leaves": 46, "hankels": 12, "periods": 6, "fractional": 9, "repeated_recursive": 2, "max_stride": 120, "max_repeated": 2}
+::orx:: {"step": 3, "m": {"tested": 3}}
+{"gates": [[2, 1, 0], [3, 2, 1]], "nodes": 6, "leaves": 6, "hankels": 4, "periods": 2, "fractional": 2, "repeated_recursive": 0, "max_stride": 12, "max_repeated": 0}
+::orx:: {"step": 4, "m": {"tested": 4}}
+{"gates": [[4, 1, 1], [6, 5, 3], [3, 7, 0]], "nodes": 14, "leaves": 14, "hankels": 7, "periods": 4, "fractional": 4, "repeated_recursive": 0, "max_stride": 24, "max_repeated": 0}
+::orx:: {"step": 5, "m": {"tested": 5}}
+{"gates": [[2, 0, 0], [3, 3, 1], [7, 14, 3]], "nodes": 129, "leaves": 140, "hankels": 12, "periods": 12, "fractional": 0, "repeated_recursive": 0, "max_stride": 672, "max_repeated": 1}
+::orx:: {"step": 6, "m": {"tested": 6}}
+{"gates": [[1, 0, 0], [4, 4, 1], [8, 16, 5]], "nodes": 7, "leaves": 8, "hankels": 6, "periods": 6, "fractional": 0, "repeated_recursive": 4, "max_stride": 16, "max_repeated": 3}
+::orx:: {"step": 7, "m": {"tested": 7}}
+{"gates": [[2, 1, 1]], "nodes": 3, "leaves": 3, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 4, "max_repeated": 0}
+::orx:: {"step": 8, "m": {"tested": 8}}
+{"gates": [[3, 1, 2]], "nodes": 4, "leaves": 4, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 6, "max_repeated": 0}
+::orx:: {"step": 9, "m": {"tested": 9}}
+{"gates": [[4, 1, 3]], "nodes": 5, "leaves": 5, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 8, "max_repeated": 0}
+::orx:: {"step": 10, "m": {"tested": 10}}
+{"gates": [[5, 1, 4]], "nodes": 6, "leaves": 6, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 10, "max_repeated": 0}
+::orx:: {"step": 11, "m": {"tested": 11}}
+{"gates": [[6, 1, 5]], "nodes": 7, "leaves": 7, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 12, "max_repeated": 0}
+::orx:: {"step": 12, "m": {"tested": 12}}
+{"gates": [[7, 1, 6]], "nodes": 8, "leaves": 8, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 14, "max_repeated": 0}
+::orx:: {"step": 13, "m": {"tested": 13}}
+{"gates": [[8, 1, 7]], "nodes": 9, "leaves": 9, "hankels": 2, "periods": 1, "fractional": 1, "repeated_recursive": 0, "max_stride": 16, "max_repeated": 0}
+::orx:: {"step": 14, "m": {"tested": 14}}
+::orx:: {"phase": "primitive", "step": 0, "of": 16, "unit": "degrees"}
+::orx:: {"step": 1, "m": {"tested": 15}}
+::orx:: {"step": 2, "m": {"tested": 16}}
+::orx:: {"step": 3, "m": {"tested": 17}}
+::orx:: {"step": 4, "m": {"tested": 18}}
+::orx:: {"step": 5, "m": {"tested": 19}}
+::orx:: {"step": 6, "m": {"tested": 20}}
+::orx:: {"step": 7, "m": {"tested": 21}}
+::orx:: {"step": 8, "m": {"tested": 22}}
+::orx:: {"step": 9, "m": {"tested": 23}}
+::orx:: {"step": 10, "m": {"tested": 24}}
+::orx:: {"step": 11, "m": {"tested": 25}}
+::orx:: {"step": 12, "m": {"tested": 26}}
+::orx:: {"step": 13, "m": {"tested": 27}}
+::orx:: {"step": 14, "m": {"tested": 28}}
+::orx:: {"step": 15, "m": {"tested": 29}}
+::orx:: {"step": 16, "m": {"tested": 30}}
+{"summary": true, "families": 14, "primitive": [{"degree": 1, "polynomial": "0x3", "period": 1, "stride": 2}, {"degree": 2, "polynomial": "0x7", "period": 3, "stride": 6}, {"degree": 3, "polynomial": "0xb", "period": 7, "stride": 14}, {"degree": 4, "polynomial": "0x13", "period": 15, "stride": 30}, {"degree": 5, "polynomial": "0x25", "period": 31, "stride": 62}, {"degree": 6, "polynomial": "0x43", "period": 63, "stride": 126}, {"degree": 7, "polynomial": "0x83", "period": 127, "stride": 254}, {"degree": 8, "polynomial": "0x11d", "period": 255, "stride": 510}, {"degree": 9, "polynomial": "0x211", "period": 511, "stride": 1022}, {"degree": 10, "polynomial": "0x409", "period": 1023, "stride": 2046}, {"degree": 11, "polynomial": "0x805", "period": 2047, "stride": 4094}, {"degree": 12, "polynomial": "0x1053", "period": 4095, "stride": 8190}, {"degree": 13, "polynomial": "0x201b", "period": 8191, "stride": 16382}, {"degree": 14, "polynomial": "0x402b", "period": 16383, "stride": 32766}, {"degree": 15, "polynomial": "0x8003", "period": 32767, "stride": 65534}, {"degree": 16, "polynomial": "0x1002d", "period": 65535, "stride": 131070}], "primitive_seconds": 0.017618099998799153, "totals": {"leaves": 352, "nodes": 330, "hankels": 78, "periods": 60, "fractional": 22, "repeated_recursive": 14}, "max_stride": 672, "max_repeated": 4, "mismatches": 0}

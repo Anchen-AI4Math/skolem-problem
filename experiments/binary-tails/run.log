@@ -1,0 +1,25 @@
+{"seed": 20261208, "exhaustive_max": 12, "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]", "platform": "Windows-11-10.0.26300-SP0", "commit": "0650d369328029852931046a26353dbb0a846bf5"}
+::orx:: {"phase": "exhaustive", "step": 0, "of": 12, "unit": "moduli"}
+::orx:: {"step": 1, "m": {"cases": 1}}
+::orx:: {"step": 2, "m": {"cases": 17}}
+::orx:: {"step": 3, "m": {"cases": 98}}
+::orx:: {"step": 4, "m": {"cases": 354}}
+::orx:: {"step": 5, "m": {"cases": 979}}
+::orx:: {"step": 6, "m": {"cases": 2275}}
+::orx:: {"step": 7, "m": {"cases": 4676}}
+::orx:: {"step": 8, "m": {"cases": 8772}}
+::orx:: {"step": 9, "m": {"cases": 15333}}
+::orx:: {"step": 10, "m": {"cases": 25333}}
+::orx:: {"step": 11, "m": {"cases": 39974}}
+::orx:: {"step": 12, "m": {"cases": 60710}}
+::orx:: {"phase": "mixed", "step": 0, "of": 6, "unit": "moduli"}
+::orx:: {"step": 1, "m": {"random_cases": 100}}
+::orx:: {"step": 2, "m": {"random_cases": 200}}
+::orx:: {"step": 3, "m": {"random_cases": 300}}
+::orx:: {"step": 4, "m": {"random_cases": 400}}
+::orx:: {"step": 5, "m": {"random_cases": 500}}
+::orx:: {"step": 6, "m": {"random_cases": 600}}
+::orx:: {"phase": "families", "step": 0, "of": 2, "unit": "families"}
+::orx:: {"step": 1}
+::orx:: {"step": 2, "m": {"log_targets": 68}}
+{"summary": true, "exhaustive": 60710, "singular": 26885, "mixed": 16016, "nonempty_tails": 29869, "random_cases": 600, "sharp_exponents": 128, "log_targets": 68, "mismatches": 0}

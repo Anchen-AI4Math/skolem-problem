@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\title{Dyadic candidate isolation for Bounded Skolem and effective modular zero covers}
+\author{Yuxuan Xu\\Wuhan University\\\small\url{https://orcid.org/0009-0001-8760-5277}}
+\date{9 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a research proof of a uniform one-sided randomized algorithm for Bounded Skolem in time $2^{O(d)}(L+1)^{O(1)}$, where $d$ is the recurrence order and $L$ includes the binary search bound. Dyadic slope normalization preserves zero indices. On branches of unchanged minimal order an integer Hankel determinant bounds the precision needed to observe a unit component, and branches of lower order are handled recursively. This refines the parameter dependence sought in the fixed-order approach of Bacik, Ouaknine and Worrell. An extension to unbounded Skolem assumes the announced short-witness assertion. We also analyze finite prime-power zeros, binary modular phases and limits of divisibility certificates. The uniform proof has not undergone independent peer review.
+\end{abstract}
+\section{The decision reduction}
+Encode coefficients and initial terms as signed binary integers. Let $L$ be their total encoded length, $k$ the supplied recurrence length, and $M$ the largest absolute input value. We use the positive language asking whether some $u_n=0$, including $n=0$.
+
+\begin{proposition}
+Assume the component \texttt{skolemBound\_explicit} of the archived Skolem statement~\cite{archive}. For every fixed $d$, the Skolem problem on integer recurrences presented with length at most $d$ belongs to $\mathrm{coRP}$.
+\end{proposition}
+\begin{proof}
+Write $F=k!$, $P=((2F)^{F+1})!$. For $k\ge1$, the intermediate quantity $R$ in the source equals
+\[
+ k^2 (2P)^k F k^{k^2}(M+1)^{P+k^2}.
+\]
+The remaining expression for $T$ is affine in $R$ and $M$ with coefficients depending only on $k$, including a fixed-height tower at $2k+F+440$. The bound $B$ is affine in $T$. Thus $B(k,M)\le B(k,1)(M+1)^{P+k^2}$ and its binary length is $O_k(1+\log(M+1))$. The integer formula is evaluable by binary arithmetic in time polynomial in $L$ at each fixed $k$. Take a maximum over $k\le d$.
+
+The length-zero convention gives an immediate yes. In chronological coefficient order write $u_{m+k}=\sum_{i<k}a_i u_{m+i}$. For all zero coefficients, $u_k=0$. Otherwise let $t$ be the least index with $a_t\ne0$. Check the first $t$ terms directly. The suffix starting at $t$ satisfies the shortened recurrence with coefficients $a_t,\ldots,a_{k-1}$ and initial terms $u_t,\ldots,u_{k-1}$. Its characteristic polynomial has nonzero constant term. The hypothesis makes the suffix decision equivalent to the bounded problem on $[0,B(k-t,M)]$. Apply Theorem~3.1 of~\cite{bow} once. Its positive instances are accepted surely, and negative instances rejected with probability at least one half.
+\end{proof}
+The arithmetic-circuit test in this argument uses the published candidate-isolation algorithm. Short binary witnesses alone do not provide candidate isolation. The degree of the running-time polynomial may depend on $d$.
+
+\section{An elementary filter obstruction}
+\begin{proposition}
+For every finite nonempty set of odd primes, there exists a strictly positive, simple, nondegenerate integer recurrence of minimal order two with coprime initial terms whose indices surviving the simultaneous divisibility tests are exactly the odd integers.
+\end{proposition}
+\begin{proof}
+Let $Q$ be the product of the primes. Set $u_n=(Q-1)^n+1$. Its characteristic roots $1,Q-1$ are distinct positive integers with non-torsion ratio. Both coefficients in the exponential sum are nonzero, so the order is two. The first terms $2,Q$ are coprime. All terms are positive and $u_n\equiv(-1)^n+1\bmod Q$. Since $Q$ is odd and exceeds one, this residue vanishes exactly at odd indices.
+\end{proof}
+On $[0,N]$ this gives $\lfloor(N+1)/2\rfloor$ spurious indices. A single progression represents all of them. This distinction matters when analyzing algorithms that can process residue classes in bulk.
+
+The construction extends to a finite nonempty set of arbitrary moduli greater than one. Let $q$ be their least common multiple, put $a=2q-1$, and define $v_0=q$ and $v_{n+1}=v_n+a^n$. The initial terms $q,q+1$ are coprime. The two-step increment $(1+a)a^n$ is divisible by $q$, so the successive residues alternate between zero and one for every modulus in the set. The closed form
+\[
+ v_n=q-\frac{1}{a-1}+\frac{a^n}{a-1}
+\]
+has two nonzero coefficients and distinct roots of non-torsion ratio. Thus this positive sequence has minimal order two. Its companion determinant $a$ is coprime to every chosen modulus. All even indices survive and form one progression. The quantifiers allow the sequence to depend on the predetermined moduli.
+\input{modular-covers}
+\input{binary-tails}
+\input{phase-certificates}
+\input{ramified-phases}
+\input{smooth-orders}
+\input{return-times}
+\input{prime-power-covers}
+\input{dyadic-isolation}
+\input{slope-lattice}
+\input{amortized-stride}
+\input{residue-branches}
+\input{sample-certificates}
+\section*{Code availability}
+The Lean~4 sources accompanying this paper are archived at tag
+\texttt{preprint-v1} (commit \texttt{1a7e35d}) in the public repository
+\href{https://github.com/Anchen-AI4Math/skolem-problem/tree/1a7e35d1fcc8325cd5a0e5d4928e73813f6cef0f}{\nolinkurl{github.com/Anchen-AI4Math/skolem-problem/tree/preprint-v1}}.
+From a checkout of that tag, run \texttt{lean Sieve.lean} at the repository
+root to check the sieve lemmas with Lean~4.36.0. The other standalone
+\texttt{.lean} files at the root can be checked in the same way.
+For the four Mathlib modules, change to \texttt{formal/} and run
+\texttt{lake build} using the supplied Lean~4.33.1 toolchain and locked
+Mathlib revision. These modules cover the Hankel precision obstruction,
+cyclotomic collisions, slope normalization and the residual characteristic
+polynomial. The end-to-end candidate isolation and bit-complexity arguments
+are given in the text.
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\cite{openresearch}.
+\begin{thebibliography}{9}
+\bibitem{archive} L. Alp\"oge, released Lean statements, \url{https://alpo.ge/statements_only.tar.gz}, snapshot checked 8 December 2026.
+\bibitem{bow} P. Bacik, J. Ouaknine and J. Worrell, On the Complexity of the Skolem Problem at Low Orders, arXiv:2507.11234v3, 2026.
+\bibitem{kelmendi} E. Kelmendi, Computing the Density of the Positivity Set for Linear Recurrence Sequences, Logical Methods in Computer Science 19(4), 16, 2023. \url{https://doi.org/10.46298/lmcs-19(4:16)2023}.
+\bibitem{hurlimann} W. H{\"u}rlimann, From the Modular Properties of (a,b)-Fibonacci Sequences to those of Generalized Lucas Sequences, IOSR J. Math. 12 (2016), 35--40.
+\bibitem{yang} S. Yang and Y. Zhong, Positivity of polynomial quotients of $q$-binomial coefficients, arXiv:2611.38489, 2026.
+\bibitem{xu} G. Xu and Y. M. Zou, Linear dynamical systems over finite rings, Journal of Algebra 321 (2009), 2149--2155.
+\bibitem{aks} M. Agrawal, N. Kayal and N. Saxena, PRIMES is in P, Annals of Mathematics 160 (2004), 781--793.
+\bibitem{ph} S. Pohlig and M. Hellman, An improved algorithm for computing logarithms over GF(p) and its cryptographic significance, IEEE Trans. Inform. Theory 24 (1978), 106--110.
+\bibitem{williams} H. C. Williams, A p+1 method of factoring, Math. Comp. 39 (1982), 225--234.
+\bibitem{salle} H. J. A. Sall\'e, A maximum value for the rank of apparition of integers in recursive sequences, Fibonacci Quart. 13 (1975), 159--161.
+\bibitem{bodin} A. Bodin and C. Drouin, Solutions of a polynomial equation modulo a prime power, arXiv:2510.07168.
+\bibitem{guest} S. Guest, J. Morris, C. E. Praeger and P. Spiga, Affine transformations of finite vector spaces with large orders or few cycles, J. Pure Appl. Algebra. \url{https://doi.org/10.1016/j.jpaa.2014.04.023}.
+\bibitem{residual} N. Moraes de Oliveira and E. Nart, Computation of residual polynomial operators of inductive valuations, J. Pure Appl. Algebra, article 106668. \url{https://doi.org/10.1016/j.jpaa.2021.106668}.
+\bibitem{openresearch} alphaXiv, OpenResearch: The local-first harness and workspace for research agents, 2026. \url{https://github.com/alphaXiv/OpenResearch}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,33 @@
+\subsection{An integer transfer for a fractional slope}
+Let $s/t$ be the least dyadic coefficient slope in lowest terms and let $k$ be the present order. Put $q_j=\lfloor sj/t\rfloor$ and $g_j=sj\bmod t$. The coefficient of $u_{n+i}$ in the last row of a new companion $A_n$ is
+\[
+   b_{n,i}=a_i/2^{q_{n+k}-q_{n+i}} .
+\]
+The other rows shift the state as usual. Each entry is integral: for $a_i\ne0$,
+$s(n+k)\le s(n+i)+t v_2(a_i)$, and taking floors proves the divisibility. Since $q_{n+t}=q_n+s$, the companions are periodic with period $t$. With $C$ the input companion and $D_n=\operatorname{diag}(2^{-q_{n+i}})_{i<k}$, one has $A_n=D_{n+1}CD_n^{-1}$, hence
+\[
+ M_r=A_{r+t-1}\cdots A_r=2^{-s}D_r C^tD_r^{-1}\in M_k(\mathbb Z).
+\]
+Only the right-hand expression uses rational matrices.
+
+Here is an explicit residual characteristic for every starting phase. Let $I$ contain the indices $i<k$ with $a_i\ne0$ and $t v_2(a_i)=s(k-i)$, let $b=\min I$, and put
+\[
+ H(Y)=Y^{(k-b)/t}+\sum_{i\in I}Y^{(i-b)/t}\quad\text{over }\mathbb F_2 .
+\]
+Every indicated exponent is integral, and $H(0)=1$. This is the residual polynomial of the face in first-order Newton polygon terminology; see, for instance, the residual polynomial operators of Moraes de Oliveira and Nart~\cite{residual}. Then
+\[
+    \chi_{\overline{M_r}}(X)=X^b H(X)^t.
+\]
+In particular the dimension of the stable image of the \emph{ambient} normalized transfer is exactly $k-b$.
+
+Indeed, give coordinate $i$ at time $n$ grade $g_{n+i}$. The shift rows preserve grade. A nonzero bottom-row entry survives reduction precisely if its valuation is equal to the floor difference. In that case
+\[
+    g_{n+i}-g_{n+k}=t v_2(a_i)-s(k-i)\ge0,
+\]
+with equality exactly on $I$. Thus all maps preserve the increasing filtration by grades at most $j$. On its graded pieces their entries agree with the fixed companion $T$ with last row the indicator of $I$. Grades return after $t$ steps; the diagonal blocks of the product agree with those of $T^t$. Taking characteristic polynomials gives $\chi_{\overline{M_r}}=\chi_{T^t}$. To evaluate the latter, use the transpose companion as multiplication by $x$ on $\mathbb F_2[x]/(x^b H(x^t))$. The $x^b$ part contributes $X^b$ by nilpotence (omit it if $b=0$). On the coprime $H(x^t)$ part, group monomials by exponent modulo $t$. This module is free with basis $1,x,\dots,x^{t-1}$ over $\mathbb F_2[y]/H(y)$ under $y=x^t$. Multiplication by $x^t$ has $t$ blocks of characteristic polynomial $H$. No separability of $H(x^t)$ is required.
+
+For nonzero input state set $P=\max_{u_i\ne0}(q_i-v_2(u_i))$. This is the least integer for which every $2^{P-q_i}u_i$ is integral. Starting at this scaled state, run $A_n$ to generate the integers $2^{P-q_n}u_n$. Each of the $t$ residue streams agrees, up to a fixed positive rational scalar, with the previous algorithm's normalization. Dividing its first $2k$ samples by their positive gcd gives identical samples, including the all-zero convention. The recursive isolation algorithm can use this streaming version with the same complexity proof: the phase-normalized primitive samples agree exactly, and every computed integer has magnitude at most $2^{\max(P,0)} |u_n|$ locally. Store $t$ last rows of $k$ entries and $2kt$ integer samples.
+
+After scalar observation and minimization, a whole unit component can disappear. For example take chronological coefficients $(-4,2,2)$ and initial state $(2,2,6)$. The sequence is $2^n+\mathbf1_{2\mid n}\,2^{\lfloor n/2\rfloor}$. The least slope is $1/2$ and the residual characteristic is $X(X+1)^2$. After division by $2^j$ the two phase sequences are $2^j+1$ and $2^{j+1}$. The latter has no unit root. This explains the need for the rank check in Proposition~\ref{prop:fpt}, even with the explicit residual polynomial.
+
+The Lean development also verifies the full displayed characteristic polynomial and the rank of the image after the ambient dimension many iterations. Its alternative proof factors $X^t-y$ with multiplicities in an algebraic closure and applies the multiplicative map $f\mapsto\det(f(T))$. A first-coordinate Cayley--Hamilton calculation identifies the actual companion coefficients. The calculation includes even $t$.

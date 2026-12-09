@@ -1,0 +1,70 @@
+name = "skolemPrecision"
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift", "EffectiveDegree", "HankelRecovery"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "HankelPrecision"
+
+[[lean_lib]]
+name = "StrideCollision"
+
+[[lean_lib]]
+name = "SlopeLattice"
+
+[[lean_lib]]
+name = "ResidualFace"
+
+[[lean_lib]]
+name = "ResidueTree"
+
+[[lean_lib]]
+name = "SampleCover"
+
+[[lean_lib]]
+name = "CandidateTest"
+
+[[lean_lib]]
+name = "ModulusSampling"
+
+[[lean_lib]]
+name = "ObservationHeight"
+
+[[lean_lib]]
+name = "BoundedDecision"
+
+[[lean_lib]]
+name = "RecurrenceInput"
+
+[[lean_lib]]
+name = "FiniteRecurrence"
+
+[[lean_lib]]
+name = "PolynomialBranch"
+
+[[lean_lib]]
+name = "DyadicRootCover"
+
+[[lean_lib]]
+name = "ProjectorLift"
+
+[[lean_lib]]
+name = "FiniteInterpolation"
+
+[[lean_lib]]
+name = "EffectiveDegree"
+
+[[lean_lib]]
+name = "ProjectedHankel"
+
+[[lean_lib]]
+name = "BinaryPeriod"
+
+[[lean_lib]]
+name = "IntegralDescent"
+
+[[lean_lib]]
+name = "HankelRecovery"
