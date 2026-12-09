@@ -91,3 +91,6 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 ## 整数相位的严格降阶（12 月 9 日）
 
 初始 Hankel 块奇异给出两组移位系数。取其差的最大非零指标，得到整个相位的严格低阶有理递推（FiniteRecurrence.lean）。原整数首一多项式与低阶有理递推多项式的最大公因式仍湮灭该相位，因为它是二者的 Bézout 组合。化首一后，整闭性与高斯引理给出同次数的整数首一湮灭多项式；展开系数即可恢复全列递推（IntegralDescent.lean）。integer_phase_alternatives 将这一分支与 regular_integer_phase 接合。最小递推系数的实际求解、斜率归一化后的标量递归和全树位成本仍待接入。
+## Hankel 系数恢复
+
+原整数递推关系 → Hankel 线性系统 → 伴随矩阵恒等式 → Cramer 分子等于行列式乘真实系数 → 非零分母下整除恢复。前 2m 项的幅值界 → 原矩阵及替换列矩阵的行列式界。对应 HankelRecovery.lean 中的 hankel_recover 与 hankel_minor_height。此处传入递推阶数，尚未验证求最小阶的具体消元程序及其位时间。

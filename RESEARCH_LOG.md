@@ -104,3 +104,6 @@ DataCite 登记的版本为 v2，状态为 findable，关联标识符含 alphaXi
 ## 2026-12-09 · 整数降阶
 
 Lean 已验证 singular_integer_phase_drop。若整数矩阵相位的首个 k 阶 Hankel 行列式为零，则存在严格小于 k 的整数首一递推，对所有下标成立，包括零阶。integer_phase_alternatives 给出模 2 稳定部分存活时的两种结论：行列式为零则整数降阶，行列式非零则得到窗口候选数上界。
+## 2026-12-09 · 降阶计算的整数高度审计
+
+对照 dyadic-isolation.tex 的 Hankel 求解步骤以及 amortized-stride.tex 的高度分析，补上 HankelRecovery.lean。给定实际有效的 m 阶整数递推和非零初始 Hankel 行列式，从前 2m 项按 Cramer 公式做精确整数除法即可恢复每一个系数。若这些样本绝对值至多 2^B，则分母及全部 Cramer 分子的绝对值均至多 2^{m(⌊log₂ m⌋+1+B)}。此证明给出这些行列式的高度；实际消元程序的中间量、运行成本以及跨递归路径的总成本仍需另外验证。
