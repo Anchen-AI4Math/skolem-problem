@@ -1,0 +1,36 @@
+name: Lean formalization
+on:
+  pull_request:
+    paths:
+      - 'formal/**'
+      - '.github/workflows/lean.yml'
+  push:
+    branches: [main, 'formal/**']
+    paths:
+      - 'formal/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: true
+      - name: Audit new theorem endpoints
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean FormalizationAudit.lean | tee audit.log
+          if grep -q 'sorryAx' audit.log; then
+            echo "Unexpected sorryAx dependency"
+            exit 1
+          fi
