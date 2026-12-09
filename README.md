@@ -1,5 +1,9 @@
 # Skolem Problem — Complexity and Effective Algorithms
 
+## Lean 构建与证明范围
+
+在 `formal/` 目录运行 `lake build`。从 `RecurrenceInput.lean` 的 `sampled_recurrence_decision` 可检查有限模筛与随机判定的单侧错误；从 `DyadicRootCover.lean` 的 `interpolated_cover` 可检查插值分支的候选数和完备性。完整单指数位时间界的剩余依赖见 `THEOREM_DAG.md`。
+
 ## 当前主结果（研究稿）
 
 DYADIC_BOUNDED_SKOLEM.md 给出 Bounded Skolem 的统一参数化候选隔离和单侧随机算法，在阶数 d、含二进制区间上界的输入位长 L 下，纸面时间界为 2^{O(d)}(1+L)^{O(1)}，跨层步长与位长证明见 SINGLE_EXPONENTIAL.md。有界结论不依赖宣布的数论结果；扩展到无界问题需要 skolemBound_explicit。整体证明待独立审阅，优先权待核实。运行 `python -B experiments/dyadic-isolation/baseline.py`、`python -B experiments/dyadic-isolation/test_boundaries.py` 以及 `lean DyadicPrecision.lean`。求解函数 `decide(coefficients, initial, bound)` 接收从旧到新排列的系数，区间为 [0,bound]。实验之外默认使用系统随机源。

@@ -1,5 +1,5 @@
 name = "skolemPrecision"
-defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace"]
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,33 @@ name = "SlopeLattice"
 
 [[lean_lib]]
 name = "ResidualFace"
+
+[[lean_lib]]
+name = "ResidueTree"
+
+[[lean_lib]]
+name = "SampleCover"
+
+[[lean_lib]]
+name = "CandidateTest"
+
+[[lean_lib]]
+name = "ModulusSampling"
+
+[[lean_lib]]
+name = "ObservationHeight"
+
+[[lean_lib]]
+name = "BoundedDecision"
+
+[[lean_lib]]
+name = "RecurrenceInput"
+
+[[lean_lib]]
+name = "FiniteRecurrence"
+
+[[lean_lib]]
+name = "PolynomialBranch"
+
+[[lean_lib]]
+name = "DyadicRootCover"

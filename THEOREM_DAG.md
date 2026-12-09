@@ -70,3 +70,11 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 ## 精确剩余式及超额层
 
 特征二域上对 X^t−y 按重数分解 → 行列式作为矩阵多项式求值的乘法映射 → 任意矩阵的幂特征式转移 → 伴随矩阵首坐标的 Cayley–Hamilton 系数 → 最小紧指标 b → 完整相位特征式及稳定像秩（ResidualFace.lean）。超额大层 → 本原单谱且各次数互素 → 满权保持原像唯一 → 不同超额事件的次数也互素 → 消失层上的单位根商约束次数 O(log d) → 至多 π(O(log d)) 个额外位 → 2^d 乘多项式的显式树界。
+
+## 有界主定理的 Lean 依赖（v2 之后）
+
+* `SkolemPrecision.recurrence_iff_samples`：给定 k 阶递推，检查 r 阶候选递推的前 k 个残差等价于检查整列；初始 Hankel 矩阵非奇异等价于前 k 个移位独立。
+* `constant_samples → SampleCover.sound → sampleCandidates_spec`。任意模数上的常值非零叶用 k+1 个样本验证；对正阶矩阵轨道与二进制窗口，遍历完整性不需外给叶子证书。`ResidueTree.vertex_budget` 把路径步长界转成顶点数界，步长界本身仍由上游证明负责。
+* `input_observation → product_bits → candidate_decision → recurrence_decision`。矩阵乘法快速幂和整数观测乘积的高度已证明。均匀随机字选择区间 [1,2^w] 中的模数，2w 次独立试验的误收元组至多一半。密度来自 Mathlib 已证明的区间最小公倍数下界。此处枚举元组仅用于计数证明。
+* `child_budget → split_degree → ballRoots_length`，并由 `ballRoots_complete → interpolated_cover` 接入窗口。若 P 模 2 非零、剩余次数为 J，窗口位深 D、精度 E>DJ，则具体的数学根树列表最多含 J 个下标，并包含该窗口内所有模 2^E 的根。归一化的多项式商目前使用经典选择，尚待可执行实现及位成本的精化。
+* 还需把二进斜率归一化与标量最小递推的实际降阶、稳定投影与有限插值、跨递归路径的单指数界及二进制位成本统一接入。一般有限模筛可留下整个窗口；它的正确性不蕴含论文中的时间界。
