@@ -15,11 +15,11 @@ def computedValuation (a : ℤ) : Option ℕ :=
 def computedOddPart (a : ℤ) : ℤ := a / (2:ℤ)^computedExponent a
 
 theorem exponent_upper (a : ℤ) : computedExponent a≤a.natAbs.log2 :=
-  Nat.findGreatest_le _ _
+  Nat.findGreatest_le _
 
 theorem exponent_divides (a : ℤ) : (2:ℤ)^computedExponent a ∣ a := by
   unfold computedExponent
-  exact Nat.findGreatest_spec (m := 0) (Nat.zero_le _) (by simp)
+  exact Nat.findGreatest_spec (m := 0) (Nat.zero_le _) (show (2:ℤ)^0 ∣ a from by simp)
 
 private theorem divides_exponent_le (a : ℤ) (nz : a≠0) (e : ℕ)
     (hd : (2:ℤ)^e ∣ a) : e≤a.natAbs.log2 := by
@@ -82,7 +82,7 @@ def leastScore {α : Type*} (score : α → ℚ) : List α → Option α
 theorem leastScore_none {α : Type*} (score : α → ℚ) (xs : List α) :
     leastScore score xs=none ↔ xs=[] := by
   cases xs with
-  | nil => rfl
+  | nil => simp [leastScore]
   | cons x xs =>
     cases eq : leastScore score xs with
     | none => simp [leastScore,eq]
@@ -211,13 +211,14 @@ def computeSlopeData {k : ℕ} (a : Fin (k+1) → ℤ) : Option (SlopeData a) :=
 
 theorem computeSlopeData_none {k : ℕ} (a : Fin (k+1) → ℤ) :
     computeSlopeData a=none ↔ ∀ i, a i=0 := by
-  cases h : chosenSlopeIndex a with
-  | none => simp [computeSlopeData,h,(chosenSlopeIndex_none a).mp h]
-  | some i =>
+  unfold computeSlopeData
+  split
+  · rename_i eq
+    exact ⟨fun _ => (chosenSlopeIndex_none a).mp eq,fun _ => rfl⟩
+  · rename_i i eq
     have nz := (liveCoefficients_mem a i).mp
-      (leastScore_spec (slopeScore a) (liveCoefficients a) i h).1
-    simp [computeSlopeData,h]
-    exact fun zero => nz (zero i)
+      (leastScore_spec (slopeScore a) (liveCoefficients a) i eq).1
+    exact ⟨fun h => by contradiction,fun zero => (nz (zero i)).elim⟩
 
 -- Executable regression checks. These evaluate data, not new axioms.
 #guard computedExponent (-40) == 3
