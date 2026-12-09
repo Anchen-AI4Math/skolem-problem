@@ -146,6 +146,7 @@ theorem normState_scaling {k s t : ℕ} (ht : 0<t)
     have e : latticeWeight s t i.val+(latticeWeight s t k-latticeWeight s t i.val)=
         latticeWeight s t k := by omega
     rw [normState, transfer, Matrix.one_mul]
+    simp only [Nat.zero_add]
     change (2:ℤ)^latticeWeight s t i.val *
         ((2:ℤ)^(latticeWeight s t k-latticeWeight s t i.val)*u i.val) = _
     rw [← mul_assoc, ← pow_add, e]
@@ -194,6 +195,7 @@ theorem normState_phase {k s t : ℕ} (ht : 0<t)
       funext q
       rw [show r+t*j+q=r+q+t*j by omega, normStep_stride ht]
     rw [Nat.mul_succ, ← Nat.add_assoc, normState_add, shifted, ih, pow_succ', Matrix.mul_assoc]
+    rfl
 
 /-- An exact zero in a normalized phase is an exact zero of the original
 recurrence at the corresponding original index, and conversely. -/
