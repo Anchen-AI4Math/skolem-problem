@@ -93,3 +93,5 @@ DataCite 登记的版本为 v2，状态为 findable，关联标识符含 alphaXi
 把正阶整数递推、模筛、候选乘积、二进快速幂和均匀模数的错误计数接入 Lean。单侧错误定理按有限样本空间计数，无需假设筛选素数的算法。对归一化整数多项式另外证明了两个子分支的剩余次数和不超过父分支，以及精度超过位深乘剩余次数时有界模根候选完备。该多项式列表是数学规格；其中的精确商使用经典选择。有限模筛正确性没有给出全递归的稀疏界。已在锁定的依赖版本下运行 lake build。对 sampled_recurrence_decision、interpolated_cover、hankel_nonsingular_iff 和 uniform_words_error 运行 #print axioms，仅有 propext、Classical.choice、Quot.sound。
 
 第二个形式化检查点证明了从模 p 周期等式构造稳定投影的算法和奇异前缀截止，新增到默认构建目标。运行 lake build 成功。该结果仍要求上游提供并控制周期；其本身没有给出原始递推的运行时间界。
+
+第三个检查点完成稳定步长上的有限 Mahler 插值，锁定依赖的默认构建再次通过。插值对所有自然数下标成立，但去内容后的低次数预算尚未与该构造接合。
