@@ -60,3 +60,7 @@ SAMPLED_PRECISION.md 给出任意维 Hankel 精度界的 Lean 对应关系、叶
 SLOPE_LATTICE.md 给出分数斜率的整数矩阵及模 2 剩余特征式。experiments/graded-slope/dyadic.py 的有界判定入口使用逐项精确整除的取样；每个相位仍单独检验最小阶。formal/SlopeLattice.lean 验证了到固定临界矩阵幂的特征式等价。
 
 RESIDUE_BRANCHES.md 给出显式树的步长上界 2^d d^{4+o(1)} 和顶点数上界 2^d d^{5+o(1)}。formal/ResidualFace.lean 已机验完整相位的特征式和稳定像秩。树界现为纸面证明。
+
+## 稳定分支的候选数已在 Lean 中验证
+
+在 formal 目录运行 `lake build`。EffectiveDegree.lean 将矩阵插值与根树相接，证明每个满足可见性和精度条件的 k 维稳定分支只需至多 2(k−1) 个候选。ProjectorLift.lean 证明从模 2 尾周期构造的稳定投影在截止点之后恢复原矩阵轨道。定理的具体输入与未完成的复杂度步骤见 THEOREM_DAG.md。

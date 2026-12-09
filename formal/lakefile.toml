@@ -1,5 +1,5 @@
 name = "skolemPrecision"
-defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift", "FiniteInterpolation"]
+defaultTargets = ["HankelPrecision", "StrideCollision", "SlopeLattice", "ResidualFace", "RecurrenceInput", "FiniteRecurrence", "DyadicRootCover", "ProjectorLift", "EffectiveDegree"]
 
 [[require]]
 name = "mathlib"
@@ -53,3 +53,6 @@ name = "ProjectorLift"
 
 [[lean_lib]]
 name = "FiniteInterpolation"
+
+[[lean_lib]]
+name = "EffectiveDegree"

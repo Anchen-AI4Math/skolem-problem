@@ -82,3 +82,5 @@ floor 差 ≤ 原系数估值 → 归一化末行全为整数 → 除后奇数�
 * `projector_from_period` 以模 p 的等式 C^(k+h)=C^k 为输入，从整数矩阵幂构造交换投影。迭代 3X²−2X³ 使幂等误差的 p 进精度逐次加倍；在模 p^E 上证明 C^(kE)(1−P)=0。`doubled_stride` 从 A^h−I 可被 2 整除推出 A^(2h)−I 可被 4 整除。还需从原始输入构造合适的 h 并证明其规模、接入稳定部分的标量插值。
 
 * `factorial_weight → mahler_eval → stride_interpolant → integer_interpolant`：在模 2^E 上，若稳定步长满足 T^h=1+4D，则构造有限的下降阶乘多项式，并证明同一整数系数提升对所有 n 都给出 T^(z+hn) 的标量观测。构造使用奇部可逆与 v₂(j!)<j。此处的多项式次数随 E 增长；仍需证明去除二进内容后，剩余次数只依赖于递推阶数，并给出位成本。
+
+第四个检查点接合了上述两条链。对大小 k 的稳定步长 I+4D，二项基的单位三角关系与 Cayley–Hamilton 推出，整系数提升按系数公共二因子归一化后，模 2 次数至多 K=2(k−1)（effective_degree）。若一个观测在模 2^(t+1) 下可见，E>t+(⌊log₂ N⌋+1)K 时，stable_window_cover 给出长度至多 K 的候选表。projected_stride_from_period 将同一个 1+4D 用于所有起点的投影轨道，在 kE 之后等于原轨道。tail_candidates_from_period 用较低维的互补轨道与 Hankel 行列式作证，对原矩阵相位在截止点之后的模零点给出相同的预算。这里仍输入模 2 周期、低维分解和非整除证书，且没有给出该表的可执行位成本。

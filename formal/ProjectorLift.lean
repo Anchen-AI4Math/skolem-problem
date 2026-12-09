@@ -191,4 +191,66 @@ theorem doubled_stride (A : R) (h : ℕ) (step : multiple 2 1 (A^h-1)) :
   norm_num
   noncomm_ring
 
+/-- The doubled period acts on the stable projector as 1+4D, including
+at index zero. The complementary component vanishes from index kE on. -/
+theorem projected_stride_from_period {k : ℕ} (C : Matrix (Fin k) (Fin k) ℤ)
+    (h E s : ℕ) (pos : 0<h) (hE : 0<E) (room : E ≤ 2^s)
+    (period : (reduceMatrix 2 C)^(k+h) = (reduceMatrix 2 C)^k) :
+    let A := reduceMatrix (2^E) C
+    let P := reduceMatrix (2^E) (refineProjector (C^(k*h)) s)
+    ∃ D : Matrix (Fin k) (Fin k) (ZMod (2^E)),
+      (∀ z ≥ k*E, A^z*P = A^z) ∧
+      ∀ z n : ℕ, A^(z+2*h*n)*P = (A^z*P)*(1+4 • D)^n := by
+  let S := C^(k*h)
+  let L := refineProjector S s
+  let X := 1 + L*(C^h-1)
+  let g := reduceMatrix (k := k) 2
+  let f := reduceMatrix (k := k) (2^E)
+  have hs : g S = (g C)^(k*h) := map_pow ..
+  have base : multiple 2 1 (S^2-S) := by
+    apply (multiple_iff_zero_mod 2 1 _).mpr
+    change g (S^2-S) = 0
+    rw [map_sub,map_pow,hs,pow_two,(periodic_seed _ k h pos period).1.eq,sub_self]
+  have same := (multiple_iff_zero_mod 2 1 _).mp (refine_congr 2 S base s)
+  change g (L-S) = 0 at same
+  rw [map_sub,sub_eq_zero] at same
+  have late (z : ℕ) (hz : k ≤ z) : g C^z*g C^h = g C^z := by
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hz
+    rw [Nat.add_comm k d,pow_add,mul_assoc,← pow_add,period]
+  have even : multiple 2 1 (X^1-1) := by
+    apply (multiple_iff_zero_mod 2 1 _).mpr
+    change g (X^1-1) = 0
+    simp only [X,pow_one,add_sub_cancel_left,map_mul,map_sub,map_pow,same,hs,
+      mul_sub,mul_one]
+    exact sub_eq_zero.mpr (late _ (by simpa using Nat.mul_le_mul_left k pos))
+  obtain ⟨B,hB⟩ := doubled_stride X 1 even
+  have square : X^2 = 1 + 4 • B := by
+    change X^2-1 = 4 • B at hB
+    rw [sub_eq_iff_eq_add] at hB
+    rw [hB,add_comm]
+  obtain ⟨idem,comm,cut⟩ := projector_from_period C 2 h E s pos hE room period
+  change f L * f L = f L at idem
+  change Commute (f C) (f L) at comm
+  change f C^(k*E)*(1-f L) = 0 at cut
+  have fixed (z : ℕ) (hz : k*E ≤ z) : f C^z*f L = f C^z := by
+    obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le hz
+    rw [mul_sub,mul_one,sub_eq_zero] at cut
+    rw [Nat.add_comm (k*E) d,pow_add,mul_assoc,← cut]
+  have right : f L*f X = f C^h*f L := by
+    simp only [X,map_add,map_one,map_mul,map_sub,map_pow,mul_add,mul_one,← mul_assoc,
+      idem,mul_sub]
+    rw [(comm.pow_left h).eq]
+    abel
+  have iter (m : ℕ) : f L * f X^m = f C^(h*m)*f L := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [pow_succ,← mul_assoc,ih,mul_assoc,right,←mul_assoc,←pow_add,Nat.mul_succ]
+  refine ⟨f B, fixed, fun z n => ?_⟩
+  have eq : f X^2 = 1+4 • f B := by
+    rw [←map_pow,square,map_add,map_one,map_nsmul]
+  change f C^(z+2*h*n)*f L = (f C^z*f L)*(1+4 • f B)^n
+  rw [←eq,←pow_mul, Matrix.mul_assoc (f C^z),iter,← Matrix.mul_assoc,←pow_add,
+    show 2*h*n=h*(2*n) by ring]
+
 end SkolemIsolation
