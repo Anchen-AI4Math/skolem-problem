@@ -4,6 +4,7 @@ import NormalizationBridge
 import SlopeSelection
 import GlobalIsolation
 import UniformIsolation
+import StrideAmortization
 
 #print axioms SkolemIsolation.recover_minimal_orbit
 #print axioms SkolemIsolation.recovery_from_samples
@@ -28,3 +29,9 @@ import UniformIsolation
 #print axioms SkolemIsolation.regular_short_cover
 #print axioms SkolemIsolation.recurrence_tree_coarse
 #print axioms SkolemIsolation.recurrence_sparse_coarse
+
+#print axioms SkolemStride.layer_charges_product
+#print axioms SkolemStride.repeated_prefix_degree
+#print axioms SkolemStride.repeated_charges_product
+#print axioms SkolemStride.amortized_path_product
+#print axioms SkolemStride.amortized_tree_budget

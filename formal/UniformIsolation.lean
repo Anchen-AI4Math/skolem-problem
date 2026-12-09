@@ -6,6 +6,14 @@ namespace SkolemIsolation
 
 open SkolemPrecision SkolemLattice
 
+private theorem integer_map_observation {R S : Type*} [CommRing R] [CommRing S] {k : ℕ}
+    (f : R →+* S) (a : Matrix (Fin 1) (Fin k) R) (T : Matrix (Fin k) (Fin k) R)
+    (b : Matrix (Fin k) (Fin 1) R) (n : ℕ) :
+    f (observed a T b n) = observed (a.map f) (T.map f) (b.map f) n := by
+  change ((a*T^n*b).map f) 0 0 = _
+  rw [Matrix.map_mul, Matrix.map_mul, Matrix.map_pow]
+  rfl
+
 /-- The finite, exact prefix check is separate from the sparse tail.
 In particular the candidate budget does not count the short prefix. -/
 def zeroPrefix (y : ℕ → ℤ) (count : ℕ) : List ℕ :=
@@ -32,7 +40,7 @@ theorem integer_tail_cover {k E t : ℕ} [Nontrivial (ZMod (2^E))]
   let low := ZMod.castHom (pow_dvd_pow 2 (by omega : t+1 ≤ E)) (ZMod (2^(t+1)))
   let y := fun n => observed a C b (z+2*h*n)
   have orig (n : ℕ) : observed (a.map f) (reduceMatrix (2^E) C) (b.map f) (z+2*h*n) =
-      f (y n) := (map_observed f a C b _).symm
+      f (y n) := (integer_map_observation f a C b _).symm
   have smallDet : (Matrix.of fun i j : Fin k => low (observed (a.map f)
       (reduceMatrix (2^E) C) (b.map f) (z+2*h*(i.val+j.val)))).det ≠ 0 := by
     simp only [orig]
@@ -205,7 +213,7 @@ theorem tree_phase_assembly (u : ℕ → ℤ) (N step H D K : ℕ) (pos : 0<step
     let tree (z : Fin step) := (chosen z).val
     have cert (z : Fin step) := (chosen z).property
     refine Or.inr ⟨.split step tree,?_,?_,?_,?_⟩
-    · refine ⟨by positivity,fun i => ?_⟩
+    · refine ⟨Nat.succ_le_of_lt (Nat.mul_pos pos hp),fun i => ?_⟩
       simpa only [Nat.mul_one,one_mul] using (tree i).within_scale 1 H step (cert i).1
     · exact ⟨by omega,fun i => by simpa using (cert i).2.1⟩
     · exact fun i => (cert i).2.2.1
@@ -272,7 +280,7 @@ theorem recurrence_tree_coarse : ∀ (d : ℕ) (u : ℕ → ℤ) (a : Fin d → 
           have hb : h≤2^(k+1) := bound.trans
             (Nat.pow_le_pow_right (by decide) (Nat.sub_le ..))
           have sp : 0<step := by dsimp [step,h]; omega
-          have local (z : Fin step) (hz : z.val≤W) :
+          have subout (z : Fin step) (hz : z.val≤W) :
               TreeOutcome (fun j => y (z.val+step*j)) (phaseWindow W step z.val)
                 H (2*k) (2*(k+1)) := by
             let v := fun j => y (z.val+step*j)
@@ -283,8 +291,8 @@ theorem recurrence_tree_coarse : ∀ (d : ℕ) (u : ℕ → ℤ) (a : Fin d → 
               exact out.mono (coarseStride_mono (by omega))
                 (Nat.mul_le_mul_left 2 (by omega)) (Nat.mul_le_mul_left 2 (by omega))
             · have out := regular_short_cover C a' b' z.val M (S.survives r.val) singular
-              exact out.ofWindow.mono (by omega) (Nat.zero_le _) (by omega)
-          have out := tree_phase_assembly y W step H (2*k) (2*(k+1)) sp hp local
+              exact (TreeOutcome.ofWindow out).mono (by omega) (Nat.zero_le _) (by omega)
+          have out := tree_phase_assembly y W step H (2*k) (2*(k+1)) sp hp subout
           have stepBound : step*H≤Q := by
             dsimp [step,Q]
             rw [pow_succ']
